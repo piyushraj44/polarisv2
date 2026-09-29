@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POLARIS: AI-Enabled Antarctic Sea-Ice, Iceberg Drift &amp; Navigation Decision Support</title>
+<meta name="description" content="POLARIS forecasts Antarctic sea-ice concentration, predicts iceberg drift with a physics-informed hybrid model, and plans ice-aware ship routes. Built on 1,095 days of real NSIDC satellite and ERA5 reanalysis data.">
+<meta name="theme-color" content="#eef2f7">
+
+<meta property="og:title" content="POLARIS: Antarctic Navigation Intelligence">
+<meta property="og:description" content="From information to decision: predictive sea-ice, iceberg drift and ice-aware routing for the Southern Ocean.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+/* Apply the stored theme before first paint to avoid a flash. */
+(function () {
+  // Light is the default, and it is applied BEFORE the stored preference is
+  // read so that it survives storage being blocked or throwing. Dark is
+  // opt-in and remembered; the toggle still switches freely.
+  document.documentElement.setAttribute('data-theme', 'light');
+  try {
+    if (localStorage.getItem('polaris-theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) { /* storage blocked; the light default stands */ }
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a63c2'/%3E%3Cpath d='M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tokens.css?v=e7b34e10">
+<link rel="stylesheet" href="assets/css/main.css?v=e7b34e10">
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js"
+} }
+</script>
+</head>
+<body>
+
+<a class="skip" href="#brief">Skip to content</a>
+
+<!-- ===================================================== boot loader ==== -->
+<div class="boot" id="boot">
+  <div class="boot__in">
+    <div class="boot__mark">POLARIS</div>
+    <div class="boot__bar"><i id="bootBar"></i></div>
+    <div class="boot__msg" id="bootMsg">Initialising</div>
+  </div>
+</div>
+
+<div class="progress" id="progressBar"></div>
+
+<!-- ============================================================== nav ==== -->
+<nav class="nav" id="nav">
+  <div class="brand">
+    <span class="brand__mark">POLARIS</span>
+    <span class="brand__sub">Antarctic Navigation Intelligence</span>
+  </div>
+  <div class="nav__links">
+    <a href="#forecast">Sea ice</a>
+    <a href="#trajectory">Icebergs</a>
+    <a href="#fuel">Fuel</a>
+    <a href="#validation">Validation</a>
+    <a href="#navigator">Decision</a>
+    <a href="#case">Case study</a>
+    <a href="#data">Data</a>
+  </div>
+  <button class="theme-toggle" data-theme-toggle type="button"
+    aria-label="Switch to light theme">
+    <svg class="t-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+      aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="t-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+      aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+  </button>
+  <a class="btn btn--primary btn--sm nav__cta" href="console.html">
+    Live Console <span class="arrow">→</span>
+  </a>
+</nav>
+
+<!-- ============================================================= hero ==== -->
+<header class="hero" id="hero">
+  <div class="hero__stage">
+    <canvas id="globe" aria-label="Rotating three-dimensional Earth focusing on Antarctica, with real sea-ice concentration"></canvas>
+
+    <div class="hero__content">
+      <!-- beat 1 -->
+      <div class="beat beat--1" data-beat="1">
+        <h1>The Antarctic is <em>not a static map.</em></h1>
+        <p class="lede muted">It is a moving system of ice, wind, ocean and
+          risk, one that reorganises itself faster than a chart can be
+          published.</p>
+      </div>
+
+      <!-- beat 2 -->
+      <div class="beat beat--2" data-beat="2">
+        <div class="big">In 2023 the Southern Ocean lost more sea ice than in
+          any year of the 45-year satellite record, twice over.</div>
+        <p class="lede muted">A record-low February minimum of 1.79 million km².
+          A record-low September maximum of 16.96 million km². The baseline a
+          navigator inherited is no longer the baseline they sail into.</p>
+        <div class="src">Source: NSIDC, Antarctic sea ice settles at record low in 2023</div>
+      </div>
+
+      <!-- beat 3 -->
+      <div class="beat beat--3" data-beat="3">
+        <div class="wordmark">POLARIS</div>
+        <div class="tagline">AI-Powered Antarctic Sea-Ice · Iceberg Trajectory<br>
+          &amp; Navigation Decision Support</div>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="console.html">
+            Open the live console <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom instrument bar. In its own grid row, so it can never collide
+         with the hero copy however the headline wraps. -->
+    <div class="hero__bar">
+      <div class="hero__hud" id="heroHud">
+        <div><b>GRID</b> EPSG:3412 · 332 × 316 · 25 km</div>
+        <div><b>RECORD</b> <span id="hudDays">-</span> days · NSIDC-0051 + ERA5</div>
+        <div><b>TRACKED</b> <span id="hudBergs">-</span> icebergs · <span id="hudFixes">-</span> fixes</div>
+        <div class="live" id="hudSource">observed satellite data</div>
+      </div>
+
+      <div class="hero__scroll" id="heroScroll">
+        <span>Scroll</span><i></i>
+      </div>
+
+      <div class="hero__legend" id="heroLegend">
+        <div class="lbl">Sea-ice concentration</div>
+        <div id="heroIceLegend"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================= brief ==== -->
+<section class="section" id="brief">
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <div class="eyebrow"><span class="n">01</span> &nbsp;The problem statement, answered</div>
+      <h2>An AI/ML decision support platform for Antarctic voyages.</h2>
+      <p class="lede">The brief asks for a platform that forecasts Antarctic
+        sea-ice concentration, predicts iceberg trajectories, and identifies
+        safe and fuel-efficient routes for research vessels, from satellite,
+        oceanographic and meteorological data. Each part is working in
+        POLARIS, and each is measured on data the models never saw.</p>
+    </div>
+
+    <div class="brief" data-reveal>
+      <a class="brief__card" href="#forecast">
+        <span class="brief__n">1</span>
+        <span class="brief__t">Forecast sea-ice concentration</span>
+        <span class="brief__d">A deep-learning ensemble (ConvLSTM) forecasts
+          the whole Southern Ocean seven days ahead on the native 25 km
+          satellite grid.</span>
+        <span class="brief__m"><b id="bfIceClim">-</b> lower error than the
+          seasonal average; beats "tomorrow looks like today" from day 2.</span>
+        <span class="brief__go">See the forecast week <span class="arrow">↓</span></span>
+      </a>
+      <a class="brief__card" href="#trajectory">
+        <span class="brief__n">2</span>
+        <span class="brief__t">Predict iceberg trajectories</span>
+        <span class="brief__d">Physics of wind and ocean drag, corrected by
+          machine learning, moves every tracked berg forward day by day, with
+          circles for where it is 50% and 90% likely to be.</span>
+        <span class="brief__m"><b id="bfDriftGain">-</b> smaller 7-day error
+          than persistence on moving bergs; <b id="bfCover">-</b> of real
+          outcomes inside the 90% circle.</span>
+        <span class="brief__go">See a berg's forecast <span class="arrow">↓</span></span>
+      </a>
+      <a class="brief__card" href="#fuel">
+        <span class="brief__n">3</span>
+        <span class="brief__t">Safe, fuel-efficient routes</span>
+        <span class="brief__d">Routes are optimised for each ship's ice class,
+          costed in fuel, CO₂, time and risk, and checked against the ice forecast
+          for the hour the ship will get there. A route the hull cannot sail
+          is refused, not drawn.</span>
+        <span class="brief__m"><b id="bfFuel">-</b> median fuel saved in
+          moderate pack against a conventionally planned passage;
+          <b id="bfSafe">-</b> routes above the hull's ice limit.</span>
+        <span class="brief__go">See the fuel and safety results <span class="arrow">↓</span></span>
+      </a>
+      <a class="brief__card" href="#navigator">
+        <span class="brief__n">4</span>
+        <span class="brief__t">Decision support, human in the loop</span>
+        <span class="brief__d">The live console monitors the voyage against
+          the forecast, raises an alert before a berg or closing pack reaches
+          the route, and offers Divert or Continue. Nothing changes course
+          without the navigator.</span>
+        <span class="brief__m"><b id="bfAlerted">-</b> hazards alerted before
+          they came in a replay of July to December 2023, with
+          <span id="bfFalse">-</span> precautionary alerts. Every decision is
+          logged.</span>
+        <span class="brief__go">See who decides <span class="arrow">↓</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== forecast ==== -->
+<section class="section section--edge" id="forecast">
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <div class="eyebrow"><span class="n">02</span> &nbsp;Sea-ice concentration · T to T+7 days</div>
+      <h2>Observed against predicted, for each of the next seven days.</h2>
+      <p class="lede">A deep-learning ensemble (ConvLSTM) forecasts sea-ice
+        concentration for the whole Southern Ocean on the 25 km satellite
+        grid.</p>
+    </div>
+
+    <div class="timeline-demo">
+      <div class="tl-bar" data-reveal>
+        <button class="play-btn" id="tlPlay" type="button"
+          aria-label="Play the forecast week">
+          <span class="play-btn__i" aria-hidden="true">&#9654;</span>
+          <span class="play-btn__l">Play the week</span>
+        </button>
+        <div class="tl-track" id="tlTrack"></div>
+      </div>
+
+      <div class="compare-pair marks" data-reveal>
+        <div class="cp-panel">
+          <div class="cp-panel__head">
+            <span>Observed · NSIDC</span><span class="tag tag--data">Data</span>
+          </div>
+          <canvas id="obsCanvas" aria-label="Observed sea-ice concentration"></canvas>
+          <div class="cp-panel__foot" id="obsFoot">-</div>
+        </div>
+        <div class="cp-panel">
+          <div class="cp-panel__head">
+            <span>Forecast · ConvLSTM ensemble</span><span class="tag tag--model">Model</span>
+          </div>
+          <canvas id="predCanvas" aria-label="Forecast sea-ice concentration"></canvas>
+          <div class="cp-panel__foot" id="predFoot">-</div>
+        </div>
+      </div>
+      <p class="tl-note" id="tlNote">One forecast, issued on a day in the
+        held-out test period, shown beside what the satellites then observed.
+        Pick a day, or press play to step through the week.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== trajectory ==== -->
+<section class="section section--edge" id="trajectory">
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <div class="eyebrow"><span class="n">03</span> &nbsp;Iceberg trajectory · T to T+7 days</div>
+      <h2>Where each iceberg is likely to be, day by day, for the next week.</h2>
+    </div>
+
+    <div class="val-grid" style="align-items:center">
+      <div class="panel marks traj" data-reveal>
+        <div class="traj__map">
+          <canvas id="trajCanvas" aria-label="Forecast positions of one tracked iceberg for the seven days after its last observed fix, with the 50% and 90% circles growing each day"></canvas>
+          <div class="traj__chrome">
+            <div class="traj__head">
+              <span class="tag tag--model">Model</span>
+              <span class="tag tag--fact" id="trajLabel">Forecast from the last fix</span>
+            </div>
+            <div class="traj__foot">
+              <div class="traj__day" id="trajDay">-</div>
+              <div class="traj__read" id="trajRead">-</div>
+            </div>
+          </div>
+        </div>
+        <div class="traj__bar">
+          <button class="play-btn" id="trajPlay" type="button"
+            aria-label="Play the seven-day forecast">
+            <span class="play-btn__i" aria-hidden="true">&#9654;</span>
+            <span class="play-btn__l">Play</span>
+          </button>
+          <div class="traj__days" id="trajDays"></div>
+        </div>
+        <div class="traj__key">
+          <span><i class="k k--r90"></i>90% circle</span>
+          <span><i class="k k--r50"></i>50% circle</span>
+          <span><i class="k k--pos"></i>Forecast position</span>
+          <span><i class="k k--obs"></i>Observed track, to the last fix</span>
+        </div>
+      </div>
+      <div class="callout callout--info" data-reveal>
+        <div class="callout__t">Learned from the tracking record</div>
+        The BYU/NIC tracking record shows where each iceberg has moved. A
+        physics model of wind and ocean-current drag, corrected by machine
+        learning trained on those historical tracks, predicts where the berg
+        goes next, day by day, with circles for where it is 50% and 90%
+        likely to be. Routes and voyage alerts use the circles, not a single
+        dot.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================== fuel ==== -->
+<section class="section section--edge" id="fuel">
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <div class="eyebrow"><span class="n">04</span> &nbsp;Fuel efficiency</div>
+      <h2>Less fuel in the ice, and no route the hull cannot sail.</h2>
+      <p class="lede">Every route is optimised for the ship's ice class and
+        costed in fuel, CO₂, time and risk.</p>
+    </div>
+    <div class="val-grid" style="align-items:stretch">
+      <div class="panel chart-box marks" data-reveal>
+        <h3>Fuel against a conventionally planned passage</h3>
+        <p class="sub">The same station approaches, month by month through
+          2023, planned two ways and both sailed through the ice that actually
+          occurred: once on the seasonal average (conventional planning), once
+          by POLARIS on the day's ice. Median fuel saved per leg, by how much
+          ice the conventional track met.</p>
+        <div id="fuelChart"></div>
+      </div>
+      <div style="display:grid;gap:1.25rem;align-content:start">
+        <div class="stat-card stat" data-reveal>
+          <span class="stat__n" id="fuelModerate">-</span>
+          <span class="stat__label">Median fuel saved per leg in moderate pack,
+            where there is real ice to route around
+            (<span id="fuelModerateN">-</span> legs).</span>
+        </div>
+        <div class="stat-card stat" data-reveal>
+          <span class="stat__n" id="fuelSafe">-</span>
+          <span class="stat__label">POLARIS routes that entered ice above the
+            hull's limit, in <span id="fuelRoutable">-</span> sailable cases.
+            The conventional plan did so in <span id="fuelConv">-</span>.</span>
+        </div>
+        <div class="callout" data-reveal>
+          <div class="callout__t">Where it does not save fuel</div>
+          In open water there is nothing to route around, and POLARIS saves
+          nothing there (<span id="fuelOpen">-</span> median over
+          <span id="fuelOpenN">-</span> legs). Over a whole round trip the
+          ice legs are a small share of the fuel, so the saving is a few per
+          cent at most. The larger value is the passage that stays legal.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== validation ==== -->
+<section class="section section--edge" id="validation">
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <div class="eyebrow"><span class="n">05</span> &nbsp;Metrics on held-out data</div>
+      <h2>Measured on held-out data. Including where we lose.</h2>
+      <p class="lede">Both models learn from 2021 and 2022 and are scored on
+        July to December 2023, which neither saw in training, against the
+        simple baselines a duty officer would otherwise use.</p>
+    </div>
+
+    <div class="panel chart-box marks" data-reveal>
+      <h3>The chronological split</h3>
+      <p class="sub">Daily sea-ice extent from NSIDC-0051, with the train,
+        validation and test periods shaded.</p>
+      <div id="extentChart"></div>
+    </div>
+
+    <div class="val-grid val-grid--even" style="margin-top:2rem">
+      <div class="panel chart-box marks" data-reveal>
+        <h3>Sea-ice forecast error by lead day</h3>
+        <p class="sub">RMSE against persistence and damped persistence; lower
+          is better. It loses slightly to persistence on day 1 and wins from
+          day 2. The seasonal average sits far above this scale.</p>
+        <div id="seaiceChart"></div>
+      </div>
+      <div class="panel chart-box marks" data-reveal>
+        <h3>Iceberg position error by lead day</h3>
+        <p class="sub">The hybrid (physics + gradient boosting) against
+          physics alone and against persistence.</p>
+        <div id="driftChart"></div>
+      </div>
+    </div>
+    <p class="src">Sea ice: <span id="vSeaiceWindows2">-</span> test windows,
+        full 332 × 316 grid, 1 Jul to 31 Dec 2023. Drift:
+        <span id="vDriftWindows2">-</span> windows, <span id="vDriftMobile">-</span>
+        of which are bergs that moved more than 5 km in the forecast horizon.
+        Reproduce with <span class="mono">python -m scripts.train_all</span>.</p>
+  </div>
+</section>
+
+<!-- ================================================ sticky scene story ==== -->
+<section class="section section--tight scenes" id="theatre">
+  <div class="wrap">
+    <div class="scenes__inner">
+      <div class="scenes__visual marks">
+        <canvas id="sceneCanvas" aria-label="Antarctic operational map showing sea-ice concentration, iceberg positions and vessel routes"></canvas>
+        <div class="scene-overlay">
+          <div class="scene-badge" id="sceneBadge"></div>
+          <div class="scene-foot">
+            <div class="scene-readout" id="sceneReadout"></div>
+            <div class="scene-legend" id="sceneLegend"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps" id="steps">
+        <div class="step" data-step="0">
+          <h3>The theatre</h3>
+          <p>The Southern Ocean, on the grid POLARIS actually computes on: the
+            native NSIDC polar-stereographic projection at 25 km. Every cell
+            here is a real passive-microwave observation, not an interpolation
+            of one.</p>
+          <div class="kv">
+            <div><span>Projection</span><span>EPSG:3412</span></div>
+            <div><span>Grid</span><span>332 × 316 cells</span></div>
+            <div><span>Navigable ocean cells</span><span id="kvCells">-</span></div>
+          </div>
+        </div>
+
+        <div class="step" data-step="1">
+          <h3>The ice belt is not a coastline</h3>
+          <p>Between February and September 2023 the pack grew from under 2 to
+            over 17 million km², a seasonal swing larger than the entire Arctic
+            ice cover at its winter peak. A vessel's operating envelope changes
+            nearly tenfold within one season.</p>
+          <div class="kv">
+            <div><span id="kvMinLabel">February minimum</span><span id="kvMin">-</span></div>
+            <div><span id="kvMaxLabel">September maximum</span><span id="kvMax">-</span></div>
+            <div><span>Seasonal ratio</span><span id="kvRatio">-</span></div>
+          </div>
+          <div class="src">Single-day extent on this grid, cells at or above
+            15%. NSIDC's published Sea Ice Index figures are five-day averages
+            and read slightly lower.</div>
+        </div>
+
+        <div class="step" data-step="2">
+          <h3>Icebergs are not static hazards</h3>
+          <p>These are real tracked trajectories from the BYU/NIC Antarctic
+            Iceberg Tracking Database. Some bergs travel thousands of
+            kilometres. Others do not move at all, and those are the ones that
+            close a bay.</p>
+          <div class="kv">
+            <div><span>Icebergs in registry</span><span id="kvBergs">-</span></div>
+            <div><span>Observed position fixes</span><span id="kvFixes">-</span></div>
+            <div><span>Longest observed path</span><span id="kvLongest">-</span></div>
+          </div>
+        </div>
+
+        <div class="step" data-step="3">
+          <h3>Grounded ice is the quiet killer</h3>
+          <p>Iceberg <b>B09B</b>, measuring 102 × 35 km with a 360 m draft,
+            grounded near Commonwealth Bay and stopped moving. Over the three
+            years of our observation window it shifted 15.8 km. Fast ice built
+            up behind it and turned the bay's open water into a lasting ice
+            trap.</p>
+          <p class="muted" style="margin-top:1rem">That is the ice the
+            <em>Akademik Shokalskiy</em> was working in when wind drove broken
+            pack around it in December 2013. POLARIS classifies B09B as
+            grounded from its own observed mobility.</p>
+          <div class="kv">
+            <div><span>B09B dimensions</span><span>102 × 35 km</span></div>
+            <div><span>Keel draft</span><span>360 m</span></div>
+            <div><span>Net travel, 3 years</span><span>15.8 km</span></div>
+            <div><span>Classification</span><span style="color:var(--caution)">GROUNDED</span></div>
+          </div>
+          <div class="src">Berg dimensions and positions: BYU/NIC Antarctic
+            Iceberg Tracking Database v8.0 (Budge &amp; Long, 2018)</div>
+        </div>
+
+        <div class="step" data-step="4">
+          <h3>A route is a decision, not a line</h3>
+          <p>Given a forecast ice field, a hull's ice class and the predicted
+            positions of every tracked berg, POLARIS computes routes that are
+            optimal for a stated priority, and refuses the ones that are not
+            survivable.</p>
+          <div class="kv" id="kvRoute"></div>
+        </div>
+
+        <div class="step" data-step="5">
+          <h3>And sometimes the answer is no</h3>
+          <p>In September pack, a 1A-classed expedition hull cannot reach Prydz
+            Bay at all. POLARIS returns that as a result, with the blocking
+            concentration, not as an error, and not as an optimistic line
+            drawn through ice the ship cannot enter.</p>
+          <div class="kv" id="kvRefusal"></div>
+          <div class="callout" style="margin-top:1.5rem">
+            <div class="callout__t">Operational finding</div>
+            A refusal is an answer. A shortest-path line drawn through ice the
+            hull cannot enter would look like a plan and would not be one.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= navigator ==== -->
+<section class="section section--edge" id="navigator">
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <div class="eyebrow"><span class="n">06</span> &nbsp;Decision support</div>
+      <h2>POLARIS advises. The navigator decides.</h2>
+      <p class="lede">On a voyage, POLARIS re-checks the route ahead against the
+        forecast and raises an alert before an iceberg or closing pack reaches
+        it, with a costed Divert or Continue. Nothing changes course without
+        the navigator's approval, and every check, proposal and decision is
+        logged.</p>
+    </div>
+
+    <!-- VIDEO: paste the YouTube video ID (the part after "v=" in the link)
+         into data-youtube-id below. The page embeds it when the ID is set and
+         shows the console screenshot until then. Nothing else needs to change. -->
+    <div class="video video--poster" id="videoFrame" data-youtube-id="" data-reveal>
+      <figure class="video__ph">
+        <img class="video__shot shot--light" src="assets/img/console-alert-light.jpg"
+          width="1600" height="1000" loading="lazy"
+          alt="The POLARIS console with a hazard alert: iceberg B09B's forecast comes within 98 km of the route, inside its 108 km keep-out, with Divert and Continue buttons">
+        <img class="video__shot shot--dark" src="assets/img/console-alert-dark.jpg"
+          width="1600" height="1000" loading="lazy"
+          alt="The POLARIS console with a hazard alert: iceberg B09B's forecast comes within 98 km of the route, inside its 108 km keep-out, with Divert and Continue buttons">
+        <figcaption class="video__cap">
+          <span>The live console, Lyttelton to Dumont d'Urville on 15 December
+            2023: iceberg B09B's forecast crosses the route's safety zone, and
+            the voyage waits for the navigator to divert or continue.</span>
+          <a class="btn btn--primary btn--sm" href="console.html">
+            Open the live console <span class="arrow">→</span></a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="val-grid" style="margin-top:2rem;align-items:stretch">
+      <div class="callout" data-reveal>
+        <div class="callout__t">Every route, checked for the hour the ship gets there</div>
+        The hull's ice limit, the IMO POLARIS Risk Index Outcome, the way back
+        to open sea, the chance of ice above the limit, a stress test against
+        drifting bergs, and fuel with its CO₂. None of them decides for the
+        navigator.
+      </div>
+      <div class="callout callout--ok" data-reveal id="btBlock" hidden>
+        <div class="callout__t">The alerts, scored against what happened</div>
+        <span id="btText"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================== case ==== -->
+<section class="section section--edge" id="case">
+  <div class="wrap">
+    <div class="val-grid" style="align-items:center">
+      <div data-reveal>
+        <div class="eyebrow"><span class="n">07</span> &nbsp;Why it is important: Case study</div>
+        <h2 style="font-size:var(--t-h1);margin-bottom:1.3rem">
+          On 24 December 2013, the <em style="font-style:normal;color:var(--blue)">Akademik
+          Shokalskiy</em> was beset in Commonwealth Bay.</h2>
+        <p class="lede">Fifty-two passengers and expedition staff were
+          eventually airlifted out, and the rescue was estimated at up to
+          A$2.4 million. We ran the real NSIDC ice fields for that period
+          through the model, which has never seen 2013.</p>
+
+        <div class="stats" style="margin-top:2.25rem;grid-template-columns:1fr 1fr">
+          <div class="stat-card stat">
+            <span class="stat__n" style="color:var(--caution)"><span id="caseLead" data-count="4" data-digits="0">0</span><span class="u">days</span></span>
+            <span class="stat__label">Lead time before the besetment at which
+              the entrapment check first raised a warning, on
+              <span id="caseFirst">20 December</span>.</span>
+          </div>
+          <div class="stat-card stat">
+            <span class="stat__n"><span id="caseSic" data-count="0.86" data-digits="2">0</span></span>
+            <span class="stat__label">Observed concentration at the vessel on
+              24 December, up from <span id="caseSicBefore">0.14</span> five
+              days earlier.</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="panel marks" style="padding:0;overflow:hidden" data-reveal>
+        <canvas id="caseTeaser" style="width:100%;aspect-ratio:1/1;display:block"
+          aria-label="Observed sea-ice concentration around Commonwealth Bay on 24 December 2013, with the grounded iceberg B09B and the vessel's position"></canvas>
+        <div style="padding:1rem 1.15rem;border-top:1px solid var(--line)">
+          <div class="mono" style="font-size:0.66rem;color:var(--dim)">
+            Commonwealth Bay · 24 Dec 2013 · NSIDC-0051 observed sea ice
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="val-grid" style="margin-top:3rem;align-items:start">
+      <div data-reveal>
+        <h3 style="font-size:var(--t-h3);margin-bottom:1rem">What happened</h3>
+        <p>The expedition vessel was working near Commonwealth Bay, largely
+          stationary while shore parties were out, when strong south-easterly
+          winds drove broken pack ice around it. The ship did not sail into a
+          wall of ice; the ice moved to the ship.</p>
+        <p class="muted" style="margin-top:1rem">The bay's ice had changed over
+          the previous years after iceberg B09B grounded nearby and fast ice
+          built up behind it. Three icebreakers could not reach the ship. The
+          airlift came on 2 January 2014; one rescue vessel, the
+          <em>Xue Long</em>, was then beset itself, and the
+          <em>Aurora Australis</em> was diverted for two weeks from its Casey
+          resupply.</p>
+      </div>
+      <div style="display:grid;gap:1.25rem" data-reveal>
+        <div class="callout callout--info">
+          <div class="callout__t">Why it matters</div>
+          Changing ice can turn a planned operation into a rescue within days.
+          That is why POLARIS looks at conditions when the ship will be there,
+          checks them against what the hull can take, and raises an alert
+          early enough for a human to act. This is a factual account of what
+          happened, not a claim that any tool would have prevented it.
+        </div>
+        <div class="callout">
+          <div class="callout__t">What the 4 days are, and are not</div>
+          POLARIS did not exist in 2013. The ice fields are real observations
+          for those days; the ship's track is reconstructed from published
+          expedition reports, not AIS; and the forecast model never saw 2013
+          in training. The number says what the check would have reported on
+          the same data. It is not a claim that the besetment would have been
+          avoided.
+        </div>
+        <div class="src">Sources: Australian Antarctic Division, via ABC News;
+          Australasian Antarctic Expedition account; NASA Earth Observatory.
+          Ice: NSIDC-0051.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= landscape ==== -->
+<section class="section section--edge" id="landscape">
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <div class="eyebrow"><span class="n">08</span> &nbsp;The Existing Landscape</div>
+      <h2>Good technology already exists. It solves pieces.</h2>
+      <p class="lede">Satellite imagery, ice charts, AIS, numerical weather
+        prediction, polar route-planning platforms and expert ice analysts
+        already provide valuable information, and most of it describes what is
+        happening now. The gap is <b>integration and forward projection</b>:
+        what conditions may look like when the vessel reaches the next
+        sector.</p>
+    </div>
+
+    <div class="compare panel marks scroll-x" data-reveal>
+      <table class="dtable">
+        <thead>
+          <tr>
+            <th class="cap">Capability</th>
+            <th>Ice charts</th>
+            <th>Satellite (SAR&nbsp;/&nbsp;passive&nbsp;MW)</th>
+            <th>AIS</th>
+            <th>NWP&nbsp;/&nbsp;ocean models</th>
+            <th>Polar route platforms</th>
+            <th class="us">POLARIS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="cap">Current sea-ice state</td>
+            <td><span class="mk mk--yes">●</span></td><td><span class="mk mk--yes">●</span></td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--part">◐</span></td>
+            <td><span class="mk mk--yes">●</span></td><td class="us"><span class="mk mk--yes">●</span></td></tr>
+          <tr><td class="cap">Multi-day sea-ice concentration forecast</td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--part">◐</span></td>
+            <td><span class="mk mk--part">◐</span></td><td class="us"><span class="mk mk--yes">●</span></td></tr>
+          <tr><td class="cap">Iceberg positions</td>
+            <td><span class="mk mk--part">◐</span></td><td><span class="mk mk--yes">●</span></td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--part">◐</span></td><td class="us"><span class="mk mk--part">◐</span></td></tr>
+          <tr><td class="cap">Iceberg <b>trajectory</b> prediction</td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--part">◐</span></td>
+            <td><span class="mk mk--no">○</span></td><td class="us"><span class="mk mk--yes">●</span></td></tr>
+          <tr><td class="cap">Grounded vs drifting berg classification</td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--no">○</span></td><td class="us"><span class="mk mk--yes">●</span></td></tr>
+          <tr><td class="cap">Ice-class-aware route optimisation</td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--part">◐</span></td><td class="us"><span class="mk mk--yes">●</span></td></tr>
+          <tr><td class="cap">Forward-projected route risk</td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--no">○</span></td><td class="us"><span class="mk mk--yes">●</span></td></tr>
+          <tr><td class="cap">Calibrated uncertainty on the forecast</td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--yes">●</span></td>
+            <td><span class="mk mk--no">○</span></td><td class="us"><span class="mk mk--yes">●</span></td></tr>
+          <tr><td class="cap">Traceable, auditable recommendation</td>
+            <td><span class="mk mk--part">◐</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--no">○</span></td><td class="us"><span class="mk mk--yes">●</span></td></tr>
+          <tr><td class="cap">Counterfactual replay of past voyages</td>
+            <td><span class="mk mk--no">○</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--part">◐</span></td><td><span class="mk mk--no">○</span></td>
+            <td><span class="mk mk--no">○</span></td><td class="us"><span class="mk mk--yes">●</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare__key">
+      <span><span class="mk mk--yes">●</span> Core capability</span>
+      <span><span class="mk mk--part">◐</span> Partial or indirect</span>
+      <span><span class="mk mk--no">○</span> Not addressed</span>
+    </div>
+    <div class="val-grid" style="margin-top:2.5rem;align-items:stretch">
+      <div class="callout callout--info" data-reveal>
+        POLARIS does not replace ice analysts, national ice services or bridge
+        navigation systems. It adds the forward-looking layer that joins
+        their information to one question: is this route, for this ship,
+        still safe when the ship gets there?
+      </div>
+      <div class="callout" data-reveal>
+        One row is marked <b>partial</b> for POLARIS on purpose: it does not
+        detect icebergs itself, and positions come from the BYU/NIC tracking
+        database. Its uncertainty is checked against what happened, where a
+        navigator reads it: the iceberg circles, widened where held-out tracks
+        showed them too small, and the chance of ice above the hull's limit,
+        which held to within <span id="lsGap">-</span> percentage points over the
+        July to December 2023 test half-year.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== business ==== -->
+<section class="section section--edge" id="business">
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <div class="eyebrow"><span class="n">09</span> &nbsp;Users and commercialisation</div>
+      <h2>Who it serves, and four ways it becomes a product.</h2>
+      <p class="lede">About 30 national Antarctic programmes, including India's,
+        which operates Maitri and Bharati; research expeditions and station
+        resupply; ice-class shipping, for which Polar Code voyage planning is
+        mandatory; expedition cruise operators, with 122,072 visitors on 72
+        vessels in 2023-24; insurers; and logistics planners.</p>
+    </div>
+    <div class="limits limits--row" data-reveal>
+      <div class="limit"><span class="limit__n">A</span>
+        <div><h4>Planning software for national programmes</h4>
+          <p>Voyage and station-resupply planning, on premises or in a
+            government cloud.</p></div></div>
+      <div class="limit"><span class="limit__n">B</span>
+        <div><h4>Voyage risk for expedition operators</h4>
+          <p>Route assessment and voyage risk, priced per vessel and
+            season.</p></div></div>
+      <div class="limit"><span class="limit__n">C</span>
+        <div><h4>Enterprise API and dashboards</h4>
+          <p>The forecasts, route scoring and conflict checks, licensed to
+            logistics companies and insurers.</p></div></div>
+      <div class="limit"><span class="limit__n">D</span>
+        <div><h4>Scenario and seasonal analysis</h4>
+          <p>What-if planning across dates, hulls and routes, as a
+            service.</p></div></div>
+    </div>
+    <div class="src" style="margin-top:1rem">Sources: COMNAP member programmes;
+      IAATO, ATCM46 IP102; IMO Polar Code.</div>
+  </div>
+</section>
+
+<!-- ========================================================== datasets ==== -->
+<section class="section section--edge" id="data">
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <div class="eyebrow"><span class="n">10</span> &nbsp;Datasets used</div>
+      <h2>Real datasets, named and labelled.</h2>
+      <p class="lede">Every input is a published scientific dataset, used as an
+        archive rather than a live feed: POLARIS runs on 2021 to 2023, so any
+        day it plans on can be checked against what actually happened.</p>
+    </div>
+    <div class="sources" data-reveal>
+      <div class="source-row">
+        <span class="nm">NSIDC-0051 v2</span>
+        <span class="ds">Satellite sea-ice concentration, daily, 25 km. What
+          the sea-ice forecast learns from and is scored against, on the grid
+          the router uses.</span>
+        <span class="st st--real">Real · archive</span>
+      </div>
+      <div class="source-row">
+        <span class="nm">BYU/NIC Iceberg Database v8.0</span>
+        <span class="ds"><span id="dsBergs">-</span> tracked bergs and
+          <span id="dsFixes">-</span> observed positions (Budge &amp; Long,
+          2018), most reported about once a week. Trains and scores the drift
+          model, and gives each berg's last observed position.</span>
+        <span class="st st--real">Real · sparse</span>
+      </div>
+      <div class="source-row">
+        <span class="nm">ERA5</span>
+        <span class="ds">Copernicus weather reanalysis: wind, temperature,
+          sea-level pressure. Drives the sea-ice forecast and the wind force on
+          icebergs.</span>
+        <span class="st st--real">Real · reanalysis</span>
+      </div>
+      <div class="source-row">
+        <span class="nm">ORAS5</span>
+        <span class="ds">Copernicus ocean reanalysis: currents, the water force
+          on icebergs.</span>
+        <span class="st st--real">Real · reanalysis</span>
+      </div>
+      <div class="source-row">
+        <span class="nm">MEOP-CTD</span>
+        <span class="ds">Seal-borne ocean profiles, a minor correction layer.
+          The real archive is 11.8 GB, so a labelled stand-in is used by
+          default.</span>
+        <span class="st st--syn">Stand-in</span>
+      </div>
+      <div class="source-row">
+        <span class="nm">Natural Earth</span>
+        <span class="ds">Coastlines, for drawing maps only.</span>
+        <span class="st st--real">Real · map only</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ finale ==== -->
+<section class="finale" id="finale">
+  <canvas id="finaleGlobe" aria-hidden="true"></canvas>
+  <div class="finale__in">
+    <div class="layers" id="layers">
+      <span>Choose</span>
+      <span>Assess</span>
+      <span>Alert</span>
+      <span>Compare</span>
+      <span>Decide</span>
+    </div>
+    <h2>The ice moves.<br><em>The route should too.</em></h2>
+    <p class="lede muted" style="max-width:52ch">Built on real satellite and
+      reanalysis records, measured on data it never saw, and honest about the
+      days it loses.</p>
+    <div class="finale__cta">
+      <a class="btn btn--primary" href="console.html">
+        Open the live console <span class="arrow">→</span></a>
+      <a class="btn btn--ghost" href="/docs" target="_blank" rel="noopener">
+        Explore the API <span class="arrow">↗</span></a>
+    </div>
+    <div class="finale__note">Plan a voyage for any ship in the fleet, or add
+      your own, between six gateway ports and fourteen Antarctic stations.</div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================== footer ==== -->
+<footer class="footer">
+  <div class="footer__in">
+    <div>
+      <div class="brand" style="margin-bottom:1rem">
+        <span class="brand__mark">POLARIS</span>
+      </div>
+      <p class="footer__note">AI-enabled Antarctic sea-ice and navigation
+        decision support. Built for SIH 2026 Problem Statement 59 (MoES /
+        NCPOR). Not an NCPOR or MoES publication, and not an operational
+        endorsement. Vessels in the fleet are modelled class profiles
+        calibrated from published particulars, named as profiles rather than
+        as the ships they are calibrated to. Decision support for a human
+        navigator, never autonomous navigation.</p>
+    </div>
+    <div>
+      <h5>Sections</h5>
+      <ul>
+        <li><a href="#brief">The problem statement, answered</a></li>
+        <li><a href="#forecast">T+7 days: sea-ice forecast</a></li>
+        <li><a href="#trajectory">T+7 days: iceberg trajectory</a></li>
+        <li><a href="#fuel">Fuel efficiency</a></li>
+        <li><a href="#validation">Metrics on held-out data</a></li>
+        <li><a href="#navigator">The navigator decides</a></li>
+        <li><a href="#case">Case study</a></li>
+        <li><a href="#landscape">Feature set</a></li>
+        <li><a href="#business">Users and commercialisation</a></li>
+        <li><a href="#data">Datasets used</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Data &amp; methodology</h5>
+      <ul>
+        <li><a href="console.html">Live operations console</a></li>
+        <li><a href="/docs" target="_blank" rel="noopener">REST API reference</a></li>
+        <li><a href="https://nsidc.org/data/nsidc-0051" target="_blank" rel="noopener">NSIDC-0051 ↗</a></li>
+        <li><a href="https://www.scp.byu.edu/data/iceberg/database1.html" target="_blank" rel="noopener">BYU/NIC iceberg database ↗</a></li>
+        <li><a href="https://iaato.org/" target="_blank" rel="noopener">IAATO statistics ↗</a></li>
+        <li><a href="https://www.imo.org/en/ourwork/safety/pages/polar-code.aspx" target="_blank" rel="noopener">IMO Polar Code ↗</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__base">
+    <span>Model versions: <span class="mono" id="footVersions">-</span></span>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/main.js?v=e7b34e10"></script>
+</body>
+</html>

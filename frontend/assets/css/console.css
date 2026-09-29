@@ -1,0 +1,1083 @@
+/* ============================================================================
+   POLARIS Operations Console
+
+   A three-column working surface rather than a scroll narrative: rails that
+   scroll independently around a chart that never moves. The layout is grid
+   with explicit `minmax(0, ...)` tracks throughout, so a long vessel name or
+   a wide table can never push the chart off screen.
+   ========================================================================= */
+
+.console-body {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------- header -- */
+.con-top {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.7rem clamp(0.9rem, 2vw, 1.6rem);
+  border-bottom: 1px solid var(--line);
+  background: var(--void);
+  z-index: 20;
+}
+.con-top .brand { text-decoration: none; flex: 0 0 auto; }
+.con-top__mid {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+}
+.con-top__right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* Live against snapshot. The console must never imply it is talking to a
+   server when it is reading a file, so this is a persistent chip, not a
+   toast that disappears. */
+.mode {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line); border-radius: 100px;
+  font-family: var(--font-mono); font-size: 0.62rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim);
+  white-space: nowrap;
+}
+.mode .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ghost); flex: 0 0 auto;
+}
+.mode.is-live .dot { background: var(--ok); box-shadow: 0 0 0 3px rgb(from var(--ok) r g b / 0.16); }
+.mode.is-live { color: var(--ok); border-color: rgb(from var(--ok) r g b / 0.4); }
+.mode.is-snap .dot { background: var(--warn); }
+.mode.is-snap { color: var(--warn); border-color: rgb(from var(--warn) r g b / 0.4); }
+
+.con-top__prov {
+  display: flex; gap: 0.4rem; flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: 0.56rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.prov-chip {
+  padding: 0.22rem 0.5rem; border-radius: 3px;
+  border: 1px solid var(--line); color: var(--faint);
+  white-space: nowrap;
+}
+.prov-chip.is-real { color: var(--cyan); border-color: rgb(from var(--cyan) r g b / 0.35); }
+.prov-chip.is-stand { color: var(--warn); border-color: rgb(from var(--warn) r g b / 0.35); }
+
+/* ----------------------------------------------------------------- grid -- */
+.con-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) minmax(0, 22rem);
+}
+
+.rail {
+  min-width: 0; min-height: 0;
+  overflow-y: auto; overflow-x: hidden;
+  background: var(--panel-2);
+  scrollbar-width: thin;
+}
+.rail--l { border-right: 1px solid var(--line); }
+.rail--r { border-left: 1px solid var(--line); }
+
+.pane {
+  padding: 1.1rem clamp(0.9rem, 1.4vw, 1.25rem);
+  border-bottom: 1px solid var(--line);
+}
+.pane__t {
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 0.62rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--dim); margin: 0 0 0.85rem;
+}
+.pane__x {
+  background: none; border: 0; cursor: pointer;
+  font-family: var(--font-mono); font-size: 0.58rem;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ghost);
+  padding: 0.15rem 0.3rem;
+}
+.pane__x:hover { color: var(--ice); }
+.pane__hint {
+  font-size: var(--t-micro); line-height: 1.6;
+  color: var(--faint); margin: 0 0 0.85rem;
+}
+.pane__cta { display: grid; gap: 0.5rem; margin-top: 0.85rem; }
+.wfull { width: 100%; justify-content: center; }
+
+/* --------------------------------------------------------------- fields -- */
+.field {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  background: var(--void);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+}
+.field:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+select.field { cursor: pointer; }
+
+.vessel-card {
+  margin-top: 0.8rem;
+  display: grid; gap: 0.35rem;
+  font-family: var(--font-mono); font-size: 0.66rem;
+  color: var(--dim);
+}
+.vessel-card .row {
+  display: flex; justify-content: space-between; gap: 0.75rem;
+}
+.vessel-card .row b { color: var(--ice); font-weight: 500; }
+.vessel-card .note {
+  margin-top: 0.4rem; font-family: var(--font-body);
+  font-size: var(--t-micro); line-height: 1.55; color: var(--faint);
+}
+.class-chip {
+  display: inline-block; padding: 0.16rem 0.45rem; border-radius: 3px;
+  background: rgb(from var(--blue) r g b / 0.14); color: var(--blue);
+  font-size: 0.62rem; letter-spacing: 0.1em;
+}
+
+.addform { margin-top: 0.85rem; display: grid; gap: 0.6rem; }
+.addform__note {
+  font-size: var(--t-micro); line-height: 1.55; color: var(--faint); margin: 0;
+}
+.addform label {
+  display: grid; gap: 0.3rem;
+  font-family: var(--font-mono); font-size: 0.6rem;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint);
+}
+.addform__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.addform__cta { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.addform__err {
+  font-size: var(--t-micro); color: var(--alert); line-height: 1.5;
+}
+
+/* ------------------------------------------------------------ waypoints -- */
+.wp {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 0.75rem; padding: 0.5rem 0.6rem; margin-bottom: 0.45rem;
+  border: 1px solid var(--line); border-radius: 3px;
+  cursor: pointer; transition: border-color 0.2s var(--ease);
+}
+.wp:hover { border-color: var(--blue); }
+.wp.is-arm { border-color: var(--blue); background: rgb(from var(--blue) r g b / 0.08); }
+.wp__k {
+  font-family: var(--font-mono); font-size: 0.6rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);
+}
+.wp__v {
+  font-family: var(--font-mono); font-size: 0.68rem; color: var(--ice);
+  text-align: right;
+}
+
+.preset-row { margin-top: 0.7rem; }
+.preset-row__k {
+  font-family: var(--font-mono); font-size: 0.58rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);
+}
+.presets { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; }
+.preset {
+  padding: 0.28rem 0.55rem; border-radius: 3px; cursor: pointer;
+  border: 1px solid var(--line); background: none; color: var(--dim);
+  font-family: var(--font-mono); font-size: 0.6rem;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.preset:hover { color: var(--ice); border-color: var(--blue); }
+
+/* --------------------------------------------------------------- layers -- */
+.layers-list { display: grid; gap: 0.15rem; }
+.layer {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.38rem 0.3rem; cursor: pointer; border-radius: 3px;
+  font-size: 0.78rem; color: var(--dim);
+}
+.layer:hover { background: var(--panel); color: var(--ice); }
+.layer input { accent-color: var(--blue); cursor: pointer; }
+.layer .sw {
+  width: 10px; height: 10px; border-radius: 2px; flex: 0 0 auto;
+}
+
+/* ---------------------------------------------------------------- stage -- */
+.stage {
+  min-width: 0; min-height: 0;
+  display: flex; flex-direction: column;
+  background: var(--void);
+}
+.stage__canvas {
+  position: relative;
+  flex: 1 1 auto; min-height: 0;
+}
+.stage__canvas canvas { width: 100%; height: 100%; display: block; }
+
+.stage__tl, .stage__tr, .stage__bl, .stage__br {
+  position: absolute; z-index: 3; pointer-events: none;
+}
+.stage__tl { top: 0.85rem; left: 0.9rem; }
+.stage__tr { top: 0.85rem; right: 0.9rem; }
+.stage__bl { bottom: 2.9rem; left: 0.9rem; }
+.stage__br { bottom: 0.85rem; right: 0.9rem; }
+
+.tag-row { display: flex; gap: 0.4rem; flex-wrap: wrap; max-width: 30rem; }
+.date-plate { text-align: right; }
+.date-plate__d {
+  display: block; font-family: var(--font-mono); font-size: 0.95rem;
+  color: var(--ice); letter-spacing: 0.04em;
+}
+.date-plate__l {
+  display: block; font-family: var(--font-mono); font-size: 0.6rem;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint);
+  margin-top: 0.15rem;
+}
+.legend-box__t {
+  font-family: var(--font-mono); font-size: 0.58rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);
+  margin-bottom: 0.3rem;
+}
+.readout {
+  font-size: 0.66rem; color: var(--dim);
+  background: rgb(from var(--void) r g b / 0.7);
+  padding: 0.3rem 0.5rem; border-radius: 3px;
+}
+
+.stage__busy {
+  position: absolute; inset: 0; z-index: 6;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 0.9rem;
+  background: rgb(from var(--void) r g b / 0.55);
+  backdrop-filter: blur(2px);
+}
+.stage__busy .spin {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid var(--line); border-top-color: var(--blue);
+  animation: conspin 0.75s linear infinite;
+}
+.stage__busy em {
+  font-family: var(--font-mono); font-style: normal; font-size: 0.64rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim);
+}
+@keyframes conspin { to { transform: rotate(360deg); } }
+
+/* -------------------------------------------------------------- scrubber -- */
+.scrub {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'k range now' '. ticks .';
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  padding: 0.75rem clamp(0.9rem, 2vw, 1.5rem) 0.9rem;
+  border-top: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.scrub__k {
+  grid-area: k;
+  font-family: var(--font-mono); font-size: 0.6rem;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint);
+}
+.scrub input[type=range] { grid-area: range; width: 100%; accent-color: var(--blue); }
+.scrub__ticks {
+  grid-area: ticks;
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 0.55rem; color: var(--ghost);
+}
+.scrub__now {
+  grid-area: now;
+  font-size: 0.66rem; color: var(--ice); white-space: nowrap;
+  min-width: 7rem; text-align: right;
+}
+
+/* ------------------------------------------------------------ route opts -- */
+.opts { display: grid; gap: 0.5rem; }
+.opt {
+  border: 1px solid var(--line); border-radius: 3px;
+  padding: 0.65rem 0.7rem; cursor: pointer;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.opt:hover { border-color: var(--blue); }
+.opt.is-on { border-color: var(--blue); background: rgb(from var(--blue) r g b / 0.09); }
+.opt__h {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.6rem; margin-bottom: 0.45rem;
+}
+.opt__n {
+  font-family: var(--font-mono); font-size: 0.64rem;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ice);
+}
+.opt__band {
+  font-family: var(--font-mono); font-size: 0.56rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.14rem 0.4rem; border-radius: 3px;
+}
+.opt__g {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem;
+}
+.opt__g div { min-width: 0; }
+.opt__g span {
+  display: block; font-family: var(--font-mono); font-size: 0.55rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint);
+}
+.opt__g b {
+  display: block; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--ice); font-weight: 500; margin-top: 0.1rem;
+}
+
+.tradeoff {
+  margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 0.62rem; color: var(--faint);
+  line-height: 1.7;
+}
+.tradeoff b { color: var(--cyan); font-weight: 500; }
+
+.delta {
+  margin-top: 0.8rem; display: grid; gap: 0.3rem;
+  font-family: var(--font-mono); font-size: 0.66rem;
+}
+.delta .row { display: flex; justify-content: space-between; gap: 0.75rem; }
+.delta .row b { font-weight: 500; }
+.delta .up { color: var(--alert); }
+.delta .dn { color: var(--ok); }
+
+/* ----------------------------------------------------------- advisories -- */
+.adv-list { display: grid; gap: 0.45rem; }
+.adv-empty { font-size: var(--t-micro); color: var(--ghost); }
+.adv {
+  border-left: 2px solid var(--line);
+  padding: 0.45rem 0 0.45rem 0.65rem;
+}
+.adv__c {
+  font-family: var(--font-mono); font-size: 0.56rem;
+  letter-spacing: 0.12em; color: var(--faint);
+}
+.adv__t { font-size: 0.78rem; color: var(--ice); margin: 0.15rem 0 0.2rem; }
+.adv__m { font-size: var(--t-micro); line-height: 1.55; color: var(--faint); }
+
+/* ------------------------------------------------------- api inspector -- */
+.pane--api { border-bottom: 0; }
+.api-log {
+  display: grid; gap: 0.25rem;
+  max-height: 16rem; overflow-y: auto;
+  font-size: 0.6rem; scrollbar-width: thin;
+}
+.api-row {
+  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  gap: 0.45rem; align-items: baseline;
+  padding: 0.28rem 0; border-bottom: 1px solid var(--line);
+}
+.api-row__m { color: var(--blue); letter-spacing: 0.06em; }
+.api-row__p {
+  color: var(--dim); overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.api-row__s { color: var(--ok); }
+.api-row__s.bad { color: var(--alert); }
+
+/* --------------------------------------------------------- responsive --- */
+/* Below a working-desktop width the three-column surface stops being a
+   console and starts being a squeeze, so it becomes one scrolling column
+   with the chart given a fixed height. */
+@media (max-width: 1180px) {
+  .console-body { height: auto; overflow: visible; }
+  .con-grid { grid-template-columns: minmax(0, 1fr); }
+  .rail--l, .rail--r { border: 0; border-bottom: 1px solid var(--line); }
+  .stage { order: -1; }
+  .stage__canvas { height: 62vh; min-height: 22rem; }
+  .con-top { position: sticky; top: 0; }
+  .con-top__prov { display: none; }
+}
+@media (max-width: 720px) {
+  .con-top { flex-wrap: wrap; gap: 0.6rem 1rem; }
+  .con-top__mid { order: 3; width: 100%; justify-content: flex-start; }
+  .stage__canvas { height: 54vh; }
+  .stage__bl, .stage__tl { display: none; }
+  .addform__row { grid-template-columns: 1fr; }
+}
+
+
+/* ------------------------------------------------------- view switcher -- */
+.seg {
+  flex: 0 0 auto;
+  display: inline-flex; padding: 2px; gap: 2px;
+  border: 1px solid var(--line); border-radius: 5px;
+  background: var(--panel-2);
+}
+.seg__b {
+  display: inline-flex; align-items: center; gap: 0.42rem;
+  padding: 0.36rem 0.7rem; border: 0; border-radius: 3px; cursor: pointer;
+  background: none; color: var(--faint);
+  font-family: var(--font-mono); font-size: 0.62rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  transition: color 0.18s var(--ease), background 0.18s var(--ease);
+}
+.seg__b svg {
+  width: 13px; height: 13px; fill: none; stroke: currentColor;
+  stroke-width: 1.3;
+}
+.seg__b:hover { color: var(--ice); }
+.seg__b.is-on { background: var(--blue); color: #fff; }
+
+/* ------------------------------------------------------ empty-state --- */
+.stage__empty {
+  position: absolute; inset: 0; z-index: 4;
+  display: grid; place-items: center; pointer-events: none;
+  padding: 1.5rem;
+}
+.stage__empty-in {
+  max-width: 28rem; text-align: center;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--line); border-radius: 4px;
+  background: rgb(from var(--void) r g b / 0.82);
+  font-size: var(--t-micro); line-height: 1.7; color: var(--faint);
+}
+.stage__empty-in b {
+  display: block; margin-bottom: 0.35rem;
+  font-family: var(--font-display); font-size: 0.95rem; color: var(--ice);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------- passage summary -- */
+.pane--summary { background: rgb(from var(--blue) r g b / 0.05); }
+.sum__hero {
+  padding-bottom: 0.8rem; margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.sum__k {
+  display: block;
+  font-family: var(--font-mono); font-size: 0.58rem;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint);
+}
+.sum__eta {
+  display: block; margin: 0.2rem 0 0.1rem;
+  font-family: var(--font-display); font-size: 1.5rem;
+  font-weight: 500; color: var(--ice); letter-spacing: -0.01em;
+}
+
+
+/* Components that set their own `display` need an explicit hidden state:
+   the attribute alone is only a UA rule and loses to any author display.
+   Kept next to the components rather than only in tokens.css so the two
+   cannot drift apart. */
+.stage__busy[hidden],
+.stage__empty[hidden],
+.addform[hidden],
+.delta[hidden],
+.tradeoff[hidden],
+.pane--summary[hidden],
+.howto[hidden] { display: none !important; }
+
+
+/* ======================================================= console v2 ===== */
+/* Datum strip: what a bridge wants to know about the data, in operational
+   language rather than "API online". */
+.datum {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; align-items: center; gap: 0.55rem; justify-content: center;
+  font-size: 0.64rem; letter-spacing: 0.1em; color: var(--dim);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.datum__k {
+  padding: 0.16rem 0.42rem; border-radius: 3px;
+  background: rgb(from var(--blue) r g b / 0.16); color: var(--blue);
+  letter-spacing: 0.16em;
+}
+
+.icon-btn {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 4px; cursor: pointer;
+  background: none; border: 1px solid var(--line); color: var(--dim);
+}
+.icon-btn svg { width: 16px; height: 16px; }
+.icon-btn:hover { color: var(--ice); border-color: var(--blue); }
+
+/* ------------------------------------------------------- field labels -- */
+.fld { display: grid; gap: 0.3rem; margin-bottom: 0.55rem; }
+.fld__k {
+  font-family: var(--font-mono); font-size: 0.6rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);
+}
+.place-note {
+  font-size: var(--t-micro); line-height: 1.55; color: var(--faint);
+  margin: -0.2rem 0 0.7rem;
+}
+.place-note b { color: var(--ice); font-weight: 500; }
+.place-note:empty { display: none; }
+.pane__n { font-family: var(--font-mono); font-size: 0.66rem; color: var(--warn); }
+
+.chk {
+  display: flex; align-items: center; gap: 0.55rem;
+  margin: 0.8rem 0 0.5rem; cursor: pointer;
+  font-size: 0.78rem; color: var(--dim);
+}
+.chk input { accent-color: var(--blue); cursor: pointer; }
+.chk:hover { color: var(--ice); }
+
+.tol-read {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-top: 0.3rem; font-size: 0.58rem; color: var(--ghost);
+}
+.tol-read b { font-size: 0.92rem; color: var(--blue); }
+#tolRange, #clockRange { width: 100%; accent-color: var(--blue); }
+
+/* ------------------------------------------------------- empty state --- */
+.stage__empty {
+  position: absolute; inset: 0; z-index: 4;
+  display: grid; place-items: center; pointer-events: none; padding: 1.5rem;
+}
+.stage__empty-in {
+  max-width: 30rem; text-align: center; padding: 1.1rem 1.4rem;
+  border: 1px solid var(--line); border-radius: 4px;
+  background: rgb(from var(--void) r g b / 0.84);
+  font-size: var(--t-micro); line-height: 1.7; color: var(--faint);
+}
+.stage__empty-in b {
+  display: block; margin-bottom: 0.35rem;
+  font-family: var(--font-display); font-size: 0.95rem; color: var(--ice);
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------ passage clock -- */
+/* The hull's position in TIME, not a forecast-lead slider. It is the spine of
+   the console, so it gets its own band under the chart. */
+.clock {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; gap: 0.9rem;
+  padding: 0.7rem clamp(0.9rem, 2vw, 1.5rem) 0.8rem;
+  border-top: 1px solid var(--line); background: var(--panel-2);
+}
+.clock__play {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+  background: var(--blue); border: 0; color: #fff;
+}
+.clock__play svg { width: 14px; height: 14px; fill: currentColor; }
+.clock__play:disabled { background: var(--line); color: var(--ghost); cursor: default; }
+.clock__body { min-width: 0; }
+.clock__marks {
+  display: flex; justify-content: space-between; margin-top: 0.15rem;
+  font-family: var(--font-mono); font-size: 0.54rem; color: var(--ghost);
+}
+.clock__read { text-align: right; min-width: 9.5rem; }
+.clock__read b {
+  display: block; font-size: 1rem; color: var(--ice); letter-spacing: 0.02em;
+}
+.clock__read span { font-size: 0.6rem; color: var(--faint); }
+
+/* --------------------------------------------------- passage summary --- */
+.pane--summary { background: rgb(from var(--blue) r g b / 0.05); }
+.sum__hero { padding: 0; margin: 0; border: 0; }
+.sum__k {
+  display: block; font-family: var(--font-mono); font-size: 0.56rem;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint);
+}
+.sum__eta {
+  display: block; margin: 0.2rem 0 0.1rem;
+  font-family: var(--font-display); font-size: 1.42rem; font-weight: 500;
+  color: var(--ice); letter-spacing: -0.01em;
+}
+.sum__now {
+  display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem;
+  margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid var(--line);
+  font-size: 0.62rem;
+}
+.sum__now span { color: var(--faint); }
+.sum__now b { color: var(--ice); font-weight: 500; text-align: right; }
+.sum__now:empty { display: none; }
+
+/* -------------------------------------------------------- conflicts --- */
+.cf-list { display: grid; gap: 0.4rem; }
+.cf {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  background: none; border: 1px solid var(--line); border-left-width: 2px;
+  border-radius: 3px; padding: 0.55rem 0.65rem; color: inherit;
+  transition: background 0.18s var(--ease);
+}
+.cf:hover { background: var(--panel); }
+.cf__h {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 0.6rem; margin-bottom: 0.4rem;
+}
+.cf__h b { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ice); }
+.cf__h span {
+  font-family: var(--font-mono); font-size: 0.56rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.cf__g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+.cf__g span {
+  display: block; font-size: 0.5rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--faint);
+}
+.cf__g b { display: block; font-size: 0.76rem; color: var(--ice); font-weight: 500; }
+.cf__r { margin-top: 0.35rem; font-size: 0.56rem; color: var(--ghost); }
+
+.cf-foot {
+  margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid var(--line);
+  font-size: var(--t-micro); line-height: 1.6; color: var(--faint);
+}
+.cf-act {
+  display: inline-block; margin-top: 0.5rem; cursor: pointer;
+  padding: 0.3rem 0.6rem; border-radius: 3px;
+  background: var(--blue); border: 0; color: #fff;
+  font-family: var(--font-mono); font-size: 0.6rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.cf-act:hover { filter: brightness(1.12); }
+
+/* ----------------------------------------------------- hazard legend -- */
+.haz-ramp {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  font-family: var(--font-mono); font-size: 0.52rem; color: var(--faint);
+}
+.haz-ramp i {
+  grid-column: 1 / -1; height: 7px; border-radius: 2px; margin-bottom: 0.2rem;
+  background: linear-gradient(90deg,
+    rgba(255,150,120,0.18), rgba(255,95,70,0.5), rgba(255,40,20,0.85));
+}
+.haz-ramp span:nth-child(3) { text-align: center; }
+.haz-ramp span:nth-child(4) { text-align: right; }
+
+/* --------------------------------------------------------- diagnostics -- */
+.drawer {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgb(from var(--void) r g b / 0.6);
+}
+.drawer__panel {
+  position: absolute; inset: 0 0 0 auto; width: min(30rem, 100%);
+  background: var(--panel-2); border-left: 1px solid var(--line);
+  overflow-y: auto; padding: 1.2rem 1.35rem 2rem;
+}
+.drawer__head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+.drawer__head h2 { font-size: 1.05rem; font-weight: 500; color: var(--ice); }
+.drawer__x {
+  background: none; border: 0; cursor: pointer; font-size: 1.5rem;
+  line-height: 1; color: var(--faint); padding: 0 0.3rem;
+}
+.drawer__x:hover { color: var(--ice); }
+.drawer__sec { margin-bottom: 1.6rem; }
+.drawer__sec h3 {
+  font-family: var(--font-mono); font-size: 0.6rem;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim);
+  margin-bottom: 0.5rem;
+}
+.drawer__p {
+  font-size: var(--t-micro); line-height: 1.6; color: var(--faint);
+  margin-bottom: 0.7rem;
+}
+.prov-list { display: grid; gap: 0.45rem; }
+.prov {
+  display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.6rem;
+  padding: 0.5rem 0.6rem; border: 1px solid var(--line); border-radius: 3px;
+}
+.prov b { font-size: 0.76rem; color: var(--ice); font-weight: 500; }
+.prov span { font-family: var(--font-mono); font-size: 0.58rem; color: var(--faint); }
+.prov em {
+  grid-row: 1; grid-column: 2; font-style: normal;
+  font-family: var(--font-mono); font-size: 0.56rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.prov small {
+  grid-column: 1 / -1; margin-top: 0.25rem;
+  font-size: var(--t-micro); line-height: 1.5; color: var(--ghost);
+}
+.prov.is-real em { color: var(--cyan); }
+.prov.is-stand em { color: var(--warn); }
+
+@media (max-width: 1180px) {
+  .clock { grid-template-columns: auto minmax(0, 1fr); }
+  .clock__read { grid-column: 1 / -1; text-align: left; }
+  .datum { display: none; }
+}
+
+.tol-effect {
+  margin-top: 0.6rem; padding: 0.5rem 0.6rem;
+  border-left: 2px solid var(--blue); border-radius: 0 3px 3px 0;
+  background: rgb(from var(--blue) r g b / 0.07);
+  font-size: var(--t-micro); line-height: 1.55; color: var(--faint);
+}
+.tol-effect[hidden] { display: none !important; }
+
+
+/* ---------------------------------------------------------- chart legend -- */
+/* Three different things on this chart are circles. Without a key, violet
+   bergs, severity rings and the probability wash are unexplained. */
+.legend-panel {
+  position: absolute; top: 3.4rem; right: 0.9rem; z-index: 7;
+  width: min(19rem, calc(100% - 1.8rem));
+  max-height: calc(100% - 4.5rem); overflow-y: auto;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--line); border-radius: 5px;
+  background: var(--panel);
+  box-shadow: 0 10px 34px rgb(from var(--void) r g b / 0.5);
+}
+.legend-panel[hidden] { display: none !important; }
+.legend-panel__head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 0.7rem;
+}
+.legend-panel__head h3 {
+  font-family: var(--font-mono); font-size: 0.6rem;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim);
+}
+.legend-panel__x {
+  background: none; border: 0; cursor: pointer; font-size: 1.15rem;
+  line-height: 1; color: var(--faint); padding: 0 0.2rem;
+}
+.legend-panel__x:hover { color: var(--ice); }
+
+.lg__grp { margin-bottom: 0.85rem; }
+.lg__grp:last-child { margin-bottom: 0; }
+.lg__grp h4 {
+  font-family: var(--font-mono); font-size: 0.55rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);
+  margin-bottom: 0.35rem;
+}
+.lg__row {
+  display: grid; grid-template-columns: 18px 1fr; gap: 0.5rem;
+  align-items: center; margin-bottom: 0.28rem;
+  font-size: 0.7rem; line-height: 1.4; color: var(--dim);
+}
+.lg__sw { display: block; width: 14px; height: 10px; }
+.lg__ship {
+  width: 0; height: 0; margin-left: 3px;
+  border-left: 5px solid transparent; border-right: 5px solid transparent;
+  border-bottom: 11px solid var(--ice);
+}
+.lg__ramp { display: block; width: 16px; height: 10px; border-radius: 2px; }
+.lg__ramp--ice {
+  background: linear-gradient(90deg, var(--map-bg), var(--ice));
+  border: 1px solid var(--line);
+}
+.lg__ramp--haz {
+  background: linear-gradient(90deg,
+    rgba(var(--haz-lo), 0.25), rgb(var(--haz-hi)));
+}
+
+@media (max-width: 720px) {
+  .legend-panel { top: auto; bottom: 0.9rem; right: 0.9rem; left: 0.9rem;
+                  width: auto; max-height: 55%; }
+}
+
+/* ======================================================= the passage gate ==
+   Raised when an iceberg breaches its credible radius. It sits over the
+   chart because it is not a note to read later: at danger it is the reason
+   the passage clock has stopped. */
+.gate {
+  position: absolute; left: 50%; top: 1rem; transform: translateX(-50%);
+  z-index: 6; display: flex; gap: 0.85rem; align-items: flex-start;
+  width: min(46rem, calc(100% - 2rem));
+  padding: 0.85rem 1rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgb(from var(--gate-tone, #c2500a) r g b / 0.55);
+  border-left: 4px solid var(--gate-tone, #c2500a);
+  background: var(--panel, #fff);
+  box-shadow: 0 10px 34px rgb(0 0 0 / 0.18);
+  backdrop-filter: blur(6px);
+}
+.gate[hidden] { display: none; }
+/* Dismiss: hides this alert until the route changes. Never decides. */
+.gate { padding-right: 2.6rem; }
+.gate__x {
+  position: absolute; top: 0.45rem; right: 0.5rem;
+  width: 1.9rem; height: 1.9rem; border-radius: 0.4rem;
+  display: grid; place-items: center;
+  border: 1px solid transparent; background: transparent;
+  color: var(--ink-3, #6b7a89); font-size: 1.25rem; line-height: 1;
+  cursor: pointer;
+}
+.gate__x:hover { color: var(--gate-tone, #c2500a); border-color: currentColor; }
+.gate__x:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.gate__k {
+  font: 600 0.62rem/1 var(--mono, ui-monospace, monospace);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding-top: 0.25rem; white-space: nowrap;
+}
+.gate__main { min-width: 0; flex: 1; }
+.gate__main b { display: block; font-size: 0.93rem; margin-bottom: 0.3rem; }
+.gate__main p {
+  margin: 0 0 0.6rem; font-size: 0.8rem; line-height: 1.45;
+  color: var(--ink-2, #4a5866);
+}
+.gate__acts { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.gate__go {
+  display: inline-flex; flex-direction: column; gap: 0.15rem;
+  padding: 0.45rem 0.8rem; border-radius: 0.45rem; cursor: pointer;
+  border: 1px solid var(--route-avoid); background: var(--route-avoid);
+  color: #fff; font-size: 0.78rem; font-weight: 600; text-align: left;
+}
+.gate__go:hover { filter: brightness(1.08); }
+.gate__go em {
+  font-style: normal; font-weight: 400; opacity: 0.85;
+  font-family: var(--mono, ui-monospace, monospace); font-size: 0.68rem;
+}
+.gate__alt {
+  padding: 0.45rem 0.8rem; border-radius: 0.45rem; cursor: pointer;
+  border: 1px solid var(--line, #ccd6e0); background: transparent;
+  color: var(--ink-2, #4a5866); font-size: 0.78rem;
+}
+.gate__alt:hover { border-color: var(--gate-tone); color: var(--gate-tone); }
+.gate__locked, .gate__acked, .gate__none, .gate__wait {
+  font-size: 0.74rem; color: var(--ink-3, #6b7a89);
+  display: inline-flex; align-items: center; gap: 0.4rem;
+}
+.gate__locked { color: var(--cf-critical); font-weight: 500; }
+.gate__acked  { color: var(--cf-warning); font-weight: 500; }
+
+@keyframes gate-nudge {
+  0%, 100% { transform: translateX(-50%); }
+  25%      { transform: translateX(calc(-50% - 6px)); }
+  75%      { transform: translateX(calc(-50% + 6px)); }
+}
+.gate--nudge { animation: gate-nudge 0.32s ease-in-out 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gate--nudge { animation: none; }
+}
+
+/* ------------------------------------------- route cards: the comparison
+   Each card is compared on its ETA and on the fuel and CO2 it saves; those
+   are the prominent figures. One status line where there is something to
+   say. The selected route's checks sit once, in the assessment pane. */
+.opt__g--cmp b { font-size: 0.9rem; font-weight: 600; }
+.opt__g--cmp i {
+  display: block; margin-top: 0.05rem; font-style: normal; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 0.56rem; color: var(--faint);
+}
+.opt__v--save { color: var(--ok) !important; }
+.opt__v--cost { color: var(--cf-warning) !important; }
+.opt__st {
+  margin-top: 0.45rem; font-family: var(--font-mono); font-size: 0.6rem;
+  color: var(--faint);
+}
+
+/* The selected route's assessment: IMO POLARIS and the three route checks. */
+.as {
+  display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.6rem;
+  font-size: 0.64rem;
+}
+.as span { color: var(--faint); }
+.as b { font-weight: 500; text-align: right; }
+
+.baseline-note {
+  margin-top: 0.6rem; padding: 0.55rem 0.65rem;
+  border-radius: 0.45rem; border: 1px dashed var(--line, #ccd6e0);
+  font-size: 0.72rem; line-height: 1.5; color: var(--ink-3, #6b7a89);
+}
+.baseline-note b { color: var(--ink-2, #4a5866); font-weight: 600; }
+.baseline-note__beset { color: var(--cf-warning); }
+
+.cf-foot__ptr { display: block; margin-top: 0.3rem; opacity: 0.75; }
+
+@media (max-width: 860px) {
+  .gate { flex-direction: column; gap: 0.5rem; top: 0.6rem; }
+}
+
+/* ============================================ legibility and decluttering ==
+   Fixes to marks that were present but hard to read, and to panels that
+   were spending screen on things a navigator does not act on. */
+
+/* The departure field: a dark instrument chip in both themes, so the date
+   reads at a glance. `color-scheme: dark` makes the browser draw its own
+   calendar glyph and picker in light-on-dark to match. */
+.field[type="date"] {
+  background: #0e1622;
+  border-color: #3a4658;
+  color: #eef4fa;
+  color-scheme: dark;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.field[type="date"]:hover { border-color: #5a6b80; }
+.field[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 1;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 3px;
+}
+.field[type="date"]::-webkit-calendar-picker-indicator:hover {
+  background: rgba(78, 168, 255, 0.28);
+}
+
+/* The forecast-lead plate over the chart. --faint is tuned for body text on
+   a panel, not for a label sitting on a saturated ice field. */
+.date-plate__l {
+  color: var(--ink-2, #4a5866);
+  font-weight: 600;
+  opacity: 0.95;
+}
+.date-plate__d { font-weight: 600; }
+
+/* The chart key: one compact strip, not two stacked blocks. */
+.legend-box--slim { padding: 0.4rem 0.55rem; display: grid; gap: 0.3rem; }
+.legend-box--slim .legend-box__row {
+  display: flex; align-items: center; gap: 0.45rem;
+}
+.legend-box--slim .legend-box__t {
+  margin-bottom: 0; min-width: 2.1rem; letter-spacing: 0.1em;
+  color: var(--ink-2, #4a5866);
+}
+.legend-box--slim .legend-box__row[hidden] { display: none; }
+.haz-ramp--slim { width: 104px; }
+/* The ice ramp is an SVG sized to 100% of its box. Left to flex, that box
+   grew to fill the overlay and the ramp and its labels blew up with it. */
+.legend-box--slim #iceLegendBox { width: 104px; flex: none; }
+
+/* Only bergs that need a decision get a chart tag. */
+.tag--alert { font-weight: 600; }
+
+.cf-foot__ptr { display: block; margin-top: 0.3rem; opacity: 0.75; }
+
+.baseline-note { display: grid; gap: 0.25rem; }
+.baseline-note__fig {
+  font-size: 0.82rem; font-weight: 600; color: var(--ink, #10151b);
+  letter-spacing: 0.01em;
+}
+.baseline-note__sub { font-size: 0.7rem; line-height: 1.45; }
+
+.gate__more {
+  font-size: 0.72rem; color: var(--ink-3, #6b7a89);
+  width: 100%; margin-top: 0.15rem;
+}
+.gate__none b { color: var(--cf-critical); }
+
+/* ------------------------------------------- the advisory (relaxed) route */
+.relax-note {
+  margin-top: 0.6rem; padding: 0.6rem 0.7rem; display: grid; gap: 0.3rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgb(from var(--cf-warning) r g b / 0.5);
+  border-left: 3px solid var(--cf-warning);
+  background: rgb(from var(--cf-warning) r g b / 0.07);
+  font-size: 0.73rem; line-height: 1.5;
+}
+.relax-note--severe {
+  border-color: rgb(from var(--cf-critical) r g b / 0.55);
+  border-left-color: var(--cf-critical);
+  background: rgb(from var(--cf-critical) r g b / 0.07);
+}
+.relax-note b { font-size: 0.8rem; color: var(--cf-warning); }
+.relax-note--severe b { color: var(--cf-critical); }
+.relax-note__why { color: var(--ink-2, #4a5866); }
+.relax-note__lift,
+.relax-note__fig {
+  font-size: 0.68rem; color: var(--ink-3, #6b7a89);
+}
+.relax-note--severe .relax-note__fig { color: var(--cf-critical); font-weight: 600; }
+
+.opt--advisory { border-color: var(--cf-critical); }
+.opt--advisory.is-on {
+  background: rgb(from var(--cf-critical) r g b / 0.08);
+  border-color: var(--cf-critical);
+}
+
+/* ------------------------------------------------------------------ toast */
+.toast {
+  position: absolute; left: 50%; top: 1rem;
+  transform: translate(-50%, -12px);
+  z-index: 7; pointer-events: none;
+  display: grid; gap: 0.15rem;
+  padding: 0.6rem 0.95rem; border-radius: 0.6rem;
+  border: 1px solid var(--line, #ccd6e0);
+  border-left: 3px solid var(--route-avoid);
+  background: var(--panel, #fff);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.16);
+  opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease;
+  max-width: min(32rem, calc(100% - 2rem));
+}
+.toast[hidden] { display: none; }
+.toast--in { opacity: 1; transform: translate(-50%, 0); }
+.toast b { font-size: 0.86rem; }
+.toast span { font-size: 0.76rem; color: var(--ink-2, #4a5866); }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast { transition: none; }
+}
+
+/* CPA and TCPA are spelled out on hover. */
+.gate abbr { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+
+/* ----------------------------------------------------- compact advisories
+   One line each; opened for the full message. The Shokalskiy comparison,
+   where an advisory makes it, stays visible under the title. */
+.pane--adv .adv-list { gap: 0.2rem; }
+.pane--adv .adv { padding: 0.22rem 0 0.22rem 0.5rem; }
+.pane--adv .adv summary {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.45rem;
+  cursor: pointer; list-style: none;
+}
+.pane--adv .adv summary::-webkit-details-marker { display: none; }
+.pane--adv .adv__c { font-size: 0.52rem; flex: none; }
+.pane--adv .adv__t {
+  flex: 1 1 8rem; min-width: 0; margin: 0; font-size: 0.66rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pane--adv .adv[open] .adv__t { white-space: normal; }
+.pane--adv .adv__s {
+  flex-basis: 100%; font-size: 0.6rem; line-height: 1.45; color: var(--dim);
+}
+.pane--adv .adv__m { margin-top: 0.2rem; font-size: 0.6rem; line-height: 1.5; }
+
+/* ------------------------------------------------------------ guided tour */
+.tour { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.tour__ring {
+  position: fixed; border-radius: 0.6rem; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--blue, #1f6fd1), 0 0 0 9999px rgb(8 14 22 / 0.42);
+  transition: all 0.25s ease;
+}
+.tour__ring[hidden] { display: none; }
+.tour__card {
+  position: fixed; pointer-events: auto; padding: 0.9rem 1rem;
+  border-radius: 0.7rem; border: 1px solid var(--line, #ccd6e0);
+  background: var(--panel, #fff); color: var(--ink, #10151b);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.28);
+}
+.tour__k { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.tour__t { margin: 0.25rem 0 0.4rem; font-size: 0.98rem; }
+.tour__p { margin: 0 0 0.7rem; font-size: 0.8rem; line-height: 1.5; color: var(--dim); }
+.tour__err { margin: -0.3rem 0 0.7rem; font-size: 0.74rem; color: var(--cf-critical, #c0392b); }
+.tour__err[hidden] { display: none; }
+.tour__acts { display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap; }
+/* While radar plays, the chart stays in full view: an outline, no shade. */
+.tour__ring--clear { box-shadow: 0 0 0 2px var(--blue, #1f6fd1); }
+/* What the tour selected, in step 1. */
+.tour__list {
+  display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.75rem;
+  margin: 0 0 0.6rem; font-size: 0.7rem;
+}
+.tour__list[hidden] { display: none; }
+.tour__list dt { color: var(--faint); }
+.tour__list dd { margin: 0; color: var(--ice); font-weight: 500; }
+/* The reading time before the next step. */
+.tour__bar {
+  height: 2px; margin: -0.2rem 0 0.65rem; border-radius: 2px; overflow: hidden;
+  background: rgb(from var(--blue, #1f6fd1) r g b / 0.15);
+}
+.tour__bar i { display: block; height: 100%; width: 0; background: var(--blue, #1f6fd1); }
+.tour__bar.is-busy i { width: 100% !important; transition: none !important; opacity: 0.35; }
+@media (prefers-reduced-motion: reduce) { .tour__ring { transition: none; } }
+
+/* ---------------------------------------------------------------- what if */
+.wi__ctl { display: grid; gap: 0.45rem; }
+.wi__out { margin-top: 0.6rem; font-size: 0.62rem; }
+.wi__t { width: 100%; border-collapse: collapse; }
+.wi__t th, .wi__t td { padding: 0.22rem 0.25rem; text-align: right; white-space: nowrap; }
+.wi__t th:first-child { text-align: left; color: var(--faint); font-weight: 500; }
+.wi__t thead th { color: var(--faint); font-weight: 500; border-bottom: 1px solid var(--line); }
+.wi__t tbody tr + tr td, .wi__t tbody tr + tr th { border-top: 1px dashed var(--line); }
+.wi__note { display: block; margin-top: 0.45rem; color: var(--faint); line-height: 1.5;
+  white-space: normal; }

@@ -1,0 +1,12 @@
+/data/
+/exports/
+.env
+.git/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+notebooks/
+
+# frontend/data holds the presentation snapshot and coastlines: keep it.
+!frontend/data/

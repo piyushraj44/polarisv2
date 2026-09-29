@@ -1,0 +1,6 @@
+# Extras for analysis and plotting. Not needed to run the API.
+-r requirements.txt
+
+matplotlib>=3.9
+seaborn>=0.13
+jupyter>=1.0

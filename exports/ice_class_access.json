@@ -1,0 +1,160 @@
+{
+ "definition": "A station is reachable for a hull if the router finds a corridor inside the hull's ice limit, on the one-day forecast from that date, from at least one gateway port.",
+ "ports": [
+  "Ushuaia",
+  "Hobart",
+  "Punta Arenas",
+  "Port Louis",
+  "Lyttelton",
+  "Cape Town"
+ ],
+ "stations": [
+  "Esperanza",
+  "Casey",
+  "Davis",
+  "Mawson",
+  "Great Wall",
+  "Zhongshan",
+  "Dumont d'Urville",
+  "Neumayer III",
+  "Bharati",
+  "Maitri",
+  "Jang Bogo",
+  "Mirny",
+  "Rothera",
+  "McMurdo"
+ ],
+ "dates": {
+  "2023-09-15": {
+   "PC5 resupply vessel": {
+    "ice_class": "PC5",
+    "reachable": [
+     "Casey",
+     "Davis",
+     "Mawson",
+     "Great Wall",
+     "Zhongshan",
+     "Dumont d'Urville",
+     "Bharati",
+     "Mirny",
+     "Rothera"
+    ],
+    "count": 9
+   },
+   "PC3 heavy icebreaker": {
+    "ice_class": "PC3",
+    "reachable": [
+     "Esperanza",
+     "Casey",
+     "Davis",
+     "Mawson",
+     "Great Wall",
+     "Zhongshan",
+     "Dumont d'Urville",
+     "Neumayer III",
+     "Bharati",
+     "Maitri",
+     "Jang Bogo",
+     "Mirny",
+     "Rothera",
+     "McMurdo"
+    ],
+    "count": 14
+   },
+   "1A expedition vessel": {
+    "ice_class": "1A",
+    "reachable": [
+     "Great Wall"
+    ],
+    "count": 1
+   },
+   "1A Super research vessel": {
+    "ice_class": "1A_SUPER",
+    "reachable": [
+     "Casey",
+     "Great Wall",
+     "Mirny"
+    ],
+    "count": 3
+   }
+  },
+  "2023-12-15": {
+   "PC5 resupply vessel": {
+    "ice_class": "PC5",
+    "reachable": [
+     "Esperanza",
+     "Casey",
+     "Davis",
+     "Mawson",
+     "Great Wall",
+     "Zhongshan",
+     "Dumont d'Urville",
+     "Neumayer III",
+     "Bharati",
+     "Maitri",
+     "Jang Bogo",
+     "Mirny",
+     "Rothera",
+     "McMurdo"
+    ],
+    "count": 14
+   },
+   "PC3 heavy icebreaker": {
+    "ice_class": "PC3",
+    "reachable": [
+     "Esperanza",
+     "Casey",
+     "Davis",
+     "Mawson",
+     "Great Wall",
+     "Zhongshan",
+     "Dumont d'Urville",
+     "Neumayer III",
+     "Bharati",
+     "Maitri",
+     "Jang Bogo",
+     "Mirny",
+     "Rothera",
+     "McMurdo"
+    ],
+    "count": 14
+   },
+   "1A expedition vessel": {
+    "ice_class": "1A",
+    "reachable": [
+     "Esperanza",
+     "Casey",
+     "Davis",
+     "Great Wall",
+     "Zhongshan",
+     "Dumont d'Urville",
+     "Bharati",
+     "Maitri",
+     "Mirny",
+     "Rothera"
+    ],
+    "count": 10
+   },
+   "1A Super research vessel": {
+    "ice_class": "1A_SUPER",
+    "reachable": [
+     "Esperanza",
+     "Casey",
+     "Davis",
+     "Mawson",
+     "Great Wall",
+     "Zhongshan",
+     "Dumont d'Urville",
+     "Neumayer III",
+     "Bharati",
+     "Maitri",
+     "Jang Bogo",
+     "Mirny",
+     "Rothera",
+     "McMurdo"
+    ],
+    "count": 14
+   }
+  }
+ }
+}

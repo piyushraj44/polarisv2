@@ -1,0 +1,3161 @@
+{
+ "method": "Backtest the decision layer: were the voyage monitor's alerts right?\n\nEvery competitor scores its models. This scores the decisions: for real\nstation legs departing every two weeks through the test half-year (Jul-Dec\n2023, which no model trained on), it plans the passage exactly as the console\ndoes, replays the voyage monitor at its 6-hour checks with the forecast\nre-issued daily from the archive, and compares every alert with what the\narchive says actually happened on that route.\n\nThe route is held fixed (the navigator continues at every alert), so each\nalert can be scored against the passage it was about. Only alerts at the\nlevel that stops the clock and proposes a replan are scored; watch-level\nfindings are counted, not scored.\n\nWhat happened (the truth, from observations only):\n  ICE      the OBSERVED concentration on the day the hull reaches a leg is\n           above its limit (NSIDC, the same cell and day convention as the\n           monitor).\n  BERG     a tracked berg's OBSERVED position (BYU/NIC fixes, interpolated\n           between fixes no more than 3 days apart) comes within its own\n           half-length plus the standoff of the ship at the same time.\n  ESCAPE   on the OBSERVED field for the day, the leg has no navigable way\n           back to the open sea, outside the final approach.\n\nScoring, per passage and hazard (an ICE hazard per passage; a BERG hazard\nper berg; an ESCAPE hazard per passage):\n  detected    an alert of that kind (for that berg) was raised on the\n              passage before the hazard happened; warning lead time = hazard\n              time - first such alert. For ICE and ESCAPE the match is by\n              passage, not by place: the alert said the route ahead broke the\n              limit (or lost its way back) before the observed ice did.\n  missed      the hazard happened with no alert before it\n  false alarm an alert was raised and the hazard did not happen\n\nA false alarm here is not necessarily a wrong alert: the berg alert fires on\na safety zone that includes the forecast's 90% uncertainty, which exists\nprecisely so that the zone is entered more often than the berg is met.\n\nAlso scored: the calibrated chance of ice above the limit. Each planned\nroute states its expected km in ice above the hull's limit; the observed km\nabove the limit on the same legs is summed against it.",
+ "departures": [
+  "2023-07-01",
+  "2023-07-22",
+  "2023-08-12",
+  "2023-09-02",
+  "2023-09-23",
+  "2023-10-14",
+  "2023-11-04",
+  "2023-11-25",
+  "2023-12-16"
+ ],
+ "legs": [
+  [
+   "PORT-LYT",
+   "STN-MCM"
+  ],
+  [
+   "PORT-LYT",
+   "STN-DDU"
+  ],
+  [
+   "PORT-HBA",
+   "STN-DDU"
+  ],
+  [
+   "PORT-HBA",
+   "STN-CAS"
+  ],
+  [
+   "PORT-HBA",
+   "STN-DAV"
+  ],
+  [
+   "PORT-CPT",
+   "STN-NEU"
+  ],
+  [
+   "PORT-CPT",
+   "STN-MAI"
+  ],
+  [
+   "PORT-CPT",
+   "STN-BHA"
+  ],
+  [
+   "PORT-USH",
+   "STN-ESP"
+  ],
+  [
+   "PORT-USH",
+   "STN-ROT"
+  ]
+ ],
+ "vessels": [
+  "POLARIS-DEMO-1",
+  "POLARIS-DEMO-3"
+ ],
+ "check_hours": 6.0,
+ "summary": {
+  "passages": 180,
+  "sailed": 71,
+  "refused": 109,
+  "by_kind": {
+   "ICE": {
+    "hazards": 14,
+    "detected": 14,
+    "missed": 0,
+    "missed_but_alerted_late": 0,
+    "false_alarms": 4,
+    "median_lead_hours": 36.8,
+    "min_lead_hours": 1.08
+   },
+   "BERG": {
+    "hazards": 3,
+    "detected": 3,
+    "missed": 0,
+    "missed_but_alerted_late": 0,
+    "false_alarms": 42,
+    "median_lead_hours": 93.04,
+    "min_lead_hours": 39.71
+   },
+   "ESCAPE": {
+    "hazards": 3,
+    "detected": 3,
+    "missed": 0,
+    "missed_but_alerted_late": 0,
+    "false_alarms": 0,
+    "median_lead_hours": 97.6,
+    "min_lead_hours": 16.43
+   }
+  },
+  "ice_risk": {
+   "passages": 71,
+   "expected_km_above": 2098.1,
+   "observed_km_above": 3784.3
+  },
+  "alerts_total": 109,
+  "watch_findings_total": 2243
+ },
+ "passages": [
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-01",
+   "status": "sailed",
+   "hours": 136.6,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 113.27989999999997,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 43,
+   "scored": [],
+   "ice_expected_km_above": 34.5,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.243
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-01",
+   "status": "sailed",
+   "hours": 74.2,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "D30A",
+     "raised": 0.0,
+     "at_hours": 41.1453,
+     "level": "replan"
+    },
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 44.69869999999999,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "D28",
+     "raised": 0.0,
+     "at_hours": 44.6987,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "D29B",
+     "raised": 0.0,
+     "at_hours": 52.7473,
+     "level": "replan"
+    },
+    {
+     "kind": "STRESS",
+     "ref": "D29B",
+     "raised": 0.0,
+     "at_hours": 52.75,
+     "level": "replan"
+    },
+    {
+     "kind": "STRESS",
+     "ref": "D28",
+     "raised": 24.0,
+     "at_hours": 44.7,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 19,
+   "scored": [
+    {
+     "hazard": "berg D28",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg D29B",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg D30A",
+     "outcome": "detected",
+     "kind": "BERG",
+     "lead_hours": 39.71
+    }
+   ],
+   "ice_expected_km_above": 39.9,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.593
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-01",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-01",
+   "status": "sailed",
+   "hours": 60.0,
+   "alerts": [],
+   "watch_findings": 0,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.001
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-01",
+   "status": "sailed",
+   "hours": 92.9,
+   "alerts": [],
+   "watch_findings": 0,
+   "scored": [],
+   "ice_expected_km_above": 17.3,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.349
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-22",
+   "status": "sailed",
+   "hours": 109.9,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "C15",
+     "raised": 0.0,
+     "at_hours": 95.126,
+     "level": "invalid"
+    },
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 79.88340000000001,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "B09B",
+     "raised": 0.0,
+     "at_hours": 95.126,
+     "level": "replan"
+    },
+    {
+     "kind": "STRESS",
+     "ref": "C15",
+     "raised": 0.0,
+     "at_hours": 95.74,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C29",
+     "raised": 0.0,
+     "at_hours": 98.2126,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C35",
+     "raised": 0.0,
+     "at_hours": 98.2126,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 72.0,
+     "at_hours": 79.88340000000001,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 30,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 7.88
+    },
+    {
+     "hazard": "berg B09B",
+     "outcome": "detected",
+     "kind": "BERG",
+     "lead_hours": 93.04
+    },
+    {
+     "hazard": "berg C15",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C29",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C35",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 63.1,
+   "ice_observed_km_above": 122.5,
+   "ice_risk_worst_p": 0.459
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-22",
+   "status": "sailed",
+   "hours": 113.8,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "C15",
+     "raised": 0.0,
+     "at_hours": 98.9966,
+     "level": "invalid"
+    },
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 86.44040000000003,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "B09B",
+     "raised": 0.0,
+     "at_hours": 98.9966,
+     "level": "replan"
+    },
+    {
+     "kind": "STRESS",
+     "ref": "C15",
+     "raised": 0.0,
+     "at_hours": 99.61,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C29",
+     "raised": 0.0,
+     "at_hours": 102.0832,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C35",
+     "raised": 0.0,
+     "at_hours": 102.0832,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 72.0,
+     "at_hours": 90.61660000000002,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 29,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 18.62
+    },
+    {
+     "hazard": "berg B09B",
+     "outcome": "detected",
+     "kind": "BERG",
+     "lead_hours": 96.91
+    },
+    {
+     "hazard": "berg C15",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C29",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C35",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 67.4,
+   "ice_observed_km_above": 93.9,
+   "ice_risk_worst_p": 0.459
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-22",
+   "status": "sailed",
+   "hours": 140.5,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 107.49530000000001,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 120.0,
+     "at_hours": 121.07570000000001,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 41,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 1.08
+    }
+   ],
+   "ice_expected_km_above": 45.7,
+   "ice_observed_km_above": 24.4,
+   "ice_risk_worst_p": 0.243
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-22",
+   "status": "sailed",
+   "hours": 234.0,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 90.97800000000004,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 24.0,
+     "at_hours": 115.55440000000003,
+     "level": "invalid"
+    },
+    {
+     "kind": "ESCAPE",
+     "ref": "corridor-lost",
+     "raised": 24.0,
+     "at_hours": 129.54,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 9,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 66.98
+    },
+    {
+     "hazard": "escape corridor lost",
+     "outcome": "detected",
+     "kind": "ESCAPE",
+     "lead_hours": 97.6
+    }
+   ],
+   "ice_expected_km_above": 266.3,
+   "ice_observed_km_above": 1053.5,
+   "ice_risk_worst_p": 0.559
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-22",
+   "status": "sailed",
+   "hours": 66.5,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "D30A",
+     "raised": 0.0,
+     "at_hours": 41.2494,
+     "level": "replan"
+    },
+    {
+     "kind": "STRESS",
+     "ref": "D30A",
+     "raised": 0.0,
+     "at_hours": 41.5,
+     "level": "replan"
+    },
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 47.058200000000014,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 13,
+   "scored": [
+    {
+     "hazard": "berg D30A",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 3.9,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.029
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-22",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-07-22",
+   "status": "sailed",
+   "hours": 60.0,
+   "alerts": [],
+   "watch_findings": 0,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.001
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-07-22",
+   "status": "sailed",
+   "hours": 92.6,
+   "alerts": [],
+   "watch_findings": 0,
+   "scored": [],
+   "ice_expected_km_above": 18.1,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.317
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-08-12",
+   "status": "sailed",
+   "hours": 158.9,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 106.55430000000003,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 24.0,
+     "at_hours": 143.24710000000002,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 48,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "false_alarm",
+     "kind": "ICE"
+    }
+   ],
+   "ice_expected_km_above": 97.8,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.459
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-08-12",
+   "status": "sailed",
+   "hours": 59.3,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "D30A",
+     "raised": 0.0,
+     "at_hours": 41.6872,
+     "level": "replan"
+    },
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 50.126799999999996,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 7,
+   "scored": [
+    {
+     "hazard": "berg D30A",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 0.5,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.003
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-08-12",
+   "status": "sailed",
+   "hours": 74.3,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 55.2394,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 16,
+   "scored": [],
+   "ice_expected_km_above": 3.7,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.022
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-08-12",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-02",
+   "status": "sailed",
+   "hours": 65.3,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "D30A",
+     "raised": 0.0,
+     "at_hours": 41.8664,
+     "level": "replan"
+    },
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 47.289799999999985,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 23,
+   "scored": [
+    {
+     "hazard": "berg D30A",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 3.5,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.038
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-02",
+   "status": "sailed",
+   "hours": 83.3,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 59.0087,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 24.0,
+     "at_hours": 63.422599999999996,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 10,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 39.42
+    }
+   ],
+   "ice_expected_km_above": 22.1,
+   "ice_observed_km_above": 69.8,
+   "ice_risk_worst_p": 0.254
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-02",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-23",
+   "status": "sailed",
+   "hours": 139.1,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 114.21720000000003,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 24.0,
+     "at_hours": 126.51820000000002,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 30,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 99.31
+    }
+   ],
+   "ice_expected_km_above": 30.6,
+   "ice_observed_km_above": 73.5,
+   "ice_risk_worst_p": 0.375
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-23",
+   "status": "sailed",
+   "hours": 240.5,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 164.66200000000003,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 96.0,
+     "at_hours": 221.8282,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 45,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 75.4
+    }
+   ],
+   "ice_expected_km_above": 16.5,
+   "ice_observed_km_above": 470.0,
+   "ice_risk_worst_p": 0.125
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-23",
+   "status": "sailed",
+   "hours": 188.4,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 71.1784,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 72.0,
+     "at_hours": 148.94000000000003,
+     "level": "invalid"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "D33B",
+     "raised": 168.0,
+     "at_hours": 177.0777,
+     "level": "replan"
+    },
+    {
+     "kind": "STRESS",
+     "ref": "D33B",
+     "raised": 168.0,
+     "at_hours": 178.23,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 46,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 25.69
+    },
+    {
+     "hazard": "berg D33B",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 206.7,
+   "ice_observed_km_above": 173.5,
+   "ice_risk_worst_p": 0.375
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-23",
+   "status": "sailed",
+   "hours": 227.4,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 137.78569999999996,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 96.0,
+     "at_hours": 204.04339999999993,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 57,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 102.43
+    }
+   ],
+   "ice_expected_km_above": 66.4,
+   "ice_observed_km_above": 118.7,
+   "ice_risk_worst_p": 0.215
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-09-23",
+   "status": "sailed",
+   "hours": 95.1,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 57.681200000000004,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 31,
+   "scored": [],
+   "ice_expected_km_above": 27.3,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.201
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-09-23",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-10-14",
+   "status": "sailed",
+   "hours": 221.5,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 55.7021,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 24.0,
+     "at_hours": 83.61019999999999,
+     "level": "invalid"
+    },
+    {
+     "kind": "ESCAPE",
+     "ref": "corridor-lost",
+     "raised": 72.0,
+     "at_hours": 109.77,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 20,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 59.61
+    },
+    {
+     "hazard": "escape corridor lost",
+     "outcome": "detected",
+     "kind": "ESCAPE",
+     "lead_hours": 118.67
+    }
+   ],
+   "ice_expected_km_above": 259.2,
+   "ice_observed_km_above": 476.8,
+   "ice_risk_worst_p": 0.602
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-10-14",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-10-14",
+   "status": "sailed",
+   "hours": 125.1,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 78.5137,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 100,
+   "scored": [],
+   "ice_expected_km_above": 83.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.464
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-10-14",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-10-14",
+   "status": "sailed",
+   "hours": 122.3,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 78.55780000000001,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 100,
+   "scored": [],
+   "ice_expected_km_above": 71.8,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.38
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-10-14",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-10-14",
+   "status": "sailed",
+   "hours": 145.3,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 113.63690000000003,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 48.0,
+     "at_hours": 121.55160000000002,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 20,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 73.55
+    }
+   ],
+   "ice_expected_km_above": 72.1,
+   "ice_observed_km_above": 59.2,
+   "ice_risk_worst_p": 0.499
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-10-14",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-10-14",
+   "status": "sailed",
+   "hours": 244.1,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 191.1527,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 168.0,
+     "at_hours": 201.8299,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 136,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 33.83
+    }
+   ],
+   "ice_expected_km_above": 1.8,
+   "ice_observed_km_above": 98.0,
+   "ice_risk_worst_p": 0.011
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-10-14",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-10-14",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-10-14",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-10-14",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-10-14",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-10-14",
+   "status": "sailed",
+   "hours": 229.1,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 138.234,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "D23",
+     "raised": 72.0,
+     "at_hours": 229.1256,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 168.0,
+     "at_hours": 180.5469,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 143,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 12.55
+    },
+    {
+     "hazard": "berg D23",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 41.4,
+   "ice_observed_km_above": 108.1,
+   "ice_risk_worst_p": 0.297
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-10-14",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-10-14",
+   "status": "sailed",
+   "hours": 69.4,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 49.09369999999999,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 24.0,
+     "at_hours": 66.19969999999999,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 26,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "false_alarm",
+     "kind": "ICE"
+    }
+   ],
+   "ice_expected_km_above": 32.1,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.608
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-10-14",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-10-14",
+   "status": "sailed",
+   "hours": 76.7,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 56.918499999999995,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 13,
+   "scored": [],
+   "ice_expected_km_above": 3.5,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.023
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-10-14",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-04",
+   "status": "sailed",
+   "hours": 277.8,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 49.43620000000001,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 48.0,
+     "at_hours": 84.95469999999999,
+     "level": "invalid"
+    },
+    {
+     "kind": "ESCAPE",
+     "ref": "corridor-lost",
+     "raised": 168.0,
+     "at_hours": 184.43,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 48,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "detected",
+     "kind": "ICE",
+     "lead_hours": 34.18
+    },
+    {
+     "hazard": "escape corridor lost",
+     "outcome": "detected",
+     "kind": "ESCAPE",
+     "lead_hours": 16.43
+    }
+   ],
+   "ice_expected_km_above": 269.5,
+   "ice_observed_km_above": 842.4,
+   "ice_risk_worst_p": 0.582
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-04",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-04",
+   "status": "sailed",
+   "hours": 109.4,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 83.29220000000001,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C15",
+     "raised": 0.0,
+     "at_hours": 98.7636,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "B09B",
+     "raised": 0.0,
+     "at_hours": 98.7636,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C29",
+     "raised": 0.0,
+     "at_hours": 100.03,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 61,
+   "scored": [
+    {
+     "hazard": "berg B09B",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C15",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C29",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 13.5,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.212
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-04",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-04",
+   "status": "sailed",
+   "hours": 106.4,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 80.25550000000004,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C15",
+     "raised": 0.0,
+     "at_hours": 95.7269,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "B09B",
+     "raised": 0.0,
+     "at_hours": 95.7269,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C29",
+     "raised": 0.0,
+     "at_hours": 96.9933,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 62,
+   "scored": [
+    {
+     "hazard": "berg B09B",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C15",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C29",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 13.4,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.212
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-04",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-04",
+   "status": "sailed",
+   "hours": 139.1,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 111.71249999999998,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 44,
+   "scored": [],
+   "ice_expected_km_above": 38.7,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.423
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-04",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-04",
+   "status": "sailed",
+   "hours": 216.1,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 188.8957000000001,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 64,
+   "scored": [],
+   "ice_expected_km_above": 1.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.015
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-04",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-04",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-04",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-04",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-04",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-04",
+   "status": "sailed",
+   "hours": 195.4,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 161.923,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 70,
+   "scored": [],
+   "ice_expected_km_above": 2.7,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.018
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-04",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-04",
+   "status": "sailed",
+   "hours": 60.3,
+   "alerts": [],
+   "watch_findings": 13,
+   "scored": [],
+   "ice_expected_km_above": 3.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.043
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-04",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-04",
+   "status": "sailed",
+   "hours": 80.8,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 51.403400000000005,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 27,
+   "scored": [],
+   "ice_expected_km_above": 16.9,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.141
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-04",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 188.7,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 68.54419999999999,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 72.0,
+     "at_hours": 118.96609999999997,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 56,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "false_alarm",
+     "kind": "ICE"
+    }
+   ],
+   "ice_expected_km_above": 62.3,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.141
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-25",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 91.9,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "C15",
+     "raised": 0.0,
+     "at_hours": 85.2484,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "B09B",
+     "raised": 0.0,
+     "at_hours": 85.2484,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C29",
+     "raised": 0.0,
+     "at_hours": 86.426,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 27,
+   "scored": [
+    {
+     "hazard": "berg B09B",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C15",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C29",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 0.1,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.001
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 153.9,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "C15",
+     "raised": 0.0,
+     "at_hours": 138.1006,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "B09B",
+     "raised": 0.0,
+     "at_hours": 138.1006,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C29",
+     "raised": 0.0,
+     "at_hours": 140.1273,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C35",
+     "raised": 0.0,
+     "at_hours": 140.1273,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 37,
+   "scored": [
+    {
+     "hazard": "berg B09B",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C15",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C29",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C35",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 28.8,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.282
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 94.0,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "C15",
+     "raised": 0.0,
+     "at_hours": 87.3955,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "B09B",
+     "raised": 0.0,
+     "at_hours": 87.3955,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C29",
+     "raised": 0.0,
+     "at_hours": 88.5731,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 25,
+   "scored": [
+    {
+     "hazard": "berg B09B",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C15",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C29",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 0.1,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.001
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 155.7,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "C15",
+     "raised": 0.0,
+     "at_hours": 139.9077,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "B09B",
+     "raised": 0.0,
+     "at_hours": 139.9077,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C29",
+     "raised": 0.0,
+     "at_hours": 141.9344,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C35",
+     "raised": 0.0,
+     "at_hours": 141.9344,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 35,
+   "scored": [
+    {
+     "hazard": "berg B09B",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C15",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C29",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C35",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 28.9,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.282
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 120.4,
+   "alerts": [],
+   "watch_findings": 0,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 187.2,
+   "alerts": [],
+   "watch_findings": 12,
+   "scored": [],
+   "ice_expected_km_above": 4.3,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.041
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 194.3,
+   "alerts": [],
+   "watch_findings": 47,
+   "scored": [],
+   "ice_expected_km_above": 0.2,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.002
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 311.7,
+   "alerts": [],
+   "watch_findings": 12,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 167.7,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 142.11659999999998,
+     "level": "replan"
+    },
+    {
+     "kind": "ICE",
+     "ref": "above-hull-limit",
+     "raised": 72.0,
+     "at_hours": 142.11659999999998,
+     "level": "invalid"
+    }
+   ],
+   "watch_findings": 44,
+   "scored": [
+    {
+     "hazard": "ice above hull limit",
+     "outcome": "false_alarm",
+     "kind": "ICE"
+    }
+   ],
+   "ice_expected_km_above": 8.2,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.155
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-25",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 120.7,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "D33B",
+     "raised": 0.0,
+     "at_hours": 119.7271,
+     "level": "replan"
+    },
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 48.0,
+     "at_hours": 52.90679999999999,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 38,
+   "scored": [
+    {
+     "hazard": "berg D33B",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 0.6,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.005
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-25",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 167.5,
+   "alerts": [],
+   "watch_findings": 60,
+   "scored": [],
+   "ice_expected_km_above": 0.4,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.011
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-25",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 52.6,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "A23A",
+     "raised": 0.0,
+     "at_hours": 45.9979,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 1,
+   "scored": [
+    {
+     "hazard": "berg A23A",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 80.9,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "A23A",
+     "raised": 0.0,
+     "at_hours": 70.7611,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 4,
+   "scored": [
+    {
+     "hazard": "berg A23A",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 61.6,
+   "alerts": [],
+   "watch_findings": 10,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-11-25",
+   "status": "sailed",
+   "hours": 97.8,
+   "alerts": [],
+   "watch_findings": 8,
+   "scored": [],
+   "ice_expected_km_above": 5.8,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.095
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 137.9,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 24.0,
+     "at_hours": 105.68479999999995,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 42,
+   "scored": [],
+   "ice_expected_km_above": 1.1,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.006
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-MCM",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-12-16",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 87.0,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "C15",
+     "raised": 0.0,
+     "at_hours": 82.0955,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "B09B",
+     "raised": 0.0,
+     "at_hours": 82.0955,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C29",
+     "raised": 0.0,
+     "at_hours": 83.0455,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 24,
+   "scored": [
+    {
+     "hazard": "berg B09B",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C15",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C29",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-LYT",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 133.9,
+   "alerts": [
+    {
+     "kind": "ICEBERG",
+     "ref": "C15",
+     "raised": 0.0,
+     "at_hours": 126.2743,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "B09B",
+     "raised": 0.0,
+     "at_hours": 126.2743,
+     "level": "replan"
+    },
+    {
+     "kind": "ICEBERG",
+     "ref": "C29",
+     "raised": 0.0,
+     "at_hours": 127.7325,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 33,
+   "scored": [
+    {
+     "hazard": "berg B09B",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C15",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    },
+    {
+     "hazard": "berg C29",
+     "outcome": "false_alarm",
+     "kind": "BERG"
+    }
+   ],
+   "ice_expected_km_above": 0.3,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.003
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 89.7,
+   "alerts": [],
+   "watch_findings": 60,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DDU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 137.9,
+   "alerts": [],
+   "watch_findings": 89,
+   "scored": [],
+   "ice_expected_km_above": 0.3,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.003
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 120.5,
+   "alerts": [],
+   "watch_findings": 0,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.001
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-CAS",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 187.9,
+   "alerts": [],
+   "watch_findings": 0,
+   "scored": [],
+   "ice_expected_km_above": 0.7,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.003
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 187.0,
+   "alerts": [],
+   "watch_findings": 0,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-HBA",
+   "destination": "STN-DAV",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 287.9,
+   "alerts": [],
+   "watch_findings": 31,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 135.6,
+   "alerts": [
+    {
+     "kind": "CLOSURE",
+     "ref": "pack-closure",
+     "raised": 0.0,
+     "at_hours": 114.05199999999999,
+     "level": "replan"
+    }
+   ],
+   "watch_findings": 24,
+   "scored": [],
+   "ice_expected_km_above": 0.4,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.002
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-NEU",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-12-16",
+   "status": "refused",
+   "reason": "NO_LEGAL_CORRIDOR"
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 105.0,
+   "alerts": [],
+   "watch_findings": 0,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-MAI",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 161.7,
+   "alerts": [],
+   "watch_findings": 0,
+   "scored": [],
+   "ice_expected_km_above": 0.6,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.007
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 145.4,
+   "alerts": [],
+   "watch_findings": 25,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.001
+  },
+  {
+   "origin": "PORT-CPT",
+   "destination": "STN-BHA",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 225.4,
+   "alerts": [],
+   "watch_findings": 38,
+   "scored": [],
+   "ice_expected_km_above": 0.1,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 52.6,
+   "alerts": [],
+   "watch_findings": 8,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ESP",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 80.9,
+   "alerts": [],
+   "watch_findings": 9,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-1",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 59.3,
+   "alerts": [],
+   "watch_findings": 0,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  },
+  {
+   "origin": "PORT-USH",
+   "destination": "STN-ROT",
+   "ship_id": "POLARIS-DEMO-3",
+   "departure": "2023-12-16",
+   "status": "sailed",
+   "hours": 91.2,
+   "alerts": [],
+   "watch_findings": 0,
+   "scored": [],
+   "ice_expected_km_above": 0.0,
+   "ice_observed_km_above": 0.0,
+   "ice_risk_worst_p": 0.0
+  }
+ ]
+}

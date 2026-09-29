@@ -1,0 +1,4 @@
+ice_class,vessel,n_legs,open_water_tpd,heavy_ice_tpd,mean_saved_pct,median_saved_pct,max_saved_pct,mean_saved_t,max_saved_t
+PC3,PC3 heavy icebreaker,16,18.38,31.03,18.39,8.1,68.07,81.22,560.23
+PC5,PC5 resupply vessel,14,19.32,33.19,19.52,11.88,69.46,85.83,651.89
+1A,1A expedition vessel,9,8.3,13.64,12.36,0.87,43.64,22.13,93.61

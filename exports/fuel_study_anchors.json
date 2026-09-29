@@ -1,0 +1,28 @@
+{
+  "PC3": {
+    "reference_vessel": "RSV Nuyina (Polar Class 3)",
+    "particulars": "160.3 m LOA, 25,500 t displacement, 2 x 9,600 kW",
+    "published": "1,900,000 L / 1,671 t bunker capacity, 90-day endurance, range in excess of 30,000 nm at 12 kn economical open-water transit, which implies roughly 16-19 t/day on transit. General icebreaker consumption in Arctic operation is quoted at 40-60 t/day.",
+    "sources": [
+      "https://www.antarctica.gov.au/nuyina/the-ship/",
+      "https://documents.ats.aq/ATCM42/att/ATCM42_att096_e.pdf"
+    ]
+  },
+  "PC5": {
+    "reference_vessel": "S.A. Agulhas II (Polar Class 5)",
+    "particulars": "134 m LOA, 12,000 kW diesel-electric",
+    "published": "14-25 t/day at 14 kn cruising; 40 t/day at 18 kn maximum.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/S._A._Agulhas_II",
+      "https://www.ship-technology.com/projects/polarsupplyandresear/"
+    ]
+  },
+  "1A": {
+    "reference_vessel": "M/S Expedition (Finnish-Swedish ice class 1A)",
+    "particulars": "105 m LOA, expedition cruise vessel",
+    "published": "6.28 t/day propulsion at 9.1 kn economical service speed plus 2.02 t/day auxiliary (MGO) at sea; 0.19 t/h at 7 kn manoeuvring.",
+    "sources": [
+      "https://expeditionsonline.com/vessels/ms-expedition"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+# ---------------------------------------------------------------- secrets ---
+.env
+apicred.txt
+*.cred
+.env.*
+!.env.example
+.cdsapirc
+.netrc
+*.pem
+*.key
+
+# ------------------------------------------------- raw and processed data ---
+# Fully regenerable: scripts.download_data then scripts.build_dataset (~1.2 GB).
+data/raw/
+data/processed/
+data/processed_replay/
+data/processed_live/
+# Precomputed demo-day berg forecasts (python -m scripts.warm_demo), ~MBs.
+data/cache/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# ------------------------------------------------------- trained artifacts ---
+# The small model files and metadata ARE committed (about 5 MB) so a reviewer
+# can query GET /api/v1/models and see real held-out metrics without a 50-minute
+# training run. Only the training intermediates are excluded.
+data/artifacts/**/*.parquet
+
+# ---------------------------------------------------------- large exports ---
+# The headline metric tables are committed. These three are big and regenerable
+# with scripts.export_csv.
+exports/iceberg_drift_features_train.csv
+exports/iceberg_drift_features_test.csv
+exports/iceberg_observed_tracks.csv
+exports/*.png
+
+# ----------------------------------------------------------------- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ------------------------------------------------------- working scratch ---
+.audit/
+docs/casestudy/preview/
+docs/casestudy/*.bak
+docs/casestudy/smoke.pdf
+docs/casestudy/preview_diagrams.pdf
+scratch/
+tmp/
+
+# --------------------------------------------------------- os and editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# release archive
+polaris.zip

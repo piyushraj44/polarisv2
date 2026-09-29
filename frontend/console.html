@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POLARIS Operations Console</title>
+<meta name="description" content="Plan and fly an Antarctic passage against a live sea-ice forecast: iceberg closest-approach warnings, calibrated drift uncertainty, and rerouting driven by the forecast rather than by a button.">
+<meta name="theme-color" content="#eef2f7">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+(function () {
+  // Light is the default, and it is applied BEFORE the stored preference is
+  // read so that it survives storage being blocked or throwing. Dark is
+  // opt-in and remembered; the toggle still switches freely.
+  document.documentElement.setAttribute('data-theme', 'light');
+  try {
+    if (localStorage.getItem('polaris-theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) { /* storage blocked; the light default stands */ }
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a63c2'/%3E%3Cpath d='M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tokens.css?v=e7b34e10">
+<link rel="stylesheet" href="assets/css/main.css?v=e7b34e10">
+<link rel="stylesheet" href="assets/css/console.css?v=e7b34e10">
+</head>
+<body class="console-body">
+
+<a class="skip" href="#map">Skip to the chart</a>
+
+<!-- ============================================================ header ==== -->
+<header class="con-top">
+  <a class="brand" href="index.html">
+    <span class="brand__mark">POLARIS</span>
+    <span class="brand__sub">Operations</span>
+  </a>
+
+  <div class="seg" role="group" aria-label="Chart view">
+    <button class="seg__b is-on" data-view="chart" type="button">Chart</button>
+    <button class="seg__b" data-view="radar" type="button">Radar</button>
+  </div>
+
+  <div class="con-top__right">
+    <button class="icon-btn" id="legendBtn" type="button"
+      aria-label="Chart legend" title="What the marks on the chart mean">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+        stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h3M4 12h3M4 17h3M10 7h10M10 12h10M10 17h10"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="diagBtn" type="button"
+      aria-label="Diagnostics" title="Diagnostics and data provenance">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>
+      </svg>
+    </button>
+    <button class="theme-toggle" data-theme-toggle type="button"
+      aria-label="Switch to light theme">
+      <svg class="t-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="t-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+    <button class="btn btn--sm" id="tourBtn" type="button"
+      title="An automatic demonstration of one real passage">SIH Guide Tour Mode</button>
+    <a class="btn btn--sm" href="index.html"><span class="arrow">←</span> Overview</a>
+  </div>
+</header>
+
+<!-- ============================================================== body ==== -->
+<div class="con-grid">
+
+  <!-- ------------------------------------------------------- left rail -->
+  <aside class="rail rail--l" aria-label="Voyage setup">
+
+    <section class="pane">
+      <h2 class="pane__t">Vessel</h2>
+      <select id="vesselSel" class="field" aria-label="Select a vessel"></select>
+      <div class="vessel-card" id="vesselCard"></div>
+      <button class="btn btn--sm btn--ghost wfull" id="addToggle" type="button">
+        Add your vessel
+      </button>
+
+      <form class="addform" id="addForm" hidden>
+        <p class="addform__note">Particulars drive the speed and fuel curve.
+          The concentration limit comes from the ice class, not from this
+          form.</p>
+        <label>Name<input class="field" name="name" required minlength="2"
+          maxlength="120" placeholder="MV Example"></label>
+        <label>Ice class
+          <select class="field" name="ice_class">
+            <option value="PC3">PC3</option>
+            <option value="PC5" selected>PC5</option>
+            <option value="PC7">PC7</option>
+            <option value="1A_SUPER">1A Super</option>
+            <option value="1A">1A</option>
+            <option value="NONE">None</option>
+          </select></label>
+        <div class="addform__row">
+          <label>Length m<input class="field" name="length_m" type="number"
+            step="0.1" min="5.1" max="400" value="120"></label>
+          <label>Draft m<input class="field" name="draft_m" type="number"
+            step="0.1" min="0.6" max="25" value="7"></label>
+        </div>
+        <div class="addform__row">
+          <label>Service kn<input class="field" name="service_speed_kn"
+            type="number" step="0.1" min="1.1" max="30" value="13"></label>
+          <label>Fuel t/h<input class="field" name="base_fuel_tph"
+            type="number" step="0.01" min="0.01" max="20" value="0.9"></label>
+        </div>
+        <div class="addform__cta">
+          <button class="btn btn--sm btn--primary" type="submit">Register</button>
+          <button class="btn btn--sm btn--ghost" type="button" id="addCancel">Cancel</button>
+          <button class="btn btn--sm btn--ghost" type="button" id="delVessel"
+            hidden>Remove</button>
+        </div>
+        <div class="addform__err" id="addErr" hidden></div>
+      </form>
+    </section>
+
+    <section class="pane">
+      <h2 class="pane__t">Passage</h2>
+
+      <label class="fld">
+        <span class="fld__k">From</span>
+        <select class="field" id="fromSel" aria-label="Origin"></select>
+      </label>
+      <div class="place-note" id="fromNote"></div>
+
+      <label class="fld">
+        <span class="fld__k">To</span>
+        <select class="field" id="toSel" aria-label="Destination"></select>
+      </label>
+      <div class="place-note" id="toNote"></div>
+
+      <label class="fld">
+        <span class="fld__k">Departure</span>
+        <input class="field" type="date" id="depDate">
+      </label>
+
+      <div class="pane__cta">
+        <button class="btn btn--sm btn--primary wfull" id="planBtn" type="button"
+          disabled>Plan passage</button>
+        <button class="btn btn--sm btn--ghost wfull" id="clearBtn" type="button">
+          Clear</button>
+      </div>
+    </section>
+
+    <section class="pane">
+      <h2 class="pane__t">Iceberg tolerance</h2>
+      <input type="range" id="tolRange" min="5" max="60" step="5" value="20"
+        aria-label="Iceberg blocking probability">
+      <div class="tol-read mono">
+        <span>cautious</span><b id="tolVal">0.20</b><span>permissive</span>
+      </div>
+      <label class="chk">
+        <input type="checkbox" id="postChk" checked>
+        <span>Plan against the drift posterior</span>
+      </label>
+      <div class="tol-effect" id="tolEffect" hidden></div>
+    </section>
+
+    <section class="pane">
+      <h2 class="pane__t">Chart layers</h2>
+      <div class="layers-list" id="layerList"></div>
+    </section>
+  </aside>
+
+  <!-- ------------------------------------------------------------ map -->
+  <main class="stage" id="map">
+    <div class="stage__canvas">
+      <canvas id="chart" aria-label="Polar chart showing sea ice, iceberg positions with credible radii, and the planned passage"></canvas>
+
+      <div class="stage__tl"><div class="tag-row" id="fieldTags"></div></div>
+      <div class="stage__tr">
+        <div class="date-plate">
+          <span class="date-plate__d" id="fieldDate">-</span>
+          <span class="date-plate__l" id="fieldLead">-</span>
+        </div>
+      </div>
+      <div class="stage__bl">
+        <div class="legend-box legend-box--slim">
+          <div class="legend-box__row">
+            <span class="legend-box__t">Ice</span>
+            <div id="iceLegendBox"></div>
+          </div>
+          <div class="legend-box__row" id="hazLegRow" hidden>
+            <span class="legend-box__t" id="hazLegT">Berg</span>
+            <div id="hazLegend"></div>
+          </div>
+        </div>
+      </div>
+      <div class="stage__br">
+        <div class="readout mono" id="cursorReadout">move over the chart</div>
+      </div>
+
+      <div class="stage__empty" id="emptyHint">
+        <div class="stage__empty-in">
+          <b>Set a passage to begin</b>
+          Pick a port and a station on the left, or click the chart twice.
+          Once planned, the clock below flies the passage hour by hour: the
+          hull moves, the bergs drift, and their uncertainty grows.
+        </div>
+      </div>
+
+      <aside class="legend-panel" id="legendPanel" hidden>
+        <div class="legend-panel__head">
+          <h3>Chart legend</h3>
+          <button class="legend-panel__x" id="legendClose" type="button"
+            aria-label="Close legend">&times;</button>
+        </div>
+        <div id="chartLegend"></div>
+      </aside>
+
+      <!-- The gate. Rises with the iceberg's own probability statement and,
+           at danger, stops the passage rather than narrating it. -->
+      <div class="gate" id="gate" hidden></div>
+
+      <!-- Says what just happened, then gets out of the way. -->
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+      <div class="stage__busy" id="busy" hidden>
+        <span class="spin"></span><em id="busyMsg">Working</em>
+      </div>
+    </div>
+
+    <!-- The passage clock. Not a forecast-lead slider: this is the hull's own
+         position in time, and everything on the chart follows it. -->
+    <div class="clock">
+      <button class="clock__play" id="playBtn" type="button"
+        aria-label="Play the passage" disabled>
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-play">
+          <path d="M4 2.5v11l9-5.5z"/></svg>
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-pause" hidden>
+          <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+      </button>
+      <div class="clock__body">
+        <input type="range" id="clockRange" min="0" max="100" step="0.5" value="0"
+          aria-label="Hours into the passage" disabled>
+        <div class="clock__marks" id="clockMarks"></div>
+      </div>
+      <div class="clock__read mono">
+        <b id="clockT">T+0h</b>
+        <span id="clockWhen">plan a passage</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ------------------------------------------------------ right rail -->
+  <aside class="rail rail--r" aria-label="Results">
+
+    <section class="pane pane--summary" id="summaryPane" hidden>
+      <h2 class="pane__t">Passage</h2>
+      <div class="sum__hero">
+        <span class="sum__k">ETA</span>
+        <b class="sum__eta" id="sumEta">-</b>
+      </div>
+      <div class="sum__now mono" id="sumNow"></div>
+    </section>
+
+    <section class="pane">
+      <h2 class="pane__t">Corridors</h2>
+      <p class="pane__hint" id="routeHint">Plan a passage to compare the three
+        weight profiles on the same ice.</p>
+      <div class="opts" id="routeOpts"></div>
+      <div class="tradeoff" id="tradeoff" hidden></div>
+    </section>
+
+    <section class="pane" id="assessPane" hidden>
+      <h2 class="pane__t">Assessment <span class="pane__n" id="assessRoute"></span></h2>
+      <div class="as mono" id="assessRows"></div>
+    </section>
+
+    <section class="pane" id="whatifPane" hidden>
+      <h2 class="pane__t">What if</h2>
+      <div class="wi__ctl">
+        <label class="fld"><span class="fld__k">Hull</span>
+          <select class="field" id="wiVessel" aria-label="What-if vessel"></select></label>
+        <label class="fld"><span class="fld__k">Departure</span>
+          <select class="field" id="wiShift" aria-label="What-if departure shift"></select></label>
+        <button class="btn btn--sm btn--ghost wfull" id="wiRun" type="button">Compare</button>
+      </div>
+      <div class="wi__out mono" id="wiOut"></div>
+    </section>
+
+    <section class="pane">
+      <h2 class="pane__t">Iceberg conflicts
+        <span class="pane__n" id="conflictN"></span></h2>
+      <div class="cf-list" id="conflictList">
+        <div class="adv-empty">No passage planned.</div>
+      </div>
+      <div class="cf-foot" id="conflictFoot" hidden></div>
+    </section>
+
+    <section class="pane pane--adv">
+      <h2 class="pane__t">Advisories</h2>
+      <div class="adv-list" id="advList">
+        <div class="adv-empty">No advisories.</div>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<!-- ======================================================= diagnostics ==== -->
+<div class="drawer" id="diagDrawer" hidden>
+  <div class="drawer__panel" role="dialog" aria-label="Diagnostics">
+    <div class="drawer__head">
+      <h2>Diagnostics</h2>
+      <button class="drawer__x" id="diagClose" type="button" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="drawer__sec">
+      <h3>Input provenance</h3>
+      <p class="drawer__p">Which layers behind this console are real
+        observations and which are labelled stand-ins.</p>
+      <div class="prov-list" id="provList"></div>
+    </div>
+
+    <div class="drawer__sec">
+      <h3>Backend</h3>
+      <div class="kv mono" id="diagBackend"></div>
+    </div>
+
+    <div class="drawer__sec">
+      <h3>Recent API calls</h3>
+      <p class="drawer__p">Every panel is drawn from these. Nothing on this
+        page is precomputed for a demo.</p>
+      <div class="api-log mono" id="apiLog"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="assets/js/console.js?v=e7b34e10"></script>
+<script type="module" src="assets/js/tour.js?v=e7b34e10"></script>
+</body>
+</html>

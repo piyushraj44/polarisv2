@@ -1,0 +1,50 @@
+{
+  "kind": "gbm",
+  "feature_columns": [
+    "u10",
+    "v10",
+    "wind_speed",
+    "wind_dir_sin",
+    "wind_dir_cos",
+    "msl_hpa",
+    "t2m_c",
+    "u_current",
+    "v_current",
+    "current_speed",
+    "sic",
+    "sic_grad_mag",
+    "sic_grad_x",
+    "sic_grad_y",
+    "u_physics",
+    "v_physics",
+    "physics_speed",
+    "p_free",
+    "u_prev1",
+    "v_prev1",
+    "u_prev3",
+    "v_prev3",
+    "recent_speed",
+    "frac_static_14d",
+    "has_history",
+    "lat",
+    "lon_sin",
+    "lon_cos",
+    "doy_sin",
+    "doy_cos",
+    "length_km",
+    "width_km",
+    "draft_m",
+    "alpha"
+  ],
+  "hyperparameters": {
+    "max_depth": 3,
+    "learning_rate": 0.08,
+    "max_iter": 300,
+    "min_samples_leaf": 40,
+    "l2_regularization": 1.0,
+    "random_state": 7
+  },
+  "metrics": {
+    "val_residual_rmse_ms": 0.06011612494247354
+  }
+}

@@ -1,0 +1,51 @@
+# Bring the API up against data prepared on the host.
+#
+#   docker compose up --build
+#
+# `data/` is bind-mounted rather than copied: the processed store is ~1 GB and
+# the trained model artifacts live under data/artifacts. Prepare them on the
+# host first (see the README quickstart), or run the one-shot `pipeline`
+# profile below to build everything inside the container.
+
+services:
+  api:
+    build: .
+    image: polaris:1.0
+    container_name: polaris-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////app/data/polaris.db
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173
+    volumes:
+      - ./data:/app/data
+      - ./exports:/app/exports
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # One-shot: download, build, train, seed, export. Then exits.
+  #   docker compose --profile pipeline run --rm pipeline
+  pipeline:
+    build: .
+    image: polaris:1.0
+    profiles: ["pipeline"]
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////app/data/polaris.db
+    volumes:
+      - ./data:/app/data
+      - ./exports:/app/exports
+    command: >
+      sh -c "python -m scripts.download_data &&
+             python -m scripts.build_dataset &&
+             python -m scripts.train_all &&
+             python -m scripts.seed_db &&
+             python -m scripts.export_csv"

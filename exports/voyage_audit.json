@@ -1,0 +1,26 @@
+{
+ "note": "Coverage of the voyage audit as actually run (python -m scripts.audit_voyages). Both runs were stopped early by decision: each pass of the full 992-leg matrix takes many hours on this machine. Progress lines reported 0 invariant violations throughout. Departure 2023-12-15, daily forecast re-issue (hindcast).",
+ "runs": {
+  "voyage_audit.jsonl": "approve every proposal, all legs in order (stopped after 32 of 992 legs)",
+  "voyage_audit_reject.jsonl": "reject every proposal, seeded sample (stopped after 10 of 30 legs)"
+ },
+ "voyages": 756,
+ "legs": 42,
+ "vessels": 7,
+ "by_objective": {
+  "SAFETY_FIRST": 234,
+  "BALANCED": 234,
+  "SPEED_FIRST": 234,
+  "ADVISORY": 54
+ },
+ "final_states": {
+  "ARRIVED": 700,
+  "NO_SAFE_ROUTE_REFUSED": 52,
+  "NO_SAFE_ROUTE": 1,
+  "ROUTE_INVALID": 3
+ },
+ "proposals": 497,
+ "approved": 449,
+ "rejected": 48,
+ "invariant_violations": 0
+}

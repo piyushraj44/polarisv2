@@ -1,0 +1,43 @@
+{
+  "kind": "seaice_convlstm",
+  "version": "v20260901-193107",
+  "trained_at": "2026-09-01T19:49:27+00:00",
+  "hyperparameters": {
+    "hidden_dims": [
+      16,
+      32
+    ],
+    "history_len": 7,
+    "horizon_len": 7,
+    "patch_size": 64,
+    "batch_size": 8,
+    "epochs": 8,
+    "steps_per_epoch": 64,
+    "learning_rate": 0.0015,
+    "edge_loss_weight": 0.25,
+    "seeds": [
+      13
+    ],
+    "optimiser": "AdamW",
+    "scheduler": "CosineAnnealingLR"
+  },
+  "metrics": {
+    "best_val_rmse_per_seed": {
+      "13": 0.046593134041490826
+    },
+    "mean_best_val_rmse": 0.046593134041490826,
+    "test_rmse": 0.06506801356468112,
+    "test_mae": 0.028184282488755662,
+    "test_edge_f1": 0.9610210223331569,
+    "test_iiee_km2": 1185498.338870432,
+    "test_skill_vs": {
+      "persistence": -0.0093,
+      "climatology": 0.6189,
+      "damped_persistence": 0.0924
+    },
+    "n_test_windows": 86
+  },
+  "train_rows": 367104,
+  "data_source": "observed",
+  "notes": "Chronological split. Train 2021-01-01..2022-12-31, val 2023-01-01..2023-06-30, test 2023-07-01..2023-12-31. 171 test windows held out for final evaluation."
+}

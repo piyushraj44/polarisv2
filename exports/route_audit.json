@@ -1,0 +1,5973 @@
+{
+ "rows": [
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3814.53,
+     "hours": 159.55,
+     "fuel_t": 116.006,
+     "risk": 35.9,
+     "max_sic": 0.4935,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3814.53,
+     "hours": 159.55,
+     "fuel_t": 116.006,
+     "risk": 35.9,
+     "max_sic": 0.4935,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3731.81,
+     "hours": 158.32,
+     "fuel_t": 117.285,
+     "risk": 41.1,
+     "max_sic": 0.4935,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3814.53,
+     "hours": 228.97,
+     "fuel_t": 81.391,
+     "risk": 43.4,
+     "max_sic": 0.4935,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3814.53,
+     "hours": 228.97,
+     "fuel_t": 81.391,
+     "risk": 43.4,
+     "max_sic": 0.4935,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3814.53,
+     "hours": 228.97,
+     "fuel_t": 81.391,
+     "risk": 43.4,
+     "max_sic": 0.4935,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-01-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3814.53,
+     "hours": 189.42,
+     "fuel_t": 105.809,
+     "risk": 43.4,
+     "max_sic": 0.4935,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3814.53,
+     "hours": 189.42,
+     "fuel_t": 105.809,
+     "risk": 43.4,
+     "max_sic": 0.4935,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3814.53,
+     "hours": 189.42,
+     "fuel_t": 105.809,
+     "risk": 43.4,
+     "max_sic": 0.4935,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3728.69,
+     "hours": 195.91,
+     "fuel_t": 102.649,
+     "risk": 100.0,
+     "max_sic": 0.4935,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3731.81,
+     "hours": 170.53,
+     "fuel_t": 133.285,
+     "risk": 29.4,
+     "max_sic": 0.4935,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3731.81,
+     "hours": 170.53,
+     "fuel_t": 133.285,
+     "risk": 29.4,
+     "max_sic": 0.4935,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3731.81,
+     "hours": 170.53,
+     "fuel_t": 133.285,
+     "risk": 29.4,
+     "max_sic": 0.4935,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3814.53,
+     "hours": 147.86,
+     "fuel_t": 118.991,
+     "risk": 27.1,
+     "max_sic": 0.4935,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3731.81,
+     "hours": 146.11,
+     "fuel_t": 118.951,
+     "risk": 32.2,
+     "max_sic": 0.4935,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3731.81,
+     "hours": 146.11,
+     "fuel_t": 118.951,
+     "risk": 32.2,
+     "max_sic": 0.4935,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3814.53,
+     "hours": 172.74,
+     "fuel_t": 118.463,
+     "risk": 33.1,
+     "max_sic": 0.4935,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3814.53,
+     "hours": 172.74,
+     "fuel_t": 118.463,
+     "risk": 33.1,
+     "max_sic": 0.4935,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3731.81,
+     "hours": 171.19,
+     "fuel_t": 119.336,
+     "risk": 38.2,
+     "max_sic": 0.4935,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3780.17,
+     "hours": 157.16,
+     "fuel_t": 113.481,
+     "risk": 16.8,
+     "max_sic": 0.1771,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3780.17,
+     "hours": 157.16,
+     "fuel_t": 113.481,
+     "risk": 16.8,
+     "max_sic": 0.1771,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3780.17,
+     "hours": 157.16,
+     "fuel_t": 113.481,
+     "risk": 16.8,
+     "max_sic": 0.1771,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3780.17,
+     "hours": 224.5,
+     "fuel_t": 78.86,
+     "risk": 18.5,
+     "max_sic": 0.1771,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3780.17,
+     "hours": 224.5,
+     "fuel_t": 78.86,
+     "risk": 18.5,
+     "max_sic": 0.1771,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3780.17,
+     "hours": 224.5,
+     "fuel_t": 78.86,
+     "risk": 18.5,
+     "max_sic": 0.1771,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-03-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3780.17,
+     "hours": 185.72,
+     "fuel_t": 102.518,
+     "risk": 18.5,
+     "max_sic": 0.1771,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3780.17,
+     "hours": 185.72,
+     "fuel_t": 102.518,
+     "risk": 18.5,
+     "max_sic": 0.1771,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3780.17,
+     "hours": 185.72,
+     "fuel_t": 102.518,
+     "risk": 18.5,
+     "max_sic": 0.1771,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3728.69,
+     "hours": 204.78,
+     "fuel_t": 111.874,
+     "risk": 100.0,
+     "max_sic": 0.3051,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3780.17,
+     "hours": 170.5,
+     "fuel_t": 131.511,
+     "risk": 14.3,
+     "max_sic": 0.1771,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3780.17,
+     "hours": 170.5,
+     "fuel_t": 131.511,
+     "risk": 14.3,
+     "max_sic": 0.1771,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3780.17,
+     "hours": 170.5,
+     "fuel_t": 131.511,
+     "risk": 14.3,
+     "max_sic": 0.1771,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3780.17,
+     "hours": 146.02,
+     "fuel_t": 117.044,
+     "risk": 14.9,
+     "max_sic": 0.1771,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3780.17,
+     "hours": 146.02,
+     "fuel_t": 117.044,
+     "risk": 14.9,
+     "max_sic": 0.1771,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3780.17,
+     "hours": 146.02,
+     "fuel_t": 117.044,
+     "risk": 14.9,
+     "max_sic": 0.1771,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3780.17,
+     "hours": 170.3,
+     "fuel_t": 116.104,
+     "risk": 16.2,
+     "max_sic": 0.1771,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3780.17,
+     "hours": 170.3,
+     "fuel_t": 116.104,
+     "risk": 16.2,
+     "max_sic": 0.1771,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3780.17,
+     "hours": 170.3,
+     "fuel_t": 116.104,
+     "risk": 16.2,
+     "max_sic": 0.1771,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 4457.38,
+     "hours": 277.41,
+     "fuel_t": 276.895,
+     "risk": 100.0,
+     "max_sic": 0.745,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 4457.38,
+     "hours": 418.52,
+     "fuel_t": 208.91,
+     "risk": 100.0,
+     "max_sic": 0.745,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-09-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 4457.38,
+     "hours": 346.23,
+     "fuel_t": 271.583,
+     "risk": 100.0,
+     "max_sic": 0.745,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 4457.38,
+     "hours": 365.19,
+     "fuel_t": 249.075,
+     "risk": 100.0,
+     "max_sic": 0.745,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4457.38,
+     "hours": 240.72,
+     "fuel_t": 218.246,
+     "risk": 34.0,
+     "max_sic": 0.745,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4419.51,
+     "hours": 239.78,
+     "fuel_t": 218.128,
+     "risk": 34.1,
+     "max_sic": 0.745,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4419.51,
+     "hours": 239.78,
+     "fuel_t": 218.128,
+     "risk": 34.1,
+     "max_sic": 0.745,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4457.38,
+     "hours": 213.03,
+     "fuel_t": 208.243,
+     "risk": 39.4,
+     "max_sic": 0.745,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4457.38,
+     "hours": 213.03,
+     "fuel_t": 208.243,
+     "risk": 39.4,
+     "max_sic": 0.745,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4419.51,
+     "hours": 212.26,
+     "fuel_t": 208.275,
+     "risk": 39.5,
+     "max_sic": 0.745,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 4457.38,
+     "hours": 289.69,
+     "fuel_t": 267.212,
+     "risk": 100.0,
+     "max_sic": 0.745,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3728.72,
+     "hours": 156.63,
+     "fuel_t": 114.991,
+     "risk": 27.9,
+     "max_sic": 0.4005,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3728.72,
+     "hours": 156.63,
+     "fuel_t": 114.991,
+     "risk": 27.9,
+     "max_sic": 0.4005,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3728.72,
+     "hours": 156.63,
+     "fuel_t": 114.991,
+     "risk": 27.9,
+     "max_sic": 0.4005,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3745.85,
+     "hours": 224.83,
+     "fuel_t": 80.407,
+     "risk": 33.5,
+     "max_sic": 0.4005,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3728.72,
+     "hours": 224.26,
+     "fuel_t": 80.512,
+     "risk": 33.6,
+     "max_sic": 0.4005,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3728.72,
+     "hours": 224.26,
+     "fuel_t": 80.512,
+     "risk": 33.6,
+     "max_sic": 0.4005,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-12-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3745.85,
+     "hours": 186.0,
+     "fuel_t": 104.53,
+     "risk": 33.5,
+     "max_sic": 0.4005,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3728.72,
+     "hours": 185.52,
+     "fuel_t": 104.665,
+     "risk": 33.6,
+     "max_sic": 0.4005,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3728.72,
+     "hours": 185.52,
+     "fuel_t": 104.665,
+     "risk": 33.6,
+     "max_sic": 0.4005,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3728.69,
+     "hours": 208.99,
+     "fuel_t": 115.917,
+     "risk": 100.0,
+     "max_sic": 0.4005,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3728.72,
+     "hours": 169.98,
+     "fuel_t": 132.387,
+     "risk": 19.4,
+     "max_sic": 0.4005,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3728.72,
+     "hours": 169.98,
+     "fuel_t": 132.387,
+     "risk": 19.4,
+     "max_sic": 0.4005,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3728.72,
+     "hours": 169.98,
+     "fuel_t": 132.387,
+     "risk": 19.4,
+     "max_sic": 0.4005,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3728.72,
+     "hours": 145.4,
+     "fuel_t": 117.863,
+     "risk": 21.4,
+     "max_sic": 0.4005,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3728.72,
+     "hours": 145.4,
+     "fuel_t": 117.863,
+     "risk": 21.4,
+     "max_sic": 0.4005,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3728.72,
+     "hours": 145.4,
+     "fuel_t": 117.863,
+     "risk": 21.4,
+     "max_sic": 0.4005,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-BHA",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3728.72,
+     "hours": 169.75,
+     "fuel_t": 117.471,
+     "risk": 25.9,
+     "max_sic": 0.4005,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3728.72,
+     "hours": 169.75,
+     "fuel_t": 117.471,
+     "risk": 25.9,
+     "max_sic": 0.4005,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3728.72,
+     "hours": 169.75,
+     "fuel_t": 117.471,
+     "risk": 25.9,
+     "max_sic": 0.4005,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2689.84,
+     "hours": 128.63,
+     "fuel_t": 106.571,
+     "risk": 100.0,
+     "max_sic": 0.9782,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2689.84,
+     "hours": 184.21,
+     "fuel_t": 74.395,
+     "risk": 100.0,
+     "max_sic": 0.9782,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-01-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2689.84,
+     "hours": 152.39,
+     "fuel_t": 96.714,
+     "risk": 100.0,
+     "max_sic": 0.9782,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2689.84,
+     "hours": 146.66,
+     "fuel_t": 79.15,
+     "risk": 100.0,
+     "max_sic": 0.9782,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2689.84,
+     "hours": 136.91,
+     "fuel_t": 119.143,
+     "risk": 100.0,
+     "max_sic": 0.9782,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2689.84,
+     "hours": 118.23,
+     "fuel_t": 107.745,
+     "risk": 100.0,
+     "max_sic": 0.9782,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2689.84,
+     "hours": 139.3,
+     "fuel_t": 108.919,
+     "risk": 100.0,
+     "max_sic": 0.9782,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2689.67,
+     "hours": 122.17,
+     "fuel_t": 96.665,
+     "risk": 100.0,
+     "max_sic": 0.7809,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2689.67,
+     "hours": 176.99,
+     "fuel_t": 68.961,
+     "risk": 100.0,
+     "max_sic": 0.7809,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-03-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2689.67,
+     "hours": 146.42,
+     "fuel_t": 89.649,
+     "risk": 100.0,
+     "max_sic": 0.7809,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2689.67,
+     "hours": 138.6,
+     "fuel_t": 71.428,
+     "risk": 100.0,
+     "max_sic": 0.7809,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 2689.67,
+     "hours": 126.12,
+     "fuel_t": 101.341,
+     "risk": 40.4,
+     "max_sic": 0.7809,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 2689.67,
+     "hours": 126.12,
+     "fuel_t": 101.341,
+     "risk": 40.4,
+     "max_sic": 0.7809,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 2689.67,
+     "hours": 126.12,
+     "fuel_t": 101.341,
+     "risk": 40.4,
+     "max_sic": 0.7809,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 2689.67,
+     "hours": 109.3,
+     "fuel_t": 92.537,
+     "risk": 45.9,
+     "max_sic": 0.7809,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 2689.67,
+     "hours": 109.3,
+     "fuel_t": 92.537,
+     "risk": 45.9,
+     "max_sic": 0.7809,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 2689.67,
+     "hours": 109.3,
+     "fuel_t": 92.537,
+     "risk": 45.9,
+     "max_sic": 0.7809,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2689.67,
+     "hours": 131.62,
+     "fuel_t": 97.807,
+     "risk": 100.0,
+     "max_sic": 0.7809,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2986.23,
+     "hours": 182.81,
+     "fuel_t": 181.395,
+     "risk": 100.0,
+     "max_sic": 0.9482,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2986.23,
+     "hours": 272.95,
+     "fuel_t": 135.127,
+     "risk": 100.0,
+     "max_sic": 0.9482,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-09-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2986.23,
+     "hours": 225.81,
+     "fuel_t": 175.666,
+     "risk": 100.0,
+     "max_sic": 0.9482,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2986.23,
+     "hours": 276.81,
+     "fuel_t": 197.902,
+     "risk": 100.0,
+     "max_sic": 0.9482,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 2986.23,
+     "hours": 176.98,
+     "fuel_t": 172.128,
+     "risk": 45.9,
+     "max_sic": 0.9482,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 2986.23,
+     "hours": 176.98,
+     "fuel_t": 172.128,
+     "risk": 45.9,
+     "max_sic": 0.9482,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 2875.49,
+     "hours": 174.96,
+     "fuel_t": 173.117,
+     "risk": 46.6,
+     "max_sic": 0.9482,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2986.23,
+     "hours": 155.45,
+     "fuel_t": 161.206,
+     "risk": 100.0,
+     "max_sic": 0.9482,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2986.23,
+     "hours": 193.64,
+     "fuel_t": 178.679,
+     "risk": 100.0,
+     "max_sic": 0.9482,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2690.19,
+     "hours": 127.61,
+     "fuel_t": 105.073,
+     "risk": 100.0,
+     "max_sic": 0.9649,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2690.19,
+     "hours": 183.11,
+     "fuel_t": 73.637,
+     "risk": 100.0,
+     "max_sic": 0.9649,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-12-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2690.19,
+     "hours": 151.48,
+     "fuel_t": 95.728,
+     "risk": 100.0,
+     "max_sic": 0.9649,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2690.19,
+     "hours": 144.03,
+     "fuel_t": 77.199,
+     "risk": 100.0,
+     "max_sic": 0.9649,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2690.19,
+     "hours": 136.08,
+     "fuel_t": 117.704,
+     "risk": 100.0,
+     "max_sic": 0.9649,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2690.19,
+     "hours": 116.89,
+     "fuel_t": 105.471,
+     "risk": 100.0,
+     "max_sic": 0.9649,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-CPT->STN-SYO",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2690.19,
+     "hours": 138.17,
+     "fuel_t": 107.318,
+     "risk": 100.0,
+     "max_sic": 0.9649,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4666.35,
+     "hours": 194.31,
+     "fuel_t": 140.742,
+     "risk": 15.7,
+     "max_sic": 0.1495,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4666.35,
+     "hours": 194.31,
+     "fuel_t": 140.742,
+     "risk": 15.7,
+     "max_sic": 0.1495,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4666.35,
+     "hours": 194.31,
+     "fuel_t": 140.742,
+     "risk": 15.7,
+     "max_sic": 0.1495,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4680.49,
+     "hours": 277.9,
+     "fuel_t": 97.523,
+     "risk": 13.4,
+     "max_sic": 0.0813,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4680.49,
+     "hours": 277.9,
+     "fuel_t": 97.523,
+     "risk": 13.4,
+     "max_sic": 0.0813,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4666.35,
+     "hours": 277.58,
+     "fuel_t": 97.887,
+     "risk": 17.0,
+     "max_sic": 0.1495,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4680.49,
+     "hours": 229.9,
+     "fuel_t": 126.78,
+     "risk": 13.4,
+     "max_sic": 0.0813,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4680.49,
+     "hours": 229.9,
+     "fuel_t": 126.78,
+     "risk": 13.4,
+     "max_sic": 0.0813,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4666.35,
+     "hours": 229.64,
+     "fuel_t": 127.253,
+     "risk": 17.0,
+     "max_sic": 0.1495,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4746.44,
+     "hours": 213.8,
+     "fuel_t": 96.614,
+     "risk": 15.0,
+     "max_sic": 0.0732,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4701.4,
+     "hours": 212.15,
+     "fuel_t": 96.343,
+     "risk": 29.3,
+     "max_sic": 0.0772,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4701.4,
+     "hours": 212.15,
+     "fuel_t": 96.343,
+     "risk": 29.3,
+     "max_sic": 0.0772,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4666.35,
+     "hours": 210.91,
+     "fuel_t": 162.978,
+     "risk": 13.7,
+     "max_sic": 0.1495,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4666.35,
+     "hours": 210.91,
+     "fuel_t": 162.978,
+     "risk": 13.7,
+     "max_sic": 0.1495,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4666.35,
+     "hours": 210.91,
+     "fuel_t": 162.978,
+     "risk": 13.7,
+     "max_sic": 0.1495,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4666.35,
+     "hours": 180.57,
+     "fuel_t": 145.049,
+     "risk": 14.1,
+     "max_sic": 0.1495,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4666.35,
+     "hours": 180.57,
+     "fuel_t": 145.049,
+     "risk": 14.1,
+     "max_sic": 0.1495,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4666.35,
+     "hours": 180.57,
+     "fuel_t": 145.049,
+     "risk": 14.1,
+     "max_sic": 0.1495,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4666.35,
+     "hours": 210.59,
+     "fuel_t": 143.978,
+     "risk": 15.2,
+     "max_sic": 0.1495,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4666.35,
+     "hours": 210.59,
+     "fuel_t": 143.978,
+     "risk": 15.2,
+     "max_sic": 0.1495,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4666.35,
+     "hours": 210.59,
+     "fuel_t": 143.978,
+     "risk": 15.2,
+     "max_sic": 0.1495,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4636.13,
+     "hours": 193.0,
+     "fuel_t": 139.654,
+     "risk": 10.1,
+     "max_sic": 0.1847,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4636.13,
+     "hours": 193.0,
+     "fuel_t": 139.654,
+     "risk": 10.1,
+     "max_sic": 0.1847,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4636.13,
+     "hours": 193.0,
+     "fuel_t": 139.654,
+     "risk": 10.1,
+     "max_sic": 0.1847,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4656.52,
+     "hours": 276.46,
+     "fuel_t": 96.989,
+     "risk": 9.9,
+     "max_sic": 0.1544,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4636.13,
+     "hours": 275.75,
+     "fuel_t": 97.121,
+     "risk": 11.8,
+     "max_sic": 0.1847,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4636.13,
+     "hours": 275.75,
+     "fuel_t": 97.121,
+     "risk": 11.8,
+     "max_sic": 0.1847,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4656.52,
+     "hours": 228.71,
+     "fuel_t": 126.086,
+     "risk": 9.9,
+     "max_sic": 0.1544,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4636.13,
+     "hours": 228.12,
+     "fuel_t": 126.257,
+     "risk": 11.8,
+     "max_sic": 0.1847,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4636.13,
+     "hours": 228.12,
+     "fuel_t": 126.257,
+     "risk": 11.8,
+     "max_sic": 0.1847,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 4636.13,
+     "hours": 227.4,
+     "fuel_t": 112.481,
+     "risk": 100.0,
+     "max_sic": 0.1847,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4636.13,
+     "hours": 209.38,
+     "fuel_t": 161.703,
+     "risk": 7.4,
+     "max_sic": 0.1847,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4636.13,
+     "hours": 209.38,
+     "fuel_t": 161.703,
+     "risk": 7.4,
+     "max_sic": 0.1847,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4636.13,
+     "hours": 209.38,
+     "fuel_t": 161.703,
+     "risk": 7.4,
+     "max_sic": 0.1847,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4636.13,
+     "hours": 179.3,
+     "fuel_t": 143.93,
+     "risk": 8.0,
+     "max_sic": 0.1847,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4636.13,
+     "hours": 179.3,
+     "fuel_t": 143.93,
+     "risk": 8.0,
+     "max_sic": 0.1847,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4636.13,
+     "hours": 179.3,
+     "fuel_t": 143.93,
+     "risk": 8.0,
+     "max_sic": 0.1847,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4636.13,
+     "hours": 209.15,
+     "fuel_t": 142.859,
+     "risk": 9.4,
+     "max_sic": 0.1847,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4636.13,
+     "hours": 209.15,
+     "fuel_t": 142.859,
+     "risk": 9.4,
+     "max_sic": 0.1847,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4636.13,
+     "hours": 209.15,
+     "fuel_t": 142.859,
+     "risk": 9.4,
+     "max_sic": 0.1847,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5088.76,
+     "hours": 298.03,
+     "fuel_t": 287.875,
+     "risk": 100.0,
+     "max_sic": 0.7228,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5088.76,
+     "hours": 453.66,
+     "fuel_t": 220.858,
+     "risk": 100.0,
+     "max_sic": 0.7228,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5088.76,
+     "hours": 375.3,
+     "fuel_t": 287.115,
+     "risk": 100.0,
+     "max_sic": 0.7228,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5088.76,
+     "hours": 399.74,
+     "fuel_t": 270.124,
+     "risk": 100.0,
+     "max_sic": 0.7228,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 5088.76,
+     "hours": 266.49,
+     "fuel_t": 235.497,
+     "risk": 31.7,
+     "max_sic": 0.7228,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 5088.76,
+     "hours": 266.49,
+     "fuel_t": 235.497,
+     "risk": 31.7,
+     "max_sic": 0.7228,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4994.74,
+     "hours": 264.59,
+     "fuel_t": 235.994,
+     "risk": 32.2,
+     "max_sic": 0.7228,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 5088.76,
+     "hours": 233.14,
+     "fuel_t": 220.575,
+     "risk": 36.8,
+     "max_sic": 0.7228,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 5088.76,
+     "hours": 233.14,
+     "fuel_t": 220.575,
+     "risk": 36.8,
+     "max_sic": 0.7228,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 5088.76,
+     "hours": 233.14,
+     "fuel_t": 220.575,
+     "risk": 36.8,
+     "max_sic": 0.7228,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5088.76,
+     "hours": 308.55,
+     "fuel_t": 273.255,
+     "risk": 100.0,
+     "max_sic": 0.7228,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4838.86,
+     "hours": 201.76,
+     "fuel_t": 146.541,
+     "risk": 6.2,
+     "max_sic": 0.1646,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4838.86,
+     "hours": 201.76,
+     "fuel_t": 146.541,
+     "risk": 6.2,
+     "max_sic": 0.1646,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4823.07,
+     "hours": 201.71,
+     "fuel_t": 147.186,
+     "risk": 14.1,
+     "max_sic": 0.3053,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4838.86,
+     "hours": 288.24,
+     "fuel_t": 102.0,
+     "risk": 7.7,
+     "max_sic": 0.1646,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4838.86,
+     "hours": 288.24,
+     "fuel_t": 102.0,
+     "risk": 7.7,
+     "max_sic": 0.1646,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4838.86,
+     "hours": 288.24,
+     "fuel_t": 102.0,
+     "risk": 7.7,
+     "max_sic": 0.1646,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4838.86,
+     "hours": 238.45,
+     "fuel_t": 132.601,
+     "risk": 7.7,
+     "max_sic": 0.1646,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4838.86,
+     "hours": 238.45,
+     "fuel_t": 132.601,
+     "risk": 7.7,
+     "max_sic": 0.1646,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4838.86,
+     "hours": 238.45,
+     "fuel_t": 132.601,
+     "risk": 7.7,
+     "max_sic": 0.1646,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 4823.06,
+     "hours": 257.67,
+     "fuel_t": 138.342,
+     "risk": 100.0,
+     "max_sic": 0.3053,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4823.07,
+     "hours": 219.06,
+     "fuel_t": 170.024,
+     "risk": 8.4,
+     "max_sic": 0.3053,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4823.07,
+     "hours": 219.06,
+     "fuel_t": 170.024,
+     "risk": 8.4,
+     "max_sic": 0.3053,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4823.07,
+     "hours": 219.06,
+     "fuel_t": 170.024,
+     "risk": 8.4,
+     "max_sic": 0.3053,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4823.06,
+     "hours": 187.42,
+     "fuel_t": 151.314,
+     "risk": 9.7,
+     "max_sic": 0.3053,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4823.07,
+     "hours": 187.42,
+     "fuel_t": 151.314,
+     "risk": 9.7,
+     "max_sic": 0.3053,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4823.07,
+     "hours": 187.42,
+     "fuel_t": 151.314,
+     "risk": 9.7,
+     "max_sic": 0.3053,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 4838.86,
+     "hours": 218.7,
+     "fuel_t": 149.894,
+     "risk": 5.7,
+     "max_sic": 0.1646,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 4838.86,
+     "hours": 218.7,
+     "fuel_t": 149.894,
+     "risk": 5.7,
+     "max_sic": 0.1646,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 4823.07,
+     "hours": 218.64,
+     "fuel_t": 150.486,
+     "risk": 12.7,
+     "max_sic": 0.3053,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 127.06,
+     "fuel_t": 91.497,
+     "risk": 0.2,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3058.89,
+     "hours": 127.06,
+     "fuel_t": 91.497,
+     "risk": 0.2,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 127.06,
+     "fuel_t": 91.497,
+     "risk": 0.2,
+     "max_sic": 0.0171,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 181.51,
+     "fuel_t": 63.542,
+     "risk": 0.2,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3058.89,
+     "hours": 181.51,
+     "fuel_t": 63.542,
+     "risk": 0.2,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 181.51,
+     "fuel_t": 63.542,
+     "risk": 0.2,
+     "max_sic": 0.0171,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-01-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 150.15,
+     "fuel_t": 82.605,
+     "risk": 0.2,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3058.89,
+     "hours": 150.15,
+     "fuel_t": 82.605,
+     "risk": 0.2,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 150.15,
+     "fuel_t": 82.605,
+     "risk": 0.2,
+     "max_sic": 0.0171,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 137.65,
+     "fuel_t": 62.034,
+     "risk": 1.6,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3058.89,
+     "hours": 137.65,
+     "fuel_t": 62.034,
+     "risk": 1.6,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 137.65,
+     "fuel_t": 62.034,
+     "risk": 1.6,
+     "max_sic": 0.0171,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 137.67,
+     "fuel_t": 106.016,
+     "risk": 0.1,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3058.89,
+     "hours": 137.67,
+     "fuel_t": 106.016,
+     "risk": 0.1,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 137.67,
+     "fuel_t": 106.016,
+     "risk": 0.1,
+     "max_sic": 0.0171,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 117.99,
+     "fuel_t": 94.402,
+     "risk": 0.1,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3058.89,
+     "hours": 117.99,
+     "fuel_t": 94.402,
+     "risk": 0.1,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 117.99,
+     "fuel_t": 94.402,
+     "risk": 0.1,
+     "max_sic": 0.0171,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 137.65,
+     "fuel_t": 93.615,
+     "risk": 0.2,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3058.89,
+     "hours": 137.65,
+     "fuel_t": 93.615,
+     "risk": 0.2,
+     "max_sic": 0.0171,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3058.89,
+     "hours": 137.65,
+     "fuel_t": 93.615,
+     "risk": 0.2,
+     "max_sic": 0.0171,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 127.17,
+     "fuel_t": 91.746,
+     "risk": 1.0,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3060.02,
+     "hours": 127.17,
+     "fuel_t": 91.746,
+     "risk": 1.0,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 127.17,
+     "fuel_t": 91.746,
+     "risk": 1.0,
+     "max_sic": 0.0496,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 181.65,
+     "fuel_t": 63.739,
+     "risk": 1.2,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3060.02,
+     "hours": 181.65,
+     "fuel_t": 63.739,
+     "risk": 1.2,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 181.65,
+     "fuel_t": 63.739,
+     "risk": 1.2,
+     "max_sic": 0.0496,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-03-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 150.27,
+     "fuel_t": 82.861,
+     "risk": 1.2,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3060.02,
+     "hours": 150.27,
+     "fuel_t": 82.861,
+     "risk": 1.2,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 150.27,
+     "fuel_t": 82.861,
+     "risk": 1.2,
+     "max_sic": 0.0496,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 138.09,
+     "fuel_t": 63.146,
+     "risk": 8.2,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3060.02,
+     "hours": 138.09,
+     "fuel_t": 63.146,
+     "risk": 8.2,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 138.09,
+     "fuel_t": 63.146,
+     "risk": 8.2,
+     "max_sic": 0.0496,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 137.94,
+     "fuel_t": 106.342,
+     "risk": 0.6,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3060.02,
+     "hours": 137.94,
+     "fuel_t": 106.342,
+     "risk": 0.6,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 137.94,
+     "fuel_t": 106.342,
+     "risk": 0.6,
+     "max_sic": 0.0496,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 118.14,
+     "fuel_t": 94.647,
+     "risk": 0.7,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3060.02,
+     "hours": 118.14,
+     "fuel_t": 94.647,
+     "risk": 0.7,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 118.14,
+     "fuel_t": 94.647,
+     "risk": 0.7,
+     "max_sic": 0.0496,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 137.79,
+     "fuel_t": 93.871,
+     "risk": 0.9,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3060.02,
+     "hours": 137.79,
+     "fuel_t": 93.871,
+     "risk": 0.9,
+     "max_sic": 0.0496,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3060.02,
+     "hours": 137.79,
+     "fuel_t": 93.871,
+     "risk": 0.9,
+     "max_sic": 0.0496,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3101.05,
+     "hours": 154.33,
+     "fuel_t": 133.546,
+     "risk": 42.2,
+     "max_sic": 0.6433,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3101.05,
+     "hours": 154.33,
+     "fuel_t": 133.546,
+     "risk": 42.2,
+     "max_sic": 0.6433,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3101.05,
+     "hours": 154.33,
+     "fuel_t": 133.546,
+     "risk": 42.2,
+     "max_sic": 0.6433,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3086.7,
+     "hours": 237.5,
+     "fuel_t": 105.783,
+     "risk": 100.0,
+     "max_sic": 0.6351,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-09-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3086.7,
+     "hours": 196.48,
+     "fuel_t": 137.518,
+     "risk": 100.0,
+     "max_sic": 0.6351,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3086.7,
+     "hours": 207.81,
+     "fuel_t": 130.08,
+     "risk": 100.0,
+     "max_sic": 0.6351,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3086.7,
+     "hours": 151.27,
+     "fuel_t": 126.231,
+     "risk": 24.1,
+     "max_sic": 0.6351,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3086.7,
+     "hours": 151.27,
+     "fuel_t": 126.231,
+     "risk": 24.1,
+     "max_sic": 0.6351,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3072.51,
+     "hours": 150.95,
+     "fuel_t": 126.287,
+     "risk": 24.3,
+     "max_sic": 0.6433,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3086.7,
+     "hours": 130.31,
+     "fuel_t": 114.741,
+     "risk": 28.3,
+     "max_sic": 0.6351,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3086.7,
+     "hours": 130.31,
+     "fuel_t": 114.741,
+     "risk": 28.3,
+     "max_sic": 0.6351,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3086.7,
+     "hours": 130.31,
+     "fuel_t": 114.741,
+     "risk": 28.3,
+     "max_sic": 0.6351,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3086.7,
+     "hours": 158.96,
+     "fuel_t": 124.776,
+     "risk": 37.3,
+     "max_sic": 0.6351,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3086.7,
+     "hours": 158.96,
+     "fuel_t": 124.776,
+     "risk": 37.3,
+     "max_sic": 0.6351,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3086.7,
+     "hours": 158.96,
+     "fuel_t": 124.776,
+     "risk": 37.3,
+     "max_sic": 0.6351,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3149.59,
+     "hours": 131.7,
+     "fuel_t": 95.976,
+     "risk": 8.8,
+     "max_sic": 0.2308,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3100.63,
+     "hours": 130.47,
+     "fuel_t": 95.812,
+     "risk": 15.7,
+     "max_sic": 0.3419,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3100.63,
+     "hours": 130.47,
+     "fuel_t": 95.812,
+     "risk": 15.7,
+     "max_sic": 0.3419,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3149.59,
+     "hours": 188.29,
+     "fuel_t": 66.928,
+     "risk": 11.3,
+     "max_sic": 0.2308,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3149.59,
+     "hours": 188.29,
+     "fuel_t": 66.928,
+     "risk": 11.3,
+     "max_sic": 0.2308,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3100.63,
+     "hours": 187.06,
+     "fuel_t": 67.21,
+     "risk": 20.1,
+     "max_sic": 0.3419,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-12-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3149.59,
+     "hours": 155.77,
+     "fuel_t": 87.006,
+     "risk": 11.3,
+     "max_sic": 0.2308,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3149.59,
+     "hours": 155.77,
+     "fuel_t": 87.006,
+     "risk": 11.3,
+     "max_sic": 0.2308,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3100.63,
+     "hours": 154.75,
+     "fuel_t": 87.372,
+     "risk": 20.1,
+     "max_sic": 0.3419,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3100.63,
+     "hours": 163.53,
+     "fuel_t": 85.94,
+     "risk": 100.0,
+     "max_sic": 0.3419,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3086.53,
+     "hours": 141.04,
+     "fuel_t": 110.214,
+     "risk": 12.9,
+     "max_sic": 0.4391,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3086.53,
+     "hours": 141.04,
+     "fuel_t": 110.214,
+     "risk": 12.9,
+     "max_sic": 0.4391,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3072.42,
+     "hours": 140.82,
+     "fuel_t": 110.406,
+     "risk": 15.1,
+     "max_sic": 0.4883,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3100.63,
+     "hours": 120.93,
+     "fuel_t": 98.025,
+     "risk": 10.5,
+     "max_sic": 0.3419,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3100.63,
+     "hours": 120.93,
+     "fuel_t": 98.025,
+     "risk": 10.5,
+     "max_sic": 0.3419,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3072.42,
+     "hours": 120.7,
+     "fuel_t": 98.63,
+     "risk": 17.8,
+     "max_sic": 0.4883,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-HBA->STN-CAS",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3100.63,
+     "hours": 141.32,
+     "fuel_t": 97.816,
+     "risk": 14.0,
+     "max_sic": 0.3419,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3100.63,
+     "hours": 141.32,
+     "fuel_t": 97.816,
+     "risk": 14.0,
+     "max_sic": 0.3419,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3100.63,
+     "hours": 141.32,
+     "fuel_t": 97.816,
+     "risk": 14.0,
+     "max_sic": 0.3419,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 63.84,
+     "fuel_t": 45.969,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 63.84,
+     "fuel_t": 45.969,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 63.84,
+     "fuel_t": 45.969,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 91.2,
+     "fuel_t": 31.923,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 91.2,
+     "fuel_t": 31.923,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 91.2,
+     "fuel_t": 31.923,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-01-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 75.45,
+     "fuel_t": 41.5,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 75.45,
+     "fuel_t": 41.5,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 75.45,
+     "fuel_t": 41.5,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.16,
+     "fuel_t": 31.133,
+     "risk": 0.1,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 69.16,
+     "fuel_t": 31.133,
+     "risk": 0.1,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.16,
+     "fuel_t": 31.133,
+     "risk": 0.1,
+     "max_sic": 0.0025,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.17,
+     "fuel_t": 53.26,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 69.17,
+     "fuel_t": 53.26,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.17,
+     "fuel_t": 53.26,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 59.28,
+     "fuel_t": 47.428,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 59.28,
+     "fuel_t": 47.428,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 59.28,
+     "fuel_t": 47.428,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.16,
+     "fuel_t": 47.033,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 69.16,
+     "fuel_t": 47.033,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.16,
+     "fuel_t": 47.033,
+     "risk": 0.0,
+     "max_sic": 0.0025,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 63.84,
+     "fuel_t": 45.981,
+     "risk": 0.1,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 63.84,
+     "fuel_t": 45.981,
+     "risk": 0.1,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 63.84,
+     "fuel_t": 45.981,
+     "risk": 0.1,
+     "max_sic": 0.0115,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 91.2,
+     "fuel_t": 31.933,
+     "risk": 0.2,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 91.2,
+     "fuel_t": 31.933,
+     "risk": 0.2,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 91.2,
+     "fuel_t": 31.933,
+     "risk": 0.2,
+     "max_sic": 0.0115,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-03-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 75.45,
+     "fuel_t": 41.513,
+     "risk": 0.2,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 75.45,
+     "fuel_t": 41.513,
+     "risk": 0.2,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 75.45,
+     "fuel_t": 41.513,
+     "risk": 0.2,
+     "max_sic": 0.0115,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.17,
+     "fuel_t": 31.191,
+     "risk": 1.0,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 69.17,
+     "fuel_t": 31.191,
+     "risk": 1.0,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.17,
+     "fuel_t": 31.191,
+     "risk": 1.0,
+     "max_sic": 0.0115,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.19,
+     "fuel_t": 53.281,
+     "risk": 0.1,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 69.19,
+     "fuel_t": 53.281,
+     "risk": 0.1,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.19,
+     "fuel_t": 53.281,
+     "risk": 0.1,
+     "max_sic": 0.0115,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 59.29,
+     "fuel_t": 47.441,
+     "risk": 0.1,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 59.29,
+     "fuel_t": 47.441,
+     "risk": 0.1,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 59.29,
+     "fuel_t": 47.441,
+     "risk": 0.1,
+     "max_sic": 0.0115,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.17,
+     "fuel_t": 47.045,
+     "risk": 0.1,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 69.17,
+     "fuel_t": 47.045,
+     "risk": 0.1,
+     "max_sic": 0.0115,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.17,
+     "fuel_t": 47.045,
+     "risk": 0.1,
+     "max_sic": 0.0115,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 1623.75,
+     "hours": 127.45,
+     "fuel_t": 141.536,
+     "risk": 100.0,
+     "max_sic": 0.8497,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 1623.75,
+     "hours": 184.23,
+     "fuel_t": 100.142,
+     "risk": 100.0,
+     "max_sic": 0.8497,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-09-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 1623.75,
+     "hours": 152.41,
+     "fuel_t": 130.185,
+     "risk": 100.0,
+     "max_sic": 0.8497,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 1623.75,
+     "hours": 172.12,
+     "fuel_t": 129.111,
+     "risk": 100.0,
+     "max_sic": 0.8497,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1623.75,
+     "hours": 104.01,
+     "fuel_t": 105.922,
+     "risk": 45.2,
+     "max_sic": 0.8497,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1623.75,
+     "hours": 104.01,
+     "fuel_t": 105.922,
+     "risk": 45.2,
+     "max_sic": 0.8497,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.09,
+     "hours": 100.97,
+     "fuel_t": 104.414,
+     "risk": 46.0,
+     "max_sic": 0.8497,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1623.75,
+     "hours": 98.51,
+     "fuel_t": 111.586,
+     "risk": 51.8,
+     "max_sic": 0.8497,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1623.75,
+     "hours": 98.51,
+     "fuel_t": 111.586,
+     "risk": 51.8,
+     "max_sic": 0.8497,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.09,
+     "hours": 95.72,
+     "fuel_t": 109.852,
+     "risk": 52.6,
+     "max_sic": 0.8497,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 1623.75,
+     "hours": 134.93,
+     "fuel_t": 140.051,
+     "risk": 100.0,
+     "max_sic": 0.8497,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 63.86,
+     "fuel_t": 46.043,
+     "risk": 0.9,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 63.86,
+     "fuel_t": 46.043,
+     "risk": 0.9,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 63.86,
+     "fuel_t": 46.043,
+     "risk": 0.9,
+     "max_sic": 0.0488,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 91.22,
+     "fuel_t": 31.983,
+     "risk": 1.2,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 91.22,
+     "fuel_t": 31.983,
+     "risk": 1.2,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 91.22,
+     "fuel_t": 31.983,
+     "risk": 1.2,
+     "max_sic": 0.0488,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-12-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 75.47,
+     "fuel_t": 41.578,
+     "risk": 1.2,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 75.47,
+     "fuel_t": 41.578,
+     "risk": 1.2,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 75.47,
+     "fuel_t": 41.578,
+     "risk": 1.2,
+     "max_sic": 0.0488,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.25,
+     "fuel_t": 31.497,
+     "risk": 7.9,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 69.25,
+     "fuel_t": 31.497,
+     "risk": 7.9,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.25,
+     "fuel_t": 31.497,
+     "risk": 7.9,
+     "max_sic": 0.0488,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.25,
+     "fuel_t": 53.368,
+     "risk": 0.5,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 69.25,
+     "fuel_t": 53.368,
+     "risk": 0.5,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.25,
+     "fuel_t": 53.368,
+     "risk": 0.5,
+     "max_sic": 0.0488,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 59.32,
+     "fuel_t": 47.502,
+     "risk": 0.6,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 59.32,
+     "fuel_t": 47.502,
+     "risk": 0.6,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 59.32,
+     "fuel_t": 47.502,
+     "risk": 0.6,
+     "max_sic": 0.0488,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-ROT",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.19,
+     "fuel_t": 47.109,
+     "risk": 0.8,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 1537.07,
+     "hours": 69.19,
+     "fuel_t": 47.109,
+     "risk": 0.8,
+     "max_sic": 0.0488,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 1537.07,
+     "hours": 69.19,
+     "fuel_t": 47.109,
+     "risk": 0.8,
+     "max_sic": 0.0488,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3580.5,
+     "hours": 159.26,
+     "fuel_t": 124.853,
+     "risk": 41.6,
+     "max_sic": 0.5504,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3580.5,
+     "hours": 159.26,
+     "fuel_t": 124.853,
+     "risk": 41.6,
+     "max_sic": 0.5504,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3580.5,
+     "hours": 159.26,
+     "fuel_t": 124.853,
+     "risk": 41.6,
+     "max_sic": 0.5504,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3595.0,
+     "hours": 239.22,
+     "fuel_t": 95.478,
+     "risk": 48.4,
+     "max_sic": 0.5278,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3580.43,
+     "hours": 238.71,
+     "fuel_t": 95.507,
+     "risk": 48.4,
+     "max_sic": 0.5278,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3580.43,
+     "hours": 238.71,
+     "fuel_t": 95.507,
+     "risk": 48.4,
+     "max_sic": 0.5278,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-01-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3595.0,
+     "hours": 197.9,
+     "fuel_t": 124.121,
+     "risk": 48.4,
+     "max_sic": 0.5278,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3580.43,
+     "hours": 197.47,
+     "fuel_t": 124.159,
+     "risk": 48.4,
+     "max_sic": 0.5278,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3580.43,
+     "hours": 197.47,
+     "fuel_t": 124.159,
+     "risk": 48.4,
+     "max_sic": 0.5278,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3547.0,
+     "hours": 247.27,
+     "fuel_t": 157.064,
+     "risk": 100.0,
+     "max_sic": 0.5504,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3401.67,
+     "hours": 163.67,
+     "fuel_t": 134.299,
+     "risk": 31.1,
+     "max_sic": 0.6031,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3401.67,
+     "hours": 163.67,
+     "fuel_t": 134.299,
+     "risk": 31.1,
+     "max_sic": 0.6031,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3401.67,
+     "hours": 163.67,
+     "fuel_t": 134.299,
+     "risk": 31.1,
+     "max_sic": 0.6031,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3580.5,
+     "hours": 144.56,
+     "fuel_t": 121.747,
+     "risk": 31.0,
+     "max_sic": 0.5504,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3401.67,
+     "hours": 140.62,
+     "fuel_t": 121.307,
+     "risk": 34.9,
+     "max_sic": 0.6031,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3401.67,
+     "hours": 140.62,
+     "fuel_t": 121.307,
+     "risk": 34.9,
+     "max_sic": 0.6031,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3580.5,
+     "hours": 171.21,
+     "fuel_t": 125.285,
+     "risk": 38.3,
+     "max_sic": 0.5504,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3580.5,
+     "hours": 171.21,
+     "fuel_t": 125.285,
+     "risk": 38.3,
+     "max_sic": 0.5504,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3580.5,
+     "hours": 171.21,
+     "fuel_t": 125.285,
+     "risk": 38.3,
+     "max_sic": 0.5504,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3235.0,
+     "hours": 142.62,
+     "fuel_t": 111.033,
+     "risk": 40.9,
+     "max_sic": 0.4914,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3205.7,
+     "hours": 141.95,
+     "fuel_t": 111.164,
+     "risk": 41.0,
+     "max_sic": 0.4914,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3172.07,
+     "hours": 141.35,
+     "fuel_t": 111.637,
+     "risk": 41.2,
+     "max_sic": 0.4914,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3235.0,
+     "hours": 210.44,
+     "fuel_t": 82.515,
+     "risk": 48.6,
+     "max_sic": 0.4914,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3235.0,
+     "hours": 210.44,
+     "fuel_t": 82.515,
+     "risk": 48.6,
+     "max_sic": 0.4914,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3205.7,
+     "hours": 209.63,
+     "fuel_t": 82.787,
+     "risk": 48.8,
+     "max_sic": 0.4914,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-03-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3235.0,
+     "hours": 174.09,
+     "fuel_t": 107.27,
+     "risk": 48.6,
+     "max_sic": 0.4914,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3235.0,
+     "hours": 174.09,
+     "fuel_t": 107.27,
+     "risk": 48.6,
+     "max_sic": 0.4914,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3205.7,
+     "hours": 173.42,
+     "fuel_t": 107.623,
+     "risk": 48.8,
+     "max_sic": 0.4914,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3157.43,
+     "hours": 222.64,
+     "fuel_t": 143.187,
+     "risk": 100.0,
+     "max_sic": 0.4914,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3157.43,
+     "hours": 150.56,
+     "fuel_t": 122.27,
+     "risk": 27.8,
+     "max_sic": 0.4914,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3157.43,
+     "hours": 150.56,
+     "fuel_t": 122.27,
+     "risk": 27.8,
+     "max_sic": 0.4914,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3157.43,
+     "hours": 150.56,
+     "fuel_t": 122.27,
+     "risk": 27.8,
+     "max_sic": 0.4914,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3172.07,
+     "hours": 129.07,
+     "fuel_t": 109.646,
+     "risk": 30.6,
+     "max_sic": 0.4914,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3157.43,
+     "hours": 128.73,
+     "fuel_t": 109.582,
+     "risk": 30.6,
+     "max_sic": 0.4914,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3157.43,
+     "hours": 128.73,
+     "fuel_t": 109.582,
+     "risk": 30.6,
+     "max_sic": 0.4914,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3205.7,
+     "hours": 153.18,
+     "fuel_t": 112.258,
+     "risk": 36.7,
+     "max_sic": 0.4914,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3205.7,
+     "hours": 153.07,
+     "fuel_t": 112.09,
+     "risk": 38.1,
+     "max_sic": 0.4914,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3157.43,
+     "hours": 152.13,
+     "fuel_t": 112.585,
+     "risk": 38.3,
+     "max_sic": 0.4914,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5066.75,
+     "hours": 431.77,
+     "fuel_t": 493.322,
+     "risk": 100.0,
+     "max_sic": 0.9915,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5066.75,
+     "hours": 626.36,
+     "fuel_t": 350.096,
+     "risk": 100.0,
+     "max_sic": 0.9915,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-09-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5066.75,
+     "hours": 518.17,
+     "fuel_t": 455.125,
+     "risk": 100.0,
+     "max_sic": 0.9915,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5052.93,
+     "hours": 550.79,
+     "fuel_t": 416.302,
+     "risk": 100.0,
+     "max_sic": 0.9915,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3594.0,
+     "hours": 366.16,
+     "fuel_t": 458.519,
+     "risk": 100.0,
+     "max_sic": 0.9969,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5066.75,
+     "hours": 383.09,
+     "fuel_t": 477.014,
+     "risk": 100.0,
+     "max_sic": 0.9915,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5066.75,
+     "hours": 465.63,
+     "fuel_t": 501.082,
+     "risk": 100.0,
+     "max_sic": 0.9915,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3405.14,
+     "hours": 269.38,
+     "fuel_t": 300.936,
+     "risk": 100.0,
+     "max_sic": 0.9783,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3405.14,
+     "hours": 415.5,
+     "fuel_t": 231.953,
+     "risk": 100.0,
+     "max_sic": 0.9783,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-12-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3405.14,
+     "hours": 343.73,
+     "fuel_t": 301.539,
+     "risk": 100.0,
+     "max_sic": 0.9783,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3405.14,
+     "hours": 392.72,
+     "fuel_t": 298.969,
+     "risk": 100.0,
+     "max_sic": 0.9783,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3405.14,
+     "hours": 253.52,
+     "fuel_t": 280.693,
+     "risk": 100.0,
+     "max_sic": 0.9783,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3405.14,
+     "hours": 229.63,
+     "fuel_t": 273.296,
+     "risk": 100.0,
+     "max_sic": 0.9783,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-USH->STN-HAL",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3405.14,
+     "hours": 286.18,
+     "fuel_t": 298.914,
+     "risk": 100.0,
+     "max_sic": 0.9783,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2837.11,
+     "hours": 132.75,
+     "fuel_t": 108.488,
+     "risk": 100.0,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2837.11,
+     "hours": 191.43,
+     "fuel_t": 76.903,
+     "risk": 100.0,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-01-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2837.11,
+     "hours": 158.37,
+     "fuel_t": 99.974,
+     "risk": 100.0,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2837.11,
+     "hours": 175.94,
+     "fuel_t": 105.195,
+     "risk": 100.0,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 2837.11,
+     "hours": 136.44,
+     "fuel_t": 112.159,
+     "risk": 33.1,
+     "max_sic": 0.8061,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 2822.23,
+     "hours": 136.23,
+     "fuel_t": 112.373,
+     "risk": 33.2,
+     "max_sic": 0.8061,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 2822.23,
+     "hours": 136.23,
+     "fuel_t": 112.373,
+     "risk": 33.2,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 2837.11,
+     "hours": 118.92,
+     "fuel_t": 103.879,
+     "risk": 38.9,
+     "max_sic": 0.8061,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 2837.11,
+     "hours": 118.92,
+     "fuel_t": 103.879,
+     "risk": 38.9,
+     "max_sic": 0.8061,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 2822.23,
+     "hours": 118.83,
+     "fuel_t": 104.246,
+     "risk": 39.0,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2837.11,
+     "hours": 143.71,
+     "fuel_t": 110.597,
+     "risk": 100.0,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2812.89,
+     "hours": 154.68,
+     "fuel_t": 143.121,
+     "risk": 100.0,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2812.89,
+     "hours": 231.59,
+     "fuel_t": 107.3,
+     "risk": 100.0,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-03-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2812.89,
+     "hours": 191.59,
+     "fuel_t": 139.49,
+     "risk": 100.0,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2812.89,
+     "hours": 193.12,
+     "fuel_t": 121.964,
+     "risk": 100.0,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 2812.89,
+     "hours": 142.74,
+     "fuel_t": 123.077,
+     "risk": 31.7,
+     "max_sic": 0.7355,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 2812.89,
+     "hours": 142.74,
+     "fuel_t": 123.077,
+     "risk": 31.7,
+     "max_sic": 0.7355,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 2812.89,
+     "hours": 142.74,
+     "fuel_t": 123.077,
+     "risk": 31.7,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 2812.89,
+     "hours": 124.79,
+     "fuel_t": 114.848,
+     "risk": 36.8,
+     "max_sic": 0.7355,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 2812.89,
+     "hours": 124.79,
+     "fuel_t": 114.848,
+     "risk": 36.8,
+     "max_sic": 0.7355,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 2812.89,
+     "hours": 124.79,
+     "fuel_t": 114.848,
+     "risk": 36.8,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2812.89,
+     "hours": 161.59,
+     "fuel_t": 137.614,
+     "risk": 100.0,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2851.98,
+     "hours": 280.05,
+     "fuel_t": 334.468,
+     "risk": 100.0,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2851.98,
+     "hours": 415.43,
+     "fuel_t": 243.633,
+     "risk": 100.0,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-09-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2851.98,
+     "hours": 343.67,
+     "fuel_t": 316.723,
+     "risk": 100.0,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2851.98,
+     "hours": 331.99,
+     "fuel_t": 253.754,
+     "risk": 100.0,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 2851.98,
+     "hours": 225.26,
+     "fuel_t": 255.824,
+     "risk": 53.6,
+     "max_sic": 0.8949,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 2851.98,
+     "hours": 225.26,
+     "fuel_t": 255.824,
+     "risk": 53.6,
+     "max_sic": 0.8949,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 2851.98,
+     "hours": 225.26,
+     "fuel_t": 255.824,
+     "risk": 53.6,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2851.98,
+     "hours": 224.92,
+     "fuel_t": 284.506,
+     "risk": 100.0,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 2851.98,
+     "hours": 293.54,
+     "fuel_t": 327.854,
+     "risk": 100.0,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3164.75,
+     "hours": 164.81,
+     "fuel_t": 149.547,
+     "risk": 39.0,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3164.76,
+     "hours": 164.81,
+     "fuel_t": 149.546,
+     "risk": 39.0,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3149.87,
+     "hours": 164.53,
+     "fuel_t": 149.647,
+     "risk": 39.0,
+     "max_sic": 0.5975,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3149.86,
+     "hours": 269.32,
+     "fuel_t": 129.909,
+     "risk": 100.0,
+     "max_sic": 0.5975,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-12-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3149.86,
+     "hours": 222.8,
+     "fuel_t": 168.881,
+     "risk": 100.0,
+     "max_sic": 0.5975,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 3149.86,
+     "hours": 317.11,
+     "fuel_t": 232.558,
+     "risk": 100.0,
+     "max_sic": 0.5975,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3149.87,
+     "hours": 163.05,
+     "fuel_t": 142.116,
+     "risk": 22.5,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3129.25,
+     "hours": 162.53,
+     "fuel_t": 142.058,
+     "risk": 22.6,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3129.25,
+     "hours": 162.53,
+     "fuel_t": 142.058,
+     "risk": 22.6,
+     "max_sic": 0.5975,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3149.87,
+     "hours": 140.23,
+     "fuel_t": 129.737,
+     "risk": 26.5,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3149.88,
+     "hours": 140.23,
+     "fuel_t": 129.737,
+     "risk": 26.5,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3129.24,
+     "hours": 139.82,
+     "fuel_t": 129.767,
+     "risk": 26.5,
+     "max_sic": 0.5975,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "PORT-LYT->STN-MCM",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 3164.76,
+     "hours": 172.97,
+     "fuel_t": 143.73,
+     "risk": 35.0,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 3149.88,
+     "hours": 172.61,
+     "fuel_t": 143.757,
+     "risk": 35.1,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 3149.87,
+     "hours": 172.61,
+     "fuel_t": 143.758,
+     "risk": 35.1,
+     "max_sic": 0.5975,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 6124.55,
+     "hours": 272.64,
+     "fuel_t": 213.577,
+     "risk": 100.0,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 6124.55,
+     "hours": 391.93,
+     "fuel_t": 150.976,
+     "risk": 100.0,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 6124.55,
+     "hours": 324.23,
+     "fuel_t": 196.269,
+     "risk": 100.0,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 6124.55,
+     "hours": 413.3,
+     "fuel_t": 259.266,
+     "risk": 100.0,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 6124.56,
+     "hours": 288.75,
+     "fuel_t": 232.439,
+     "risk": 43.5,
+     "max_sic": 0.8061,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 6109.69,
+     "hours": 288.53,
+     "fuel_t": 232.647,
+     "risk": 43.6,
+     "max_sic": 0.8061,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 6109.69,
+     "hours": 288.53,
+     "fuel_t": 232.647,
+     "risk": 43.6,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 6124.56,
+     "hours": 248.87,
+     "fuel_t": 210.921,
+     "risk": 49.3,
+     "max_sic": 0.8061,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 6124.56,
+     "hours": 248.87,
+     "fuel_t": 210.921,
+     "risk": 49.3,
+     "max_sic": 0.8061,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 6109.69,
+     "hours": 248.77,
+     "fuel_t": 211.284,
+     "risk": 49.4,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-01-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 6125.06,
+     "hours": 295.45,
+     "fuel_t": 217.776,
+     "risk": 100.0,
+     "max_sic": 0.8061,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5817.97,
+     "hours": 280.23,
+     "fuel_t": 234.855,
+     "risk": 100.0,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5817.97,
+     "hours": 410.91,
+     "fuel_t": 171.243,
+     "risk": 100.0,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5817.97,
+     "hours": 339.93,
+     "fuel_t": 222.616,
+     "risk": 100.0,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5817.97,
+     "hours": 350.82,
+     "fuel_t": 207.334,
+     "risk": 100.0,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 5837.61,
+     "hours": 280.11,
+     "fuel_t": 229.567,
+     "risk": 40.6,
+     "max_sic": 0.7355,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 5837.61,
+     "hours": 280.11,
+     "fuel_t": 229.567,
+     "risk": 40.6,
+     "max_sic": 0.7355,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 5817.97,
+     "hours": 279.56,
+     "fuel_t": 229.355,
+     "risk": 43.4,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 5837.61,
+     "hours": 242.17,
+     "fuel_t": 209.493,
+     "risk": 45.7,
+     "max_sic": 0.7355,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 5837.61,
+     "hours": 242.17,
+     "fuel_t": 209.493,
+     "risk": 45.7,
+     "max_sic": 0.7355,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 5817.97,
+     "hours": 241.62,
+     "fuel_t": 209.272,
+     "risk": 48.5,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-03-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 5817.97,
+     "hours": 297.74,
+     "fuel_t": 231.44,
+     "risk": 100.0,
+     "max_sic": 0.7355,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 7419.93,
+     "hours": 560.76,
+     "fuel_t": 615.254,
+     "risk": 100.0,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 7419.93,
+     "hours": 845.49,
+     "fuel_t": 461.053,
+     "risk": 100.0,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 7419.93,
+     "hours": 699.45,
+     "fuel_t": 599.368,
+     "risk": 100.0,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 7419.93,
+     "hours": 754.25,
+     "fuel_t": 563.943,
+     "risk": 100.0,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 7437.6,
+     "hours": 473.22,
+     "fuel_t": 479.689,
+     "risk": 47.1,
+     "max_sic": 0.8949,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 7409.07,
+     "hours": 472.46,
+     "fuel_t": 479.565,
+     "risk": 47.1,
+     "max_sic": 0.8949,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 7309.27,
+     "hours": 470.26,
+     "fuel_t": 479.819,
+     "risk": 47.5,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 7437.6,
+     "hours": 441.6,
+     "fuel_t": 494.811,
+     "risk": 100.0,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-09-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 7419.93,
+     "hours": 583.7,
+     "fuel_t": 593.733,
+     "risk": 100.0,
+     "max_sic": 0.8949,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-4",
+   "ice_class": "1A_SUPER",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 7441.61,
+     "hours": 343.99,
+     "fuel_t": 280.997,
+     "risk": 38.1,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 7441.62,
+     "hours": 343.99,
+     "fuel_t": 280.997,
+     "risk": 38.1,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 7365.0,
+     "hours": 341.5,
+     "fuel_t": 280.221,
+     "risk": 37.9,
+     "max_sic": 0.5942,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-3",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 7332.37,
+     "hours": 523.71,
+     "fuel_t": 223.772,
+     "risk": 100.0,
+     "max_sic": 0.5942,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-REPLAY-SHOKALSKIY",
+   "ice_class": "1A",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 7332.37,
+     "hours": 433.25,
+     "fuel_t": 290.904,
+     "risk": 100.0,
+     "max_sic": 0.5942,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-6",
+   "ice_class": "NONE",
+   "status": 200,
+   "advisory": true,
+   "options": {
+    "ADVISORY": {
+     "distance_km": 7332.37,
+     "hours": 605.33,
+     "fuel_t": 417.053,
+     "risk": 100.0,
+     "max_sic": 0.5942,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-2",
+   "ice_class": "PC3",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 7332.38,
+     "hours": 357.03,
+     "fuel_t": 295.376,
+     "risk": 22.2,
+     "max_sic": 0.5942,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 7311.76,
+     "hours": 356.51,
+     "fuel_t": 295.318,
+     "risk": 22.2,
+     "max_sic": 0.5942,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 7311.76,
+     "hours": 356.51,
+     "fuel_t": 295.318,
+     "risk": 22.2,
+     "max_sic": 0.5942,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-1",
+   "ice_class": "PC5",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 7360.94,
+     "hours": 306.38,
+     "fuel_t": 266.327,
+     "risk": 26.1,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 7332.39,
+     "hours": 305.57,
+     "fuel_t": 265.953,
+     "risk": 26.0,
+     "max_sic": 0.5942,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 7311.75,
+     "hours": 305.16,
+     "fuel_t": 265.983,
+     "risk": 26.0,
+     "max_sic": 0.5942,
+     "violations": []
+    }
+   }
+  },
+  {
+   "leg": "STN-SCO->STN-DAV",
+   "date": "2023-12-15",
+   "ship": "POLARIS-DEMO-5",
+   "ice_class": "PC7",
+   "status": 200,
+   "advisory": false,
+   "options": {
+    "SAFETY_FIRST": {
+     "distance_km": 7441.62,
+     "hours": 367.29,
+     "fuel_t": 278.132,
+     "risk": 34.2,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "BALANCED": {
+     "distance_km": 7407.83,
+     "hours": 366.74,
+     "fuel_t": 278.656,
+     "risk": 34.3,
+     "max_sic": 0.5975,
+     "violations": []
+    },
+    "SPEED_FIRST": {
+     "distance_km": 7365.0,
+     "hours": 365.14,
+     "fuel_t": 277.959,
+     "risk": 34.1,
+     "max_sic": 0.5942,
+     "violations": []
+    }
+   }
+  }
+ ],
+ "violations": {}
+}

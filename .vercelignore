@@ -1,0 +1,12 @@
+# Vercel serves frontend/ only; the rest is the API and its tooling.
+# Anchored with / so frontend/data (the site's snapshot) is never excluded.
+/polaris/
+/scripts/
+/tests/
+/data/
+/exports/
+/docs/
+/Dockerfile
+/docker-compose.yml
+/requirements*.txt
+/pyproject.toml

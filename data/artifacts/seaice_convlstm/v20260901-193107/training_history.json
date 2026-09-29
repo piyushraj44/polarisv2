@@ -1,0 +1,98 @@
+[
+  {
+    "seed": 13,
+    "epoch": 1,
+    "train_loss": 0.036501,
+    "train_mse": 0.007396,
+    "train_edge_l1": 0.116422,
+    "val_rmse": 0.051783,
+    "val_mae": 0.020578,
+    "val_edge_f1": 0.923777,
+    "lr": 0.00144576,
+    "seconds": 188.4
+  },
+  {
+    "seed": 13,
+    "epoch": 2,
+    "train_loss": 0.03303,
+    "train_mse": 0.007262,
+    "train_edge_l1": 0.103072,
+    "val_rmse": 0.050673,
+    "val_mae": 0.016798,
+    "val_edge_f1": 0.943469,
+    "lr": 0.00129131,
+    "seconds": 189.6
+  },
+  {
+    "seed": 13,
+    "epoch": 3,
+    "train_loss": 0.032245,
+    "train_mse": 0.00703,
+    "train_edge_l1": 0.100859,
+    "val_rmse": 0.051606,
+    "val_mae": 0.015422,
+    "val_edge_f1": 0.944349,
+    "lr": 0.00106016,
+    "seconds": 178.0
+  },
+  {
+    "seed": 13,
+    "epoch": 4,
+    "train_loss": 0.031828,
+    "train_mse": 0.007182,
+    "train_edge_l1": 0.098587,
+    "val_rmse": 0.055733,
+    "val_mae": 0.019542,
+    "val_edge_f1": 0.922429,
+    "lr": 0.0007875,
+    "seconds": 103.0
+  },
+  {
+    "seed": 13,
+    "epoch": 5,
+    "train_loss": 0.030555,
+    "train_mse": 0.00691,
+    "train_edge_l1": 0.094583,
+    "val_rmse": 0.046593,
+    "val_mae": 0.013907,
+    "val_edge_f1": 0.944262,
+    "lr": 0.00051484,
+    "seconds": 102.1
+  },
+  {
+    "seed": 13,
+    "epoch": 6,
+    "train_loss": 0.030955,
+    "train_mse": 0.007107,
+    "train_edge_l1": 0.095392,
+    "val_rmse": 0.051391,
+    "val_mae": 0.016552,
+    "val_edge_f1": 0.925349,
+    "lr": 0.00028369,
+    "seconds": 101.9
+  },
+  {
+    "seed": 13,
+    "epoch": 7,
+    "train_loss": 0.030769,
+    "train_mse": 0.007168,
+    "train_edge_l1": 0.094406,
+    "val_rmse": 0.050952,
+    "val_mae": 0.016314,
+    "val_edge_f1": 0.931214,
+    "lr": 0.00012924,
+    "seconds": 112.8
+  },
+  {
+    "seed": 13,
+    "epoch": 8,
+    "train_loss": 0.029987,
+    "train_mse": 0.007106,
+    "train_edge_l1": 0.091524,
+    "val_rmse": 0.050418,
+    "val_mae": 0.016017,
+    "val_edge_f1": 0.928146,
+    "lr": 7.5e-05,
+    "seconds": 117.0
+  }
+]

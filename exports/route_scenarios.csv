@@ -1,0 +1,161 @@
+voyage,date,month,ship,ice_class,max_sic_rating,profile,routable,failure_reason,distance_km,duration_hours,fuel_tonnes,risk_score,max_sic,mean_sic,heavy_ice_km,closest_iceberg_km,mean_speed_kn,n_icebergs_considered
+Gateway 60S to Bharati approach (Prydz Bay),2023-02-20,Feb,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,1064.93,46.02,52.952,9.27,0.064,0.0015,0.0,86.84,12.49,51.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-02-20,Feb,MV Bharati Explorer,PC5,0.85,BALANCED,True,,1064.93,46.02,52.952,9.27,0.064,0.0015,0.0,86.84,12.49,51.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-02-20,Feb,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,1064.93,46.02,52.952,9.27,0.064,0.0015,0.0,86.84,12.49,51.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-02-20,Feb,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,1064.93,38.36,92.102,9.14,0.064,0.0015,0.0,86.84,14.99,51.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-02-20,Feb,MV Southern Aurora,PC3,0.95,BALANCED,True,,1064.93,38.36,92.102,9.14,0.064,0.0015,0.0,86.84,14.99,51.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-02-20,Feb,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,1064.93,38.36,92.102,9.14,0.064,0.0015,0.0,86.84,14.99,51.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-02-20,Feb,MV Polar Tourist,1A,0.55,SAFETY_FIRST,True,,1064.93,44.24,33.215,10.05,0.064,0.0015,0.0,86.84,13.0,51.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-02-20,Feb,MV Polar Tourist,1A,0.55,BALANCED,True,,1064.93,44.24,33.215,10.05,0.064,0.0015,0.0,86.84,13.0,51.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-02-20,Feb,MV Polar Tourist,1A,0.55,SPEED_FIRST,True,,1064.93,44.24,33.215,10.05,0.064,0.0015,0.0,86.84,13.0,51.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-02-20,Feb,Akademik Shokalskiy (replay),1A,0.55,SAFETY_FIRST,True,,1064.93,52.29,28.786,10.05,0.064,0.0015,0.0,86.84,11.0,51.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-02-20,Feb,Akademik Shokalskiy (replay),1A,0.55,BALANCED,True,,1064.93,52.29,28.786,10.05,0.064,0.0015,0.0,86.84,11.0,51.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-02-20,Feb,Akademik Shokalskiy (replay),1A,0.55,SPEED_FIRST,True,,1064.93,52.29,28.786,10.05,0.064,0.0015,0.0,86.84,11.0,51.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-06-15,Jun,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,1166.04,81.52,135.035,63.63,0.756,0.4337,381.14,43.07,7.72,53.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-06-15,Jun,MV Bharati Explorer,PC5,0.85,BALANCED,True,,1166.04,81.52,135.035,63.63,0.756,0.4337,381.14,43.07,7.72,53.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-06-15,Jun,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,1166.04,81.52,135.035,63.63,0.756,0.4337,381.14,43.07,7.72,53.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-06-15,Jun,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,1145.59,64.09,211.999,57.15,0.756,0.4408,459.21,61.73,9.65,53.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-06-15,Jun,MV Southern Aurora,PC3,0.95,BALANCED,True,,1064.64,62.18,210.395,57.14,0.776,0.4666,503.51,86.84,9.25,53.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-06-15,Jun,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,1064.64,62.18,210.395,57.14,0.776,0.4666,503.51,86.84,9.25,53.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-06-15,Jun,MV Polar Tourist,1A,,,False,NoRouteFound,,,,,,,,,,
+Gateway 60S to Bharati approach (Prydz Bay),2023-06-15,Jun,Akademik Shokalskiy (replay),1A,,,False,NoRouteFound,,,,,,,,,,
+Gateway 60S to Bharati approach (Prydz Bay),2023-09-15,Sep,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,1362.33,123.01,225.988,71.8,0.844,0.6065,822.87,101.84,5.98,30.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-09-15,Sep,MV Bharati Explorer,PC5,0.85,BALANCED,True,,1362.33,123.01,225.988,71.8,0.844,0.6065,822.87,101.84,5.98,30.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-09-15,Sep,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,1341.82,122.44,225.742,72.2,0.844,0.616,822.87,101.84,5.92,30.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-09-15,Sep,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,1084.69,76.19,279.309,67.38,0.86,0.6305,718.15,101.84,7.69,30.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-09-15,Sep,MV Southern Aurora,PC3,0.95,BALANCED,True,,1064.18,75.65,278.572,67.9,0.86,0.643,718.15,101.84,7.6,30.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-09-15,Sep,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,1064.18,75.65,278.572,67.9,0.86,0.643,718.15,101.84,7.6,30.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-09-15,Sep,MV Polar Tourist,1A,,,False,NoRouteFound,,,,,,,,,,
+Gateway 60S to Bharati approach (Prydz Bay),2023-09-15,Sep,Akademik Shokalskiy (replay),1A,,,False,NoRouteFound,,,,,,,,,,
+Gateway 60S to Bharati approach (Prydz Bay),2023-12-20,Dec,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,1064.93,46.51,54.176,18.82,0.38,0.0161,0.0,100.69,12.36,31.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-12-20,Dec,MV Bharati Explorer,PC5,0.85,BALANCED,True,,1064.93,46.51,54.176,18.82,0.38,0.0161,0.0,100.69,12.36,31.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-12-20,Dec,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,1064.93,46.51,54.176,18.82,0.38,0.0161,0.0,100.69,12.36,31.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-12-20,Dec,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,1064.93,38.79,94.132,16.95,0.38,0.0161,0.0,100.69,14.82,31.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-12-20,Dec,MV Southern Aurora,PC3,0.95,BALANCED,True,,1064.93,38.79,94.132,16.95,0.38,0.0161,0.0,100.69,14.82,31.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-12-20,Dec,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,1064.93,38.79,94.132,16.95,0.38,0.0161,0.0,100.69,14.82,31.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-12-20,Dec,MV Polar Tourist,1A,0.55,SAFETY_FIRST,True,,1064.93,45.01,34.657,29.99,0.38,0.0161,0.0,100.69,12.78,31.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-12-20,Dec,MV Polar Tourist,1A,0.55,BALANCED,True,,1064.93,45.01,34.657,29.99,0.38,0.0161,0.0,100.69,12.78,31.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-12-20,Dec,MV Polar Tourist,1A,0.55,SPEED_FIRST,True,,1064.93,45.01,34.657,29.99,0.38,0.0161,0.0,100.69,12.78,31.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-12-20,Dec,Akademik Shokalskiy (replay),1A,0.55,SAFETY_FIRST,True,,1064.93,53.19,30.036,29.99,0.38,0.0161,0.0,100.69,10.81,31.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-12-20,Dec,Akademik Shokalskiy (replay),1A,0.55,BALANCED,True,,1064.93,53.19,30.036,29.99,0.38,0.0161,0.0,100.69,10.81,31.0
+Gateway 60S to Bharati approach (Prydz Bay),2023-12-20,Dec,Akademik Shokalskiy (replay),1A,0.55,SPEED_FIRST,True,,1064.93,53.19,30.036,29.99,0.38,0.0161,0.0,100.69,10.81,31.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-02-20,Feb,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,1358.38,58.68,67.479,0.0,0.0,0.0,0.0,400.0,12.5,51.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-02-20,Feb,MV Bharati Explorer,PC5,0.85,BALANCED,True,,1358.38,58.68,67.479,0.0,0.0,0.0,0.0,400.0,12.5,51.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-02-20,Feb,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,1358.38,58.68,67.479,0.0,0.0,0.0,0.0,400.0,12.5,51.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-02-20,Feb,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,1358.38,48.9,117.354,0.0,0.0,0.0,0.0,400.0,15.0,51.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-02-20,Feb,MV Southern Aurora,PC3,0.95,BALANCED,True,,1358.38,48.9,117.354,0.0,0.0,0.0,0.0,400.0,15.0,51.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-02-20,Feb,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,1358.38,48.9,117.354,0.0,0.0,0.0,0.0,400.0,15.0,51.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-02-20,Feb,MV Polar Tourist,1A,0.55,SAFETY_FIRST,True,,1358.38,56.42,42.315,0.0,0.0,0.0,0.0,400.0,13.0,51.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-02-20,Feb,MV Polar Tourist,1A,0.55,BALANCED,True,,1358.38,56.42,42.315,0.0,0.0,0.0,0.0,400.0,13.0,51.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-02-20,Feb,MV Polar Tourist,1A,0.55,SPEED_FIRST,True,,1358.38,56.42,42.315,0.0,0.0,0.0,0.0,400.0,13.0,51.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-02-20,Feb,Akademik Shokalskiy (replay),1A,0.55,SAFETY_FIRST,True,,1358.38,66.68,36.673,0.0,0.0,0.0,0.0,400.0,11.0,51.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-02-20,Feb,Akademik Shokalskiy (replay),1A,0.55,BALANCED,True,,1358.38,66.68,36.673,0.0,0.0,0.0,0.0,400.0,11.0,51.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-02-20,Feb,Akademik Shokalskiy (replay),1A,0.55,SPEED_FIRST,True,,1358.38,66.68,36.673,0.0,0.0,0.0,0.0,400.0,11.0,51.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-06-15,Jun,MV Bharati Explorer,PC5,,,False,NoRouteFound,,,,,,,,,,
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-06-15,Jun,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,1418.67,82.71,282.525,48.45,0.864,0.3127,500.32,212.52,9.26,53.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-06-15,Jun,MV Southern Aurora,PC3,0.95,BALANCED,True,,1357.61,81.42,281.734,49.9,0.868,0.3431,518.68,226.73,9.0,53.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-06-15,Jun,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,1357.61,81.42,281.734,49.9,0.868,0.3431,518.68,226.73,9.0,53.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-06-15,Jun,MV Polar Tourist,1A,,,False,NoRouteFound,,,,,,,,,,
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-06-15,Jun,Akademik Shokalskiy (replay),1A,,,False,NoRouteFound,,,,,,,,,,
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-09-15,Sep,MV Bharati Explorer,PC5,,,False,NoRouteFound,,,,,,,,,,
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-09-15,Sep,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,1986.35,161.09,626.381,62.5,0.936,0.5521,1164.83,187.67,6.66,30.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-09-15,Sep,MV Southern Aurora,PC3,0.95,BALANCED,True,,1986.35,161.09,626.381,62.5,0.936,0.5521,1164.83,187.67,6.66,30.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-09-15,Sep,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,1986.35,161.09,626.381,62.5,0.936,0.5521,1164.83,187.67,6.66,30.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-09-15,Sep,MV Polar Tourist,1A,,,False,NoRouteFound,,,,,,,,,,
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-09-15,Sep,Akademik Shokalskiy (replay),1A,,,False,NoRouteFound,,,,,,,,,,
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-12-20,Dec,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,1358.38,59.32,69.126,5.68,0.22,0.0231,0.0,201.18,12.36,31.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-12-20,Dec,MV Bharati Explorer,PC5,0.85,BALANCED,True,,1358.38,59.32,69.126,5.68,0.22,0.0231,0.0,201.18,12.36,31.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-12-20,Dec,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,1358.38,59.32,69.126,5.68,0.22,0.0231,0.0,201.18,12.36,31.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-12-20,Dec,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,1358.38,49.55,120.279,4.82,0.22,0.0231,0.0,201.18,14.8,31.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-12-20,Dec,MV Southern Aurora,PC3,0.95,BALANCED,True,,1358.38,49.55,120.279,4.82,0.22,0.0231,0.0,201.18,14.8,31.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-12-20,Dec,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,1358.38,49.55,120.279,4.82,0.22,0.0231,0.0,201.18,14.8,31.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-12-20,Dec,MV Polar Tourist,1A,0.55,SAFETY_FIRST,True,,1358.38,57.07,43.854,10.75,0.22,0.0231,0.0,201.18,12.85,31.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-12-20,Dec,MV Polar Tourist,1A,0.55,BALANCED,True,,1358.38,57.07,43.854,10.75,0.22,0.0231,0.0,201.18,12.85,31.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-12-20,Dec,MV Polar Tourist,1A,0.55,SPEED_FIRST,True,,1358.38,57.07,43.854,10.75,0.22,0.0231,0.0,201.18,12.85,31.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-12-20,Dec,Akademik Shokalskiy (replay),1A,0.55,SAFETY_FIRST,True,,1358.38,67.44,38.007,10.75,0.22,0.0231,0.0,201.18,10.88,31.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-12-20,Dec,Akademik Shokalskiy (replay),1A,0.55,BALANCED,True,,1358.38,67.44,38.007,10.75,0.22,0.0231,0.0,201.18,10.88,31.0
+Gateway 58S to Maitri approach (Dronning Maud Land),2023-12-20,Dec,Akademik Shokalskiy (replay),1A,0.55,SPEED_FIRST,True,,1358.38,67.44,38.007,10.75,0.22,0.0231,0.0,201.18,10.88,31.0
+Weddell Sea to Prydz Bay long haul,2023-02-20,Feb,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,5094.87,220.08,253.093,11.72,0.0,0.0,0.0,62.13,12.5,51.0
+Weddell Sea to Prydz Bay long haul,2023-02-20,Feb,MV Bharati Explorer,PC5,0.85,BALANCED,True,,5094.87,220.08,253.093,11.72,0.0,0.0,0.0,62.13,12.5,51.0
+Weddell Sea to Prydz Bay long haul,2023-02-20,Feb,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,5094.87,220.08,253.093,11.72,0.0,0.0,0.0,62.13,12.5,51.0
+Weddell Sea to Prydz Bay long haul,2023-02-20,Feb,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,5094.87,183.4,440.161,11.72,0.0,0.0,0.0,62.13,15.0,51.0
+Weddell Sea to Prydz Bay long haul,2023-02-20,Feb,MV Southern Aurora,PC3,0.95,BALANCED,True,,5094.87,183.4,440.161,11.72,0.0,0.0,0.0,62.13,15.0,51.0
+Weddell Sea to Prydz Bay long haul,2023-02-20,Feb,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,5094.87,183.4,440.161,11.72,0.0,0.0,0.0,62.13,15.0,51.0
+Weddell Sea to Prydz Bay long haul,2023-02-20,Feb,MV Polar Tourist,1A,0.55,SAFETY_FIRST,True,,5094.87,211.62,158.712,11.72,0.0,0.0,0.0,62.13,13.0,51.0
+Weddell Sea to Prydz Bay long haul,2023-02-20,Feb,MV Polar Tourist,1A,0.55,BALANCED,True,,5094.87,211.62,158.712,11.72,0.0,0.0,0.0,62.13,13.0,51.0
+Weddell Sea to Prydz Bay long haul,2023-02-20,Feb,MV Polar Tourist,1A,0.55,SPEED_FIRST,True,,5094.87,211.62,158.712,11.72,0.0,0.0,0.0,62.13,13.0,51.0
+Weddell Sea to Prydz Bay long haul,2023-02-20,Feb,Akademik Shokalskiy (replay),1A,0.55,SAFETY_FIRST,True,,5094.87,250.09,137.55,11.72,0.0,0.0,0.0,62.13,11.0,51.0
+Weddell Sea to Prydz Bay long haul,2023-02-20,Feb,Akademik Shokalskiy (replay),1A,0.55,BALANCED,True,,5094.87,250.09,137.55,11.72,0.0,0.0,0.0,62.13,11.0,51.0
+Weddell Sea to Prydz Bay long haul,2023-02-20,Feb,Akademik Shokalskiy (replay),1A,0.55,SPEED_FIRST,True,,5094.87,250.09,137.55,11.72,0.0,0.0,0.0,62.13,11.0,51.0
+Weddell Sea to Prydz Bay long haul,2023-06-15,Jun,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,5363.76,237.15,280.121,19.67,0.52,0.0299,0.0,202.87,12.21,53.0
+Weddell Sea to Prydz Bay long haul,2023-06-15,Jun,MV Bharati Explorer,PC5,0.85,BALANCED,True,,5363.76,237.15,280.121,19.67,0.52,0.0299,0.0,202.87,12.21,53.0
+Weddell Sea to Prydz Bay long haul,2023-06-15,Jun,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,5343.79,236.94,280.751,19.71,0.52,0.0326,0.0,202.87,12.18,53.0
+Weddell Sea to Prydz Bay long haul,2023-06-15,Jun,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,5343.79,197.54,486.39,16.71,0.52,0.0326,0.0,202.87,14.61,53.0
+Weddell Sea to Prydz Bay long haul,2023-06-15,Jun,MV Southern Aurora,PC3,0.95,BALANCED,True,,5343.79,197.54,486.39,16.71,0.52,0.0326,0.0,202.87,14.61,53.0
+Weddell Sea to Prydz Bay long haul,2023-06-15,Jun,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,5309.72,197.01,486.845,16.76,0.52,0.0358,0.0,202.87,14.55,53.0
+Weddell Sea to Prydz Bay long haul,2023-06-15,Jun,MV Polar Tourist,1A,0.55,SAFETY_FIRST,True,,5425.24,234.94,185.849,37.42,0.52,0.0236,0.0,202.87,12.47,53.0
+Weddell Sea to Prydz Bay long haul,2023-06-15,Jun,MV Polar Tourist,1A,0.55,BALANCED,True,,5425.24,234.94,185.849,37.42,0.52,0.0236,0.0,202.87,12.47,53.0
+Weddell Sea to Prydz Bay long haul,2023-06-15,Jun,MV Polar Tourist,1A,0.55,SPEED_FIRST,True,,5377.1,234.68,187.252,37.49,0.52,0.0264,0.0,202.87,12.37,53.0
+Weddell Sea to Prydz Bay long haul,2023-06-15,Jun,Akademik Shokalskiy (replay),1A,0.55,SAFETY_FIRST,True,,5425.24,277.65,161.069,37.42,0.52,0.0236,0.0,202.87,10.55,53.0
+Weddell Sea to Prydz Bay long haul,2023-06-15,Jun,Akademik Shokalskiy (replay),1A,0.55,BALANCED,True,,5425.24,277.65,161.069,37.42,0.52,0.0236,0.0,202.87,10.55,53.0
+Weddell Sea to Prydz Bay long haul,2023-06-15,Jun,Akademik Shokalskiy (replay),1A,0.55,SPEED_FIRST,True,,5377.1,277.35,162.285,37.49,0.52,0.0264,0.0,202.87,10.47,53.0
+Weddell Sea to Prydz Bay long haul,2023-09-15,Sep,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,6846.4,349.16,472.136,43.47,0.828,0.1145,818.73,216.36,10.59,30.0
+Weddell Sea to Prydz Bay long haul,2023-09-15,Sep,MV Bharati Explorer,PC5,0.85,BALANCED,True,,6569.18,342.09,470.462,44.01,0.828,0.129,860.95,216.36,10.37,30.0
+Weddell Sea to Prydz Bay long haul,2023-09-15,Sep,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,6569.18,342.09,470.462,44.01,0.828,0.129,860.95,216.36,10.37,30.0
+Weddell Sea to Prydz Bay long haul,2023-09-15,Sep,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,6569.18,276.66,766.845,37.86,0.828,0.129,860.95,216.36,12.82,30.0
+Weddell Sea to Prydz Bay long haul,2023-09-15,Sep,MV Southern Aurora,PC3,0.95,BALANCED,True,,6549.41,275.95,765.253,37.73,0.828,0.1283,826.99,216.36,12.82,30.0
+Weddell Sea to Prydz Bay long haul,2023-09-15,Sep,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,6549.41,275.95,765.253,37.73,0.828,0.1283,826.99,216.36,12.82,30.0
+Weddell Sea to Prydz Bay long haul,2023-09-15,Sep,MV Polar Tourist,1A,,,False,NoRouteFound,,,,,,,,,,
+Weddell Sea to Prydz Bay long haul,2023-09-15,Sep,Akademik Shokalskiy (replay),1A,,,False,NoRouteFound,,,,,,,,,,
+Weddell Sea to Prydz Bay long haul,2023-12-20,Dec,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,5108.61,222.28,257.882,17.13,0.224,0.0162,0.0,64.28,12.41,31.0
+Weddell Sea to Prydz Bay long haul,2023-12-20,Dec,MV Bharati Explorer,PC5,0.85,BALANCED,True,,5128.51,222.31,256.773,16.28,0.204,0.0084,0.0,64.28,12.46,31.0
+Weddell Sea to Prydz Bay long haul,2023-12-20,Dec,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,5128.51,222.31,256.773,16.28,0.204,0.0084,0.0,64.28,12.46,31.0
+Weddell Sea to Prydz Bay long haul,2023-12-20,Dec,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,5108.61,185.54,448.712,16.27,0.224,0.0162,0.0,64.28,14.87,31.0
+Weddell Sea to Prydz Bay long haul,2023-12-20,Dec,MV Southern Aurora,PC3,0.95,BALANCED,True,,5128.51,185.43,446.711,15.54,0.204,0.0084,0.0,64.28,14.93,31.0
+Weddell Sea to Prydz Bay long haul,2023-12-20,Dec,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,5128.51,185.43,446.711,15.54,0.204,0.0084,0.0,64.28,14.93,31.0
+Weddell Sea to Prydz Bay long haul,2023-12-20,Dec,MV Polar Tourist,1A,0.55,SAFETY_FIRST,True,,5142.66,213.73,160.671,11.75,0.084,0.0034,0.0,80.5,12.99,31.0
+Weddell Sea to Prydz Bay long haul,2023-12-20,Dec,MV Polar Tourist,1A,0.55,BALANCED,True,,5142.66,213.73,160.671,11.75,0.084,0.0034,0.0,80.5,12.99,31.0
+Weddell Sea to Prydz Bay long haul,2023-12-20,Dec,MV Polar Tourist,1A,0.55,SPEED_FIRST,True,,5142.66,213.73,160.671,11.75,0.084,0.0034,0.0,80.5,12.99,31.0
+Weddell Sea to Prydz Bay long haul,2023-12-20,Dec,Akademik Shokalskiy (replay),1A,0.55,SAFETY_FIRST,True,,5142.66,252.59,139.248,11.75,0.084,0.0034,0.0,80.5,10.99,31.0
+Weddell Sea to Prydz Bay long haul,2023-12-20,Dec,Akademik Shokalskiy (replay),1A,0.55,BALANCED,True,,5142.66,252.59,139.248,11.75,0.084,0.0034,0.0,80.5,10.99,31.0
+Weddell Sea to Prydz Bay long haul,2023-12-20,Dec,Akademik Shokalskiy (replay),1A,0.55,SPEED_FIRST,True,,5142.66,252.59,139.248,11.75,0.084,0.0034,0.0,80.5,10.99,31.0
+Commonwealth Bay approach (Shokalskiy area),2023-02-20,Feb,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,780.0,33.69,38.747,11.99,0.0,0.0,0.0,60.07,12.5,51.0
+Commonwealth Bay approach (Shokalskiy area),2023-02-20,Feb,MV Bharati Explorer,PC5,0.85,BALANCED,True,,780.0,33.69,38.747,11.99,0.0,0.0,0.0,60.07,12.5,51.0
+Commonwealth Bay approach (Shokalskiy area),2023-02-20,Feb,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,780.0,33.69,38.747,11.99,0.0,0.0,0.0,60.07,12.5,51.0
+Commonwealth Bay approach (Shokalskiy area),2023-02-20,Feb,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,780.0,28.08,67.387,11.99,0.0,0.0,0.0,60.07,15.0,51.0
+Commonwealth Bay approach (Shokalskiy area),2023-02-20,Feb,MV Southern Aurora,PC3,0.95,BALANCED,True,,780.0,28.08,67.387,11.99,0.0,0.0,0.0,60.07,15.0,51.0
+Commonwealth Bay approach (Shokalskiy area),2023-02-20,Feb,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,780.0,28.08,67.387,11.99,0.0,0.0,0.0,60.07,15.0,51.0
+Commonwealth Bay approach (Shokalskiy area),2023-02-20,Feb,MV Polar Tourist,1A,0.55,SAFETY_FIRST,True,,780.0,32.4,24.298,11.99,0.0,0.0,0.0,60.07,13.0,51.0
+Commonwealth Bay approach (Shokalskiy area),2023-02-20,Feb,MV Polar Tourist,1A,0.55,BALANCED,True,,780.0,32.4,24.298,11.99,0.0,0.0,0.0,60.07,13.0,51.0
+Commonwealth Bay approach (Shokalskiy area),2023-02-20,Feb,MV Polar Tourist,1A,0.55,SPEED_FIRST,True,,780.0,32.4,24.298,11.99,0.0,0.0,0.0,60.07,13.0,51.0
+Commonwealth Bay approach (Shokalskiy area),2023-02-20,Feb,Akademik Shokalskiy (replay),1A,0.55,SAFETY_FIRST,True,,780.0,38.29,21.058,11.99,0.0,0.0,0.0,60.07,11.0,51.0
+Commonwealth Bay approach (Shokalskiy area),2023-02-20,Feb,Akademik Shokalskiy (replay),1A,0.55,BALANCED,True,,780.0,38.29,21.058,11.99,0.0,0.0,0.0,60.07,11.0,51.0
+Commonwealth Bay approach (Shokalskiy area),2023-02-20,Feb,Akademik Shokalskiy (replay),1A,0.55,SPEED_FIRST,True,,780.0,38.29,21.058,11.99,0.0,0.0,0.0,60.07,11.0,51.0
+Commonwealth Bay approach (Shokalskiy area),2023-06-15,Jun,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,779.99,48.49,75.229,54.93,0.756,0.2312,212.72,71.37,8.69,53.0
+Commonwealth Bay approach (Shokalskiy area),2023-06-15,Jun,MV Bharati Explorer,PC5,0.85,BALANCED,True,,779.99,48.49,75.229,54.93,0.756,0.2312,212.72,71.37,8.69,53.0
+Commonwealth Bay approach (Shokalskiy area),2023-06-15,Jun,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,779.99,48.49,75.229,54.93,0.756,0.2312,212.72,71.37,8.69,53.0
+Commonwealth Bay approach (Shokalskiy area),2023-06-15,Jun,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,779.99,37.77,115.787,49.35,0.756,0.2312,212.72,71.37,11.15,53.0
+Commonwealth Bay approach (Shokalskiy area),2023-06-15,Jun,MV Southern Aurora,PC3,0.95,BALANCED,True,,779.99,37.77,115.787,49.35,0.756,0.2312,212.72,71.37,11.15,53.0
+Commonwealth Bay approach (Shokalskiy area),2023-06-15,Jun,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,779.99,37.77,115.787,49.35,0.756,0.2312,212.72,71.37,11.15,53.0
+Commonwealth Bay approach (Shokalskiy area),2023-06-15,Jun,MV Polar Tourist,1A,,,False,NoRouteFound,,,,,,,,,,
+Commonwealth Bay approach (Shokalskiy area),2023-06-15,Jun,Akademik Shokalskiy (replay),1A,,,False,NoRouteFound,,,,,,,,,,
+Commonwealth Bay approach (Shokalskiy area),2023-09-15,Sep,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,779.96,55.75,93.217,58.05,0.756,0.3828,340.87,98.9,7.55,30.0
+Commonwealth Bay approach (Shokalskiy area),2023-09-15,Sep,MV Bharati Explorer,PC5,0.85,BALANCED,True,,779.96,55.75,93.217,58.05,0.756,0.3828,340.87,98.9,7.55,30.0
+Commonwealth Bay approach (Shokalskiy area),2023-09-15,Sep,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,779.96,55.75,93.217,58.05,0.756,0.3828,340.87,98.9,7.55,30.0
+Commonwealth Bay approach (Shokalskiy area),2023-09-15,Sep,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,779.96,43.07,141.989,52.18,0.756,0.3828,340.87,98.9,9.78,30.0
+Commonwealth Bay approach (Shokalskiy area),2023-09-15,Sep,MV Southern Aurora,PC3,0.95,BALANCED,True,,779.96,43.07,141.989,52.18,0.756,0.3828,340.87,98.9,9.78,30.0
+Commonwealth Bay approach (Shokalskiy area),2023-09-15,Sep,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,779.96,43.07,141.989,52.18,0.756,0.3828,340.87,98.9,9.78,30.0
+Commonwealth Bay approach (Shokalskiy area),2023-09-15,Sep,MV Polar Tourist,1A,,,False,NoRouteFound,,,,,,,,,,
+Commonwealth Bay approach (Shokalskiy area),2023-09-15,Sep,Akademik Shokalskiy (replay),1A,,,False,NoRouteFound,,,,,,,,,,
+Commonwealth Bay approach (Shokalskiy area),2023-12-20,Dec,MV Bharati Explorer,PC5,0.85,SAFETY_FIRST,True,,780.0,34.57,40.971,21.7,0.348,0.0448,0.0,71.76,12.18,31.0
+Commonwealth Bay approach (Shokalskiy area),2023-12-20,Dec,MV Bharati Explorer,PC5,0.85,BALANCED,True,,780.0,34.57,40.971,21.7,0.348,0.0448,0.0,71.76,12.18,31.0
+Commonwealth Bay approach (Shokalskiy area),2023-12-20,Dec,MV Bharati Explorer,PC5,0.85,SPEED_FIRST,True,,780.0,34.57,40.971,21.7,0.348,0.0448,0.0,71.76,12.18,31.0
+Commonwealth Bay approach (Shokalskiy area),2023-12-20,Dec,MV Southern Aurora,PC3,0.95,SAFETY_FIRST,True,,780.0,28.9,71.201,20.01,0.348,0.0448,0.0,71.76,14.57,31.0
+Commonwealth Bay approach (Shokalskiy area),2023-12-20,Dec,MV Southern Aurora,PC3,0.95,BALANCED,True,,780.0,28.9,71.201,20.01,0.348,0.0448,0.0,71.76,14.57,31.0
+Commonwealth Bay approach (Shokalskiy area),2023-12-20,Dec,MV Southern Aurora,PC3,0.95,SPEED_FIRST,True,,780.0,28.9,71.201,20.01,0.348,0.0448,0.0,71.76,14.57,31.0
+Commonwealth Bay approach (Shokalskiy area),2023-12-20,Dec,MV Polar Tourist,1A,0.55,SAFETY_FIRST,True,,780.0,33.51,26.619,31.78,0.348,0.0448,0.0,71.76,12.57,31.0
+Commonwealth Bay approach (Shokalskiy area),2023-12-20,Dec,MV Polar Tourist,1A,0.55,BALANCED,True,,780.0,33.51,26.619,31.78,0.348,0.0448,0.0,71.76,12.57,31.0
+Commonwealth Bay approach (Shokalskiy area),2023-12-20,Dec,MV Polar Tourist,1A,0.55,SPEED_FIRST,True,,780.0,33.51,26.619,31.78,0.348,0.0448,0.0,71.76,12.57,31.0
+Commonwealth Bay approach (Shokalskiy area),2023-12-20,Dec,Akademik Shokalskiy (replay),1A,0.55,SAFETY_FIRST,True,,780.0,39.61,23.07,31.78,0.348,0.0448,0.0,71.76,10.63,31.0
+Commonwealth Bay approach (Shokalskiy area),2023-12-20,Dec,Akademik Shokalskiy (replay),1A,0.55,BALANCED,True,,780.0,39.61,23.07,31.78,0.348,0.0448,0.0,71.76,10.63,31.0
+Commonwealth Bay approach (Shokalskiy area),2023-12-20,Dec,Akademik Shokalskiy (replay),1A,0.55,SPEED_FIRST,True,,780.0,39.61,23.07,31.78,0.348,0.0448,0.0,71.76,10.63,31.0

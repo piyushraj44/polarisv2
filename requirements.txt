@@ -1,0 +1,52 @@
+# POLARIS runtime dependencies.
+# Pinned to the versions this project was built and tested against on
+# Python 3.13 / Windows. Loosen at your own risk.
+#
+#   pip install -r requirements.txt
+#
+# NOTE on torch: the CPU-only wheel is much smaller than the default CUDA one
+# and is all this project needs. Install it first with:
+#   pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
+
+# ----------------------------------------------------------------- web API ---
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+pydantic==2.13.5
+pydantic-settings==2.15.0
+email-validator>=2.0            # required by pydantic EmailStr
+python-multipart==0.0.32
+
+# ---------------------------------------------------------------- database ---
+SQLAlchemy==2.0.52
+
+# ---------------------------------------------------------------- security ---
+python-jose[cryptography]==3.5.0
+bcrypt==5.0.0
+# passlib is deliberately NOT used: passlib 1.7.4 reads bcrypt.__about__,
+# which bcrypt >= 4.1 removed. polaris/api/security.py calls bcrypt directly.
+
+# ------------------------------------------------------- numerics and data ---
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.18.1
+xarray==2026.7.0
+netCDF4==1.7.4
+h5netcdf==1.8.1
+pyarrow==25.0.1
+pyproj==3.7.2
+
+# --------------------------------------------------------- machine learning ---
+torch==2.14.0
+scikit-learn==1.9.0
+joblib==1.6.0
+
+# ------------------------------------------- external data clients (optional) ---
+# Only needed to download real data. The pipeline runs without them using the
+# labelled synthetic fallback.
+earthaccess==0.18.0             # NASA Earthdata / NSIDC
+cdsapi==0.7.7                   # Copernicus Climate Data Store / ERA5
+certifi==2026.7.22
+
+# ---------------------------------------------------------------- http/test ---
+httpx==0.28.1                   # Groq client and the FastAPI TestClient
+pytest==9.1.1

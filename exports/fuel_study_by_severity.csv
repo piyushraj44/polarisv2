@@ -1,0 +1,5 @@
+severity,n_legs,mean_clim_sic,saved_pct_median,saved_pct_mean,saved_pct_max,saved_t_median
+open water,53,0.004,0.0,0.14,3.9,0.0
+marginal ice,29,0.148,3.24,5.09,30.07,0.81
+moderate pack,11,0.452,9.64,11.56,25.63,7.24
+heavy pack,4,0.711,2.97,5.31,14.46,4.41

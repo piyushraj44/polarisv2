@@ -1,0 +1,559 @@
+/* ============================================================================
+   POLARIS design tokens
+   Antarctic, scientific, cinematic. Deep blacks, ice-white type, restrained
+   blues. No SaaS gradients, no neon, no glassmorphism for its own sake.
+   ========================================================================= */
+
+:root {
+  /* -------------------------------------------------------------- surface */
+  --void:        #04060b;
+  --deep:        #070b14;
+  --panel:       #0a1019;
+  --panel-2:     #0e1622;
+  --raised:      #131d2b;
+
+  --line:        rgba(180, 205, 235, 0.10);
+  --line-strong: rgba(180, 205, 235, 0.20);
+  --line-faint:  rgba(180, 205, 235, 0.05);
+
+  /* ------------------------------------------------------------------ ink */
+  --ice:         #eef4fa;
+  --ink:         #c3d2e2;
+  --dim:         #8496ab;
+  --faint:       #5a6b80;
+  --ghost:       #3a4658;
+
+  /* --------------------------------------------------------------- accent */
+  --blue:        #4ea8ff;
+  --blue-deep:   #1c6fd0;
+  --blue-glow:   rgba(78, 168, 255, 0.35);
+  --cyan:        #5fe3d0;
+  --teal:        #2bb8a8;
+
+  /* ------------------------------------------------------------- semantic */
+  --ok:          #3ddc97;
+  --caution:     #ffc857;
+  --warn:        #ff9f43;
+  --alert:       #ff6b5a;
+  --critical:    #ff3b30;
+
+  /* provenance colours: fact / data / model / counterfactual */
+  --c-fact:      #9db4cd;
+  --c-data:      #4ea8ff;
+  --c-model:     #5fe3d0;
+  --c-counter:   #c88cff;
+
+  /* ----------------------------------------------------------- ice colour */
+  --ice-0:       #05121f;
+  --ice-15:      #0a3455;
+  --ice-40:      #1667a0;
+  --ice-60:      #4aa3d4;
+  --ice-80:      #a9d6ee;
+  --ice-100:     #f4fbff;
+  --land:        #1a2330;
+
+  /* ------------------------------------------------------------ typography */
+  --font-display: 'Space Grotesk', 'Inter Tight', -apple-system,
+                  BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                  Roboto, sans-serif;
+  --font-mono:    'JetBrains Mono', 'SF Mono', 'Cascadia Mono', Consolas,
+                  monospace;
+
+  /* Fluid type scale. Clamped so 4K and laptop both read correctly. */
+  /* min(vw, vh) so a short window shrinks the hero type too. Sizing on
+     width alone let the headline outgrow the hero's content row on
+     laptop-height windows and slide under the instrument bar. */
+  --t-hero:   clamp(2.1rem, min(5.4vw, 8.6vh), 6rem);
+  --t-h1:     clamp(2.1rem, 4.6vw, 4.6rem);
+  --t-h2:     clamp(1.6rem, 2.9vw, 2.9rem);
+  --t-h3:     clamp(1.15rem, 1.5vw, 1.55rem);
+  --t-body:   clamp(0.98rem, 1.02vw, 1.12rem);
+  --t-small:  clamp(0.82rem, 0.85vw, 0.9rem);
+  --t-micro:  clamp(0.68rem, 0.72vw, 0.76rem);
+  --t-stat:   clamp(2.4rem, 5.4vw, 5.6rem);
+
+  /* ---------------------------------------------------------------- space */
+  --gutter:   clamp(1.25rem, 5vw, 6.5rem);
+  --stack:    clamp(3rem, 8vh, 8rem);
+  --max:      1680px;
+  --measure:  62ch;
+
+  /* --------------------------------------------------------------- motion */
+  --ease:      cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* ---- chart semantics -------------------------------------------------
+     Shape says what a thing is; colour says how much it concerns you. The
+     catalogue violet is deliberately outside the severity ramp so a
+     background berg can never be mistaken for a flagged one. */
+  --berg:        #c77dff;   /* tracked berg, drifting or grounded */
+  --berg-ink:    #f3e8ff;   /* its label */
+  --cf-info:     #9fb8cd;   /* clears comfortably */
+  --cf-caution:  #ffd23f;   /* clears r90, but not by much */
+  --cf-warning:  #ff8c2b;   /* track inside r90 */
+  --cf-critical: #ff4d4d;   /* track inside r50 */
+  --route-safe:  #2ee6a0;
+  --route-bal:   #ff4fa3;
+  --route-fast:  #ffb01f;
+  /* The verified berg-avoidance corridor. Deliberately not one of the three
+     profile hues: it is a different KIND of route, offered because a berg
+     breached its radius, and it must never be mistaken for a weighting. */
+  --route-avoid: #4db6ff;
+  --route-dim:   rgba(150, 175, 200, 0.55);
+  --wp-from:     #2ee6a0;
+  --wp-to:       #ff4d4d;
+  --haz-lo:      255, 170, 140;
+  --haz-hi:      255, 40, 20;
+
+}
+
+/* ============================================================== reset ==== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--void);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.62;
+  color: var(--ink);
+  background: var(--void);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'cv11' 1;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: var(--ice);
+  margin: 0;
+  text-wrap: balance;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--ice); }
+
+img, canvas, svg { display: block; max-width: 100%; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+::selection { background: var(--blue-deep); color: var(--ice); }
+
+/* Focus ring: visible, but only for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ======================================================= scrollbar ====== */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb {
+  background: #1d2836;
+  border-radius: 0;
+  border: 2px solid var(--void);
+}
+::-webkit-scrollbar-thumb:hover { background: #2b3a4d; }
+
+/* ==================================================== shared utilities === */
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Section eyebrow: small monospace label with a rule. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 1.5rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--line-strong);
+  flex: none;
+}
+.eyebrow--num::before { display: none; }
+.eyebrow .n { color: var(--blue); }
+
+.lede {
+  font-size: clamp(1.05rem, 1.35vw, 1.4rem);
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: var(--measure);
+  letter-spacing: -0.011em;
+}
+
+.muted { color: var(--dim); }
+.faint { color: var(--faint); }
+
+/* Source citation. Deliberately quiet, per the brief. */
+.src {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  color: var(--ghost);
+  letter-spacing: 0.04em;
+  margin-top: 0.6rem;
+}
+.src a { color: var(--faint); border-bottom: 1px solid var(--line); }
+.src a:hover { color: var(--blue); }
+
+/* Thin technical divider. */
+.rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+/* Provenance chips: the FACT / DATA / MODEL / COUNTERFACTUAL distinction
+   the brief requires to be visible everywhere. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.tag::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.tag--fact    { color: var(--c-fact); }
+.tag--data    { color: var(--c-data); }
+.tag--model   { color: var(--c-model); }
+.tag--counter { color: var(--c-counter); }
+.tag--warn    { color: var(--warn); }
+
+/* Big number display. */
+.stat { font-family: var(--font-display); font-weight: 500; }
+.stat__n {
+  display: block;
+  font-size: var(--t-stat);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--ice);
+  font-variant-numeric: tabular-nums;
+}
+.stat__n .u {
+  font-size: 0.36em;
+  letter-spacing: -0.01em;
+  color: var(--dim);
+  margin-left: 0.15em;
+  vertical-align: baseline;
+}
+.stat__label {
+  display: block;
+  margin-top: 0.85rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--t-small);
+  line-height: 1.45;
+  color: var(--dim);
+  letter-spacing: 0;
+}
+
+/* ======================================================= reveal-on-scroll */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================== buttons == */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.95rem 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ice);
+  border-radius: 2px;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease),
+              color 0.4s var(--ease), transform 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.btn:hover {
+  border-color: var(--blue);
+  background: rgba(78, 168, 255, 0.08);
+  color: #fff;
+}
+.btn:active { transform: translateY(1px); }
+.btn .arrow { transition: transform 0.4s var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.btn--primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #041019;
+  font-weight: 600;
+}
+.btn--primary:hover {
+  background: #6cb8ff;
+  border-color: #6cb8ff;
+  color: #041019;
+}
+
+.btn--ghost { border-color: var(--line); color: var(--dim); }
+.btn--ghost:hover { color: var(--ice); border-color: var(--line-strong); }
+
+.btn--sm { padding: 0.6rem 1rem; font-size: 0.68rem; }
+
+/* ================================================================ panels = */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.panel--flush { background: var(--panel-2); }
+
+/* Technical corner marks: a cheap, precise detail that reads as instrument
+   UI rather than decoration. */
+.marks { position: relative; }
+.marks::before, .marks::after {
+  content: '';
+  position: absolute;
+  width: 9px; height: 9px;
+  border: 1px solid var(--line-strong);
+  pointer-events: none;
+}
+.marks::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.marks::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+/* ============================================================ data table = */
+.dtable { width: 100%; border-collapse: collapse; font-size: var(--t-small); }
+.dtable th, .dtable td {
+  padding: 0.85rem 0.9rem;
+  text-align: right;
+  border-bottom: 1px solid var(--line-faint);
+  white-space: nowrap;
+}
+.dtable th:first-child, .dtable td:first-child {
+  text-align: left; white-space: normal;
+}
+.dtable thead th {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  border-bottom-color: var(--line-strong);
+}
+.dtable td.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ice);
+}
+.dtable tbody tr { transition: background 0.25s var(--ease); }
+.dtable tbody tr:hover { background: rgba(78, 168, 255, 0.04); }
+.dtable tr.is-best td { color: var(--cyan); }
+.dtable tr.is-ours td:first-child { color: var(--cyan); font-weight: 600; }
+.dtable .win { color: var(--ok); }
+.dtable .lose { color: var(--alert); }
+
+/* Wide tables scroll inside their own container, never the page. */
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* The `hidden` attribute is only a UA `display:none`, so ANY author display
+   rule silently beats it. Every component below that toggles with `hidden`
+   also sets its own display, so without this they are permanently visible.
+   This is a correctness rule, not a style. */
+[hidden] { display: none !important; }
+
+/* ============================================================== a11y ===== */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: absolute; top: -100px; left: 1rem; z-index: 999;
+  padding: 0.75rem 1.25rem; background: var(--blue); color: #041019;
+  font-family: var(--font-mono); font-size: 0.8rem;
+}
+.skip:focus { top: 1rem; }
+
+/* ============================================================================
+   LIGHT THEME
+   Not an inversion of the dark palette. The dark build is the intended
+   cinematic default, so light is treated as a separate, legible "daylight
+   briefing" surface: paper-cool grounds, deep navy ink, and accents darkened
+   far enough to hold contrast against white.
+
+   Applied only when the user explicitly opts in via the toggle, which writes
+   data-theme="light" on <html> and stores the choice.
+   ========================================================================= */
+:root[data-theme="light"] {
+  --void:        #eef2f7;
+  --deep:        #e6ecf3;
+  --panel:       #ffffff;
+  --panel-2:     #f5f8fb;
+  --raised:      #ffffff;
+
+  --line:        rgba(16, 48, 82, 0.14);
+  --line-strong: rgba(16, 48, 82, 0.28);
+  --line-faint:  rgba(16, 48, 82, 0.07);
+
+  --ice:         #0a1a2c;
+  --ink:         #26384c;
+  --dim:         #53687f;
+  --faint:       #71869c;
+  --ghost:       #94a6ba;
+
+  --blue:        #0a63c2;
+  --blue-deep:   #084a92;
+  --blue-glow:   rgba(10, 99, 194, 0.22);
+  --cyan:        #0c7f72;
+  --teal:        #0c7f72;
+
+  --ok:          #0d7a4d;
+  --caution:     #9a6800;
+  --warn:        #b04a08;
+  --alert:       #b8342c;
+  --critical:    #a51f16;
+
+  --c-fact:      #4a6076;
+  --c-data:      #0a63c2;
+  --c-model:     #0c7f72;
+  --c-counter:   #7a34b8;
+
+  /* Map surfaces. The ice ramp itself is chosen in lib.js, which reads the
+     active theme; these are the flat fills the canvases clear and draw with. */
+  --map-bg:      #dfe8f1;
+  --map-land:    #c2ccd8;
+  --map-grat:    rgba(20, 55, 95, 0.16);
+  --map-grat-key:rgba(12, 127, 114, 0.40);
+  --map-ink:     rgba(10, 26, 44, 0.78);
+  /* ---- chart semantics, retuned for a pale chart ----------------------
+     The dark ramp is unreadable here: yellow vanishes on #dfe8f1 and the
+     pastels lose all separation, so every hue is darkened rather than
+     reused. */
+  --berg:        #7b1fa2;
+  --berg-ink:    #3b0764;
+  --cf-info:     #455a64;
+  --cf-caution:  #a06800;
+  --cf-warning:  #c2500a;
+  --cf-critical: #b3120b;
+  --route-safe:  #00754a;
+  --route-bal:   #c2185b;
+  --route-fast:  #b35c00;
+  --route-avoid: #0b5cad;
+  --route-dim:   rgba(70, 95, 120, 0.55);
+  --wp-from:     #00754a;
+  --wp-to:       #b3120b;
+  --haz-lo:      210, 120, 90;
+  --haz-hi:      176, 16, 8;
+
+}
+
+/* Dark defaults for the same map tokens, so canvases always have a value. */
+:root {
+  --map-bg:      #050a12;
+  --map-land:    #1b2431;
+  --map-grat:    rgba(150, 185, 220, 0.10);
+  --map-grat-key:rgba(95, 227, 208, 0.24);
+  --map-ink:     rgba(238, 244, 250, 0.88);
+}
+
+/* Light-theme component corrections that a token swap alone cannot express. */
+:root[data-theme="light"] body { background: var(--void); }
+:root[data-theme="light"] .nav {
+  background: linear-gradient(to bottom, rgba(238,242,247,0.94), rgba(238,242,247,0));
+}
+:root[data-theme="light"] .nav.is-stuck { background: rgba(246, 249, 252, 0.9); }
+:root[data-theme="light"] .btn--primary { color: #ffffff; }
+:root[data-theme="light"] .btn--primary:hover {
+  background: var(--blue-deep); border-color: var(--blue-deep); color: #fff;
+}
+:root[data-theme="light"] .boot { background: var(--void); }
+:root[data-theme="light"] .hero__stage::after {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, transparent 34%, rgba(238,242,247,0.55) 100%),
+    linear-gradient(to bottom, rgba(238,242,247,0.72) 0%, transparent 24%,
+                    transparent 62%, rgba(238,242,247,0.95) 100%);
+}
+:root[data-theme="light"] .finale::after {
+  background: radial-gradient(ellipse 60% 55% at 50% 50%,
+    rgba(238,242,247,0.35) 0%, rgba(238,242,247,0.93) 75%);
+}
+:root[data-theme="light"] .beat--3 .wordmark { text-shadow: none; }
+:root[data-theme="light"] ::-webkit-scrollbar-track { background: var(--deep); }
+:root[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #b9c6d4; border-color: var(--deep);
+}
+:root[data-theme="light"] .case-hero::after {
+  background: linear-gradient(100deg, rgba(238,242,247,0.97) 0%,
+    rgba(238,242,247,0.88) 42%, rgba(238,242,247,0.4) 100%);
+}
+
+/* ============================================================ theme toggle */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  background: transparent; color: var(--dim);
+  border-radius: 2px; line-height: 0;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease),
+              background 0.3s var(--ease);
+}
+.theme-toggle:hover { color: var(--ice); border-color: var(--blue); }
+.theme-toggle svg { width: 15px; height: 15px; }
+.theme-toggle .t-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .t-sun { display: block; }
+:root[data-theme="light"] .theme-toggle .t-moon { display: none; }

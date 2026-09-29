@@ -1,0 +1,167 @@
+[
+  {
+    "feature": "u_physics",
+    "importance_rmse_increase": 0.053144656507047736,
+    "importance_std": 0.0015321182421446531
+  },
+  {
+    "feature": "v_physics",
+    "importance_rmse_increase": 0.018772943596438565,
+    "importance_std": 0.000409842677851944
+  },
+  {
+    "feature": "u_current",
+    "importance_rmse_increase": 0.0008134882906093793,
+    "importance_std": 9.965242884325157e-05
+  },
+  {
+    "feature": "v_prev1",
+    "importance_rmse_increase": 0.0006414738873637387,
+    "importance_std": 0.00015836774581545635
+  },
+  {
+    "feature": "u_prev3",
+    "importance_rmse_increase": 0.000591400279765214,
+    "importance_std": 9.39033809705381e-05
+  },
+  {
+    "feature": "lon_sin",
+    "importance_rmse_increase": 0.0005054822004964821,
+    "importance_std": 5.820374837217422e-05
+  },
+  {
+    "feature": "lat",
+    "importance_rmse_increase": 0.00047978527632085155,
+    "importance_std": 0.0001615714162471349
+  },
+  {
+    "feature": "sic",
+    "importance_rmse_increase": 0.00046456499599027424,
+    "importance_std": 8.729160305424723e-05
+  },
+  {
+    "feature": "v10",
+    "importance_rmse_increase": 0.00034915786338356734,
+    "importance_std": 0.00013349395748020292
+  },
+  {
+    "feature": "u10",
+    "importance_rmse_increase": 0.0003481364743890297,
+    "importance_std": 6.754373030220772e-05
+  },
+  {
+    "feature": "frac_static_14d",
+    "importance_rmse_increase": 0.00031733701250881983,
+    "importance_std": 2.2555120783084635e-05
+  },
+  {
+    "feature": "recent_speed",
+    "importance_rmse_increase": 0.00028310539118529544,
+    "importance_std": 0.0001358890403502991
+  },
+  {
+    "feature": "length_km",
+    "importance_rmse_increase": 0.00018995165792217995,
+    "importance_std": 2.288129706925649e-05
+  },
+  {
+    "feature": "lon_cos",
+    "importance_rmse_increase": 0.00018190650224773897,
+    "importance_std": 0.0001552833196785429
+  },
+  {
+    "feature": "t2m_c",
+    "importance_rmse_increase": 0.00015981468741450567,
+    "importance_std": 7.493664729389717e-05
+  },
+  {
+    "feature": "physics_speed",
+    "importance_rmse_increase": 0.0001441313515621073,
+    "importance_std": 6.112274781211058e-05
+  },
+  {
+    "feature": "msl_hpa",
+    "importance_rmse_increase": 0.00011852180307304338,
+    "importance_std": 5.94256338308643e-05
+  },
+  {
+    "feature": "has_history",
+    "importance_rmse_increase": 0.00010421971413875907,
+    "importance_std": 3.268261418764087e-05
+  },
+  {
+    "feature": "sic_grad_x",
+    "importance_rmse_increase": 8.543874568338883e-05,
+    "importance_std": 2.7066541083828003e-05
+  },
+  {
+    "feature": "wind_dir_cos",
+    "importance_rmse_increase": 7.230491755530199e-05,
+    "importance_std": 5.229952575134722e-05
+  },
+  {
+    "feature": "width_km",
+    "importance_rmse_increase": 6.545189007294838e-05,
+    "importance_std": 2.6028928330564234e-05
+  },
+  {
+    "feature": "sic_grad_mag",
+    "importance_rmse_increase": 5.414746509918023e-05,
+    "importance_std": 3.7247821989937614e-05
+  },
+  {
+    "feature": "current_speed",
+    "importance_rmse_increase": 5.3913961423301957e-05,
+    "importance_std": 4.748756632534685e-05
+  },
+  {
+    "feature": "wind_dir_sin",
+    "importance_rmse_increase": 4.87380570957846e-05,
+    "importance_std": 1.5799496970315468e-05
+  },
+  {
+    "feature": "draft_m",
+    "importance_rmse_increase": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "alpha",
+    "importance_rmse_increase": -3.403712758726085e-07,
+    "importance_std": 6.861015800706955e-07
+  },
+  {
+    "feature": "wind_speed",
+    "importance_rmse_increase": -1.1758230437292073e-05,
+    "importance_std": 2.7390604891206453e-05
+  },
+  {
+    "feature": "doy_cos",
+    "importance_rmse_increase": -1.2273038178214902e-05,
+    "importance_std": 4.312150776808757e-05
+  },
+  {
+    "feature": "doy_sin",
+    "importance_rmse_increase": -1.9183673465053563e-05,
+    "importance_std": 2.683132896186294e-05
+  },
+  {
+    "feature": "v_current",
+    "importance_rmse_increase": -5.3135810757867775e-05,
+    "importance_std": 7.583519867975527e-05
+  },
+  {
+    "feature": "sic_grad_y",
+    "importance_rmse_increase": -6.09576656687677e-05,
+    "importance_std": 0.00010322776654401458
+  },
+  {
+    "feature": "u_prev1",
+    "importance_rmse_increase": -0.0001262622065972857,
+    "importance_std": 0.00015305396719206206
+  },
+  {
+    "feature": "v_prev3",
+    "importance_rmse_increase": -0.00032410078123567556,
+    "importance_std": 8.117092678016845e-05
+  }
+]

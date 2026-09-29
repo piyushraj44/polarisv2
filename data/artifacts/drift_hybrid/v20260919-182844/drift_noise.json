@@ -1,0 +1,10 @@
+{
+  "sigma_u_ms": 0.066121,
+  "sigma_v_ms": 0.055104,
+  "rho": 0.0026,
+  "ar1": 0.1561,
+  "draft_cv": 0.25,
+  "n_samples": 7085,
+  "fitted": true,
+  "draft_cv_is_a_prior": true
+}

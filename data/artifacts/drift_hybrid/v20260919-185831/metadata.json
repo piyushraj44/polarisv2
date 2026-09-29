@@ -1,0 +1,136 @@
+{
+  "kind": "drift_hybrid",
+  "version": "v20260919-185831",
+  "trained_at": "2026-09-19T18:58:31+00:00",
+  "hyperparameters": {
+    "gbm": {
+      "max_depth": 3,
+      "learning_rate": 0.08,
+      "max_iter": 300,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "random_state": 7
+    },
+    "mlp": {
+      "hidden_layer_sizes": [
+        64,
+        32
+      ],
+      "alpha": 0.001,
+      "max_iter": 600,
+      "early_stopping": true,
+      "random_state": 7
+    },
+    "horizon_days": 7,
+    "feature_columns": [
+      "u10",
+      "v10",
+      "wind_speed",
+      "wind_dir_sin",
+      "wind_dir_cos",
+      "msl_hpa",
+      "t2m_c",
+      "u_current",
+      "v_current",
+      "current_speed",
+      "sic",
+      "sic_grad_mag",
+      "sic_grad_x",
+      "sic_grad_y",
+      "u_physics",
+      "v_physics",
+      "physics_speed",
+      "p_free",
+      "u_prev1",
+      "v_prev1",
+      "u_prev3",
+      "v_prev3",
+      "recent_speed",
+      "frac_static_14d",
+      "has_history",
+      "lat",
+      "lon_sin",
+      "lon_cos",
+      "doy_sin",
+      "doy_cos",
+      "length_km",
+      "width_km",
+      "draft_m",
+      "alpha"
+    ]
+  },
+  "metrics": {
+    "test_ade_km": 9.870218104872034,
+    "test_fde_km": 14.439779545308925,
+    "physics_ade_km": 14.926151481054983,
+    "physics_fde_km": 22.774826540144904,
+    "persistence_ade_km": 19.75497322035453,
+    "persistence_fde_km": 32.302262214258235,
+    "fde_improvement_vs_physics_pct": 36.597631073694004,
+    "fde_improvement_vs_persistence_pct": 55.297930994643465,
+    "mobile_only": {
+      "n_windows": 137,
+      "hybrid_ade_km": 19.022684565231504,
+      "hybrid_fde_km": 28.237826970934307,
+      "physics_ade_km": 28.761946021597254,
+      "physics_fde_km": 44.020559177707696,
+      "persistence_ade_km": 38.872318890240734,
+      "persistence_fde_km": 64.22534040639151,
+      "fde_improvement_vs_physics_pct": 35.85309342177977,
+      "fde_improvement_vs_persistence_pct": 56.03319999200165
+    },
+    "n_grounded_windows": 165,
+    "val_residual_rmse_ms": 0.06011612494247354,
+    "mlp_comparison": {
+      "ade_km": 11.435317936966289,
+      "fde_km": 16.854097676574096,
+      "median_fde_km": 7.847892462770092,
+      "ade_km_mobile": 19.94250586137389,
+      "fde_km_mobile": 28.591581778098135,
+      "ade_km_grounded": 4.371774023973313,
+      "fde_km_grounded": 7.108429058945049,
+      "per_lead_mean_km": [
+        5.069071597115338,
+        7.585070558807657,
+        10.06490768724959,
+        11.51945175344631,
+        13.811714568700921,
+        15.142911716870099,
+        16.854097676574096
+      ]
+    },
+    "per_lead_mean_km": {
+      "hybrid": [
+        4.338383556308503,
+        6.621188735624698,
+        8.729779824839195,
+        9.952249451169985,
+        11.945730948921373,
+        13.064414671931571,
+        14.439779545308925
+      ],
+      "physics": [
+        5.997274809644599,
+        9.474581452734572,
+        12.682501005655318,
+        14.927642047464625,
+        18.18014323283431,
+        20.44609127890654,
+        22.774826540144904
+      ],
+      "persistence": [
+        6.422368523878154,
+        11.208941416013575,
+        16.065910128214785,
+        19.811396050617564,
+        24.218179308871495,
+        28.255754900627903,
+        32.302262214258235
+      ]
+    },
+    "n_test_windows": 302
+  },
+  "train_rows": 25700,
+  "data_source": "observed",
+  "notes": "Physics: steady-state air/water drag balance, published coefficients, untuned. Residual: HistGradientBoostingRegressor. Trained on 73 real BYU/NIC iceberg tracks, 35604 iceberg-days. Chronological split at 2022-12-31 and 2023-06-30. Ocean current source: oras5-reanalysis. Keel-depth-averaged ORAS5 reanalysis."
+}

@@ -1,0 +1,30 @@
+{
+  "sigma_grounded_ms": 0.02584503,
+  "sigma_free_ms": 0.10977957,
+  "zero_prob": [
+    0.82677466,
+    0.23916685
+  ],
+  "trans": [
+    [
+      0.98809983,
+      0.01190017
+    ],
+    [
+      0.0195603,
+      0.9804397
+    ]
+  ],
+  "prior": [
+    0.53271369,
+    0.46728631
+  ],
+  "n_tracks": 65,
+  "n_observations": 17988,
+  "log_likelihood": -4047.7147,
+  "fitted": true,
+  "breakout_rate_per_day": 0.0119,
+  "grounding_rate_per_day": 0.01956,
+  "expected_grounded_run_days": 84.0,
+  "expected_free_run_days": 51.1
+}
