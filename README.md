@@ -1,5 +1,9 @@
 # POLARIS
 
+https://github.com/user-attachments/assets/104037cb-1dc6-40d1-b461-dc32756a6a83
+
+[Polaris walkthrough](polaris-walkthrough.mp4)
+
 **Antarctic sea-ice, iceberg and navigation decision support.**
 Smart India Hackathon 2026, Problem Statement 59 (MoES / NCPOR). Working prototype.
 
@@ -10,7 +14,23 @@ the route ahead, it proposes a diversion and waits for the navigator's decision.
 It runs on real satellite and reanalysis data (NSIDC, ERA5, ORAS5, BYU/NIC
 iceberg tracks) and says plainly which parts are real and which are stand-ins.
 
-WORKING LINK ---> https://srijan734-polaris.static.hf.space/
+## Live demo
+
+**[huggingface.co/spaces/srijan734/polaris](https://huggingface.co/spaces/srijan734/polaris)**
+(direct link: [srijan734-polaris.static.hf.space](https://srijan734-polaris.static.hf.space/index.html))
+
+The full system (FastAPI engine, PyTorch models and a ~1.1 GB data store) is too
+large for free hosting, so the hosted version is a demo:
+
+| Page | What it shows |
+|---|---|
+| Landing page | The problem, the results and the charts, from real model outputs |
+| Shokalskiy case study | The 2013 *Akademik Shokalskiy* besetment, replayed on real NSIDC sea ice |
+| Console | A guided run of one real passage, Rothera to Port Louis (PC5, 13 Dec 2023), played back from a recorded run of the real engine: route planning, an iceberg diversion, radar to arrival, route comparison and assessment |
+
+To plan any other passage, run the full system locally (below).
+
+Originally developed in [piyushraj44/polarisv2](https://github.com/piyushraj44/polarisv2).
 
 ## What is in this package
 
