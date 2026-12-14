@@ -10,6 +10,8 @@ the route ahead, it proposes a diversion and waits for the navigator's decision.
 It runs on real satellite and reanalysis data (NSIDC, ERA5, ORAS5, BYU/NIC
 iceberg tracks) and says plainly which parts are real and which are stand-ins.
 
+WORKING LINK ---> https://srijan734-polaris.static.hf.space/
+
 ## What is in this package
 
 | Part | Where | Runs on |
